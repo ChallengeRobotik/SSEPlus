@@ -170,7 +170,7 @@ h2{font-size:clamp(28px,5.6vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 </style></head>
 <body>
 <header id="hdr" hidden><div class="hi"><div class="gt"><b id="hg">Administration</b><small id="hd">Régulation Bus</small></div><span class="cn" id="cn">Connexion…</span><time id="hc">--:--:--</time>
-<nav id="nav"><button data-t="acc">Comptes</button><button data-t="lig">Lignes</button><button data-t="sal">Salons</button><button data-t="msg">Messages</button><button data-t="ban">Bandeaux</button><button data-t="dis">Discussions</button></nav>
+<nav id="nav"><button data-t="acc">Comptes</button><button data-t="lig">Lignes</button><button data-t="sal">Salons</button><button data-t="msg">Messages</button><button data-t="ban">Bandeaux</button><button data-t="dis">Discussions</button><button data-t="srv">Serveurs</button></nav>
 <button type="button" class="btn g sm" id="out">Quitter</button></div></header>
 <main id="app" hidden></main>
 <div class="ovl" id="gate"><form class="card dlg" id="gf" autocomplete="off" novalidate><h2 id="gt">Administration</h2><p id="gp">Chargement…</p>
@@ -295,8 +295,8 @@ $("#out").onclick=()=>{try{sessionStorage.removeItem("adm_ok")}catch(_){}locatio
 /* ---------- navigation ---------- */
 let tab="acc",RT=null;
 const A=$("#app");
-const VIEWS={acc:vAcc,lig:vLig,sal:vSal,msg:vMsg,ban:vBan,dis:vDis};
-const NAVIC={acc:"user",lig:"bus",sal:"room",msg:"mega",ban:"flag",dis:"chat"};
+const VIEWS={acc:vAcc,lig:vLig,sal:vSal,msg:vMsg,ban:vBan,dis:vDis,srv:vSrv};
+const NAVIC={acc:"user",lig:"bus",sal:"room",msg:"mega",ban:"flag",dis:"chat",srv:"room"};
 async function ping(){const c=$("#cn");try{const r=await fetch(`${DB}/config.json?shallow=true`);if(!r.ok)throw 0;c.className="cn ok";c.textContent="Connecté à l’appli"}catch(_){c.className="cn ko";c.textContent="Hors connexion"}}
 function start(){
   $("#hdr").hidden=false;A.hidden=false;
@@ -724,6 +724,48 @@ async function vDis(){
   $("#dc").onchange=e=>{dsel=e.target.value;guard(draw)};
   $("#dm").onclick=async e=>{const b=e.target.closest("[data-id]");if(!b)return;await guard(()=>api("DELETE",`prive_chat/${dsel}/gen/${b.dataset.id}`));b.closest(".cmsg").remove();toast("Message supprimé")};
   await guard(draw);autoRefresh(()=>guard(draw),6000);
+}
+
+/* =========================================================
+   SERVEURS (Discord) — liste et suppression complète
+   ========================================================= */
+async function vSrv(){
+  A.innerHTML=`<div class="hero v"><h2>Serveurs</h2><p class="hint">Serveurs créés avec un compte Discord. Tu peux les supprimer : le serveur, son code, sa liste publique et toutes ses données de régulation sont effacés.</p></div><div class="bd" id="sv-l"><p class="empty">Chargement…</p></div>`;
+  let L=[];
+  const load=async()=>{
+    const r=await fetch(`${DB}/sv.json?shallow=true`);if(!r.ok)throw new Error(r.status);const keys=Object.keys((await r.json())||{});
+    L=(await Promise.all(keys.map(async id=>{
+      const m=await GET(`sv/${id}/meta`);if(!m)return null;
+      let n=0,on=0,own="";
+      try{const mem=await GET(`sv/${id}/members`)||{};n=Object.keys(mem).length;on=Object.values(mem).filter(x=>x&&x.t&&Date.now()-36e5-x.t<90000).length;own=(mem[m.owner]&&mem[m.owner].n)||""}catch(_){}
+      let nl=0;try{nl=Object.keys(await GET(`sv/${id}/lines`)||{}).length}catch(_){}
+      return{id,m,n,on,own,nl};
+    }))).filter(Boolean).sort((a,b)=>(b.m.created||0)-(a.m.created||0));
+  };
+  const draw=()=>{
+    if(tab!=="srv")return;
+    $("#sv-l").innerHTML=L.length?L.map((x,j)=>{const m=x.m,cl=m.off===1&&(m.until===0||m.until>Date.now()-36e5);
+      return`<div class="urow" style="--i:${Math.min(j,12)}" data-c="${esc(x.id)}"><span class="led">${m.pub?"PUBLIC":esc(m.code||x.id)}</span>
+        <div class="ub"><b>${esc(m.name||"?")} <span class="badge ${m.pub?"ok":""}">${m.pub?"Public":"Privé"}</span>${cl?` <span class="badge warn">Fermé</span>`:""}</b>
+        <small>Créateur : ${esc(x.own||m.owner||"?")} · ${x.n} membre${x.n>1?"s":""} (${x.on} en ligne) · ${x.nl} ligne${x.nl>1?"s":""} locale${x.nl>1?"s":""}</small></div>
+        <div class="acts"><button class="btn red sm" data-a="del">${ic("trash",16)}Supprimer</button></div></div>`}).join(""):`<p class="empty">Aucun serveur pour le moment.</p>`;
+  };
+  await guard(load);draw();
+  $("#sv-l").onclick=async e=>{
+    const b=e.target.closest("[data-a]");if(!b)return;const id=b.closest("[data-c]").dataset.c,x=L.find(y=>y.id===id);if(!x)return;
+    const v=await ask({title:"Supprimer le serveur",text:`« ${x.m.name} » et toutes ses données seront supprimés immédiatement, sans retour possible. Ses membres seront sortis du serveur.`,ok:"Supprimer",danger:true});
+    if(!v)return;
+    const done=await guard(async()=>{
+      await api("DELETE","sv/"+id);
+      await api("DELETE","svx/"+id);
+      if(x.m.code)await api("DELETE","sv_codes/"+x.m.code);
+      await api("DELETE","sv_pub/"+id);
+      if(x.m.owner)await api("DELETE","sv_owner/"+x.m.owner);
+      return 1;
+    });
+    if(done){L=L.filter(y=>y.id!==id);draw();toast("Serveur supprimé")}
+  };
+  autoRefresh(()=>guard(async()=>{await load();draw()}),8000);
 }
 
 gate();
