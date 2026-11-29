@@ -128,10 +128,49 @@ h2{font-size:clamp(28px,5.6vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 .lf-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lf-g label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-style:italic}
 .lf-ck{display:flex;gap:8px;align-items:center;color:var(--ink)}.fld textarea{min-height:100px;resize:vertical}
 @media(max-width:760px){.lf-g{grid-template-columns:1fr}}
+
+/* ===== boutons plus visuels ===== */
+.btn{background:linear-gradient(180deg,#3a76e8,#2458c4);box-shadow:0 3px 0 #173c8c,0 8px 16px rgba(23,60,140,.35);letter-spacing:.01em}
+.btn:hover{background:linear-gradient(180deg,#4a85f5,#2f66d8);transform:translateY(-1px)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #173c8c}
+.btn svg{flex:none}
+.btn.sm{padding:9px 14px;font-size:14px;border-radius:11px}
+.btn.lg{padding:15px 26px;font-size:17px;border-radius:14px}
+.btn.red{background:linear-gradient(180deg,#ec4a3d,#d6281c);box-shadow:0 3px 0 #94180f,0 8px 16px rgba(214,40,28,.35)}
+.btn.red:hover{background:linear-gradient(180deg,#f45a4d,#e5372b)}.btn.red:active{box-shadow:0 1px 0 #94180f}
+.btn.warn{background:linear-gradient(180deg,#ffa82e,#ff8a00);color:#2a1500;box-shadow:0 3px 0 #b35f00,0 8px 16px rgba(255,138,0,.3)}
+.btn.warn:hover{background:linear-gradient(180deg,#ffb647,#ff9a1f)}.btn.warn:active{box-shadow:0 1px 0 #b35f00}
+.btn.ok{background:linear-gradient(180deg,#14ad63,#0a8a4a);box-shadow:0 3px 0 #06602f,0 8px 16px rgba(10,138,74,.3)}
+.btn.ok:hover{background:linear-gradient(180deg,#1bc072,#0e9a56)}.btn.ok:active{box-shadow:0 1px 0 #06602f}
+.btn.g{box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.card .btn.g,.dlg .btn.g,.urow .btn.g{box-shadow:inset 0 0 0 1px var(--line),0 2px 0 rgba(18,40,90,.18)}
+.btn.g:active{box-shadow:none}
+.btn[disabled]{box-shadow:none}
+#nav button{display:inline-flex;align-items:center;gap:7px}
+.xbtn{display:inline-grid;place-items:center}
+.cn{display:inline-flex;gap:7px;align-items:center;font-size:13px;font-weight:700;color:var(--on-dark-2);background:var(--glass);padding:6px 11px;border-radius:99px}
+.cn:before{content:"";width:9px;height:9px;border-radius:50%;background:#aab3cc}
+.cn.ok:before{background:#2fd47b;box-shadow:0 0 0 3px rgba(47,212,123,.25)}.cn.ko:before{background:var(--late)}
+/* ===== bandeaux (même rendu que sur index.html) ===== */
+.bn{display:flex;align-items:center;gap:12px;padding:10px 14px;color:#fff;font-weight:700;line-height:1.3}
+.bn .bn-i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.2)}
+.bn .bn-x{flex:1;min-width:0;overflow-wrap:anywhere;font-size:clamp(14px,2.6vw,17px)}
+.bn.k-info{background:linear-gradient(90deg,#1d4ab0,#2f66d8)}
+.bn.k-warn{background:linear-gradient(90deg,#ff8a00,#ffa733);color:#201000}.bn.k-warn .bn-i{background:rgba(0,0,0,.14)}
+.bn.k-alert{background:linear-gradient(90deg,#b81e14,#e5372b)}
+.bn.k-ok{background:linear-gradient(90deg,#08733d,#0fa05a)}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pk{width:46px;height:46px;border-radius:12px;border:0;cursor:pointer;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #c5cde0,0 2px 0 rgba(18,40,90,.15);display:grid;place-items:center;transition:transform .15s,background .2s}
+.pk:hover{transform:translateY(-2px)}
+.pk.on{background:var(--blue);color:#fff;box-shadow:0 0 0 3px rgba(36,88,196,.35)}
+.pk.kd{width:auto;height:42px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25);opacity:.6}
+.pk.kd.on{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.bnrow{flex:1;min-width:240px;border-radius:12px;overflow:hidden}
+.urow.offb{opacity:.6}
 </style></head>
 <body>
-<header id="hdr" hidden><div class="hi"><div class="gt"><b id="hg">Administration</b><small id="hd">Régulation Bus</small></div><time id="hc">--:--:--</time>
-<nav id="nav"><button data-t="acc">Comptes</button><button data-t="lig">Lignes</button><button data-t="sal">Salons</button><button data-t="msg">Messages</button><button data-t="dis">Discussions</button></nav>
+<header id="hdr" hidden><div class="hi"><div class="gt"><b id="hg">Administration</b><small id="hd">Régulation Bus</small></div><span class="cn" id="cn">Connexion…</span><time id="hc">--:--:--</time>
+<nav id="nav"><button data-t="acc">Comptes</button><button data-t="lig">Lignes</button><button data-t="sal">Salons</button><button data-t="msg">Messages</button><button data-t="ban">Bandeaux</button><button data-t="dis">Discussions</button></nav>
 <button type="button" class="btn g sm" id="out">Quitter</button></div></header>
 <main id="app" hidden></main>
 <div class="ovl" id="gate"><form class="card dlg" id="gf" autocomplete="off" novalidate><h2 id="gt">Administration</h2><p id="gp">Chargement…</p>
@@ -157,6 +196,44 @@ const untilTxt=r=>r.until===0?"définitivement":"jusqu’au "+fdt(r.until);
 async function api(m,p,b){const r=await fetch(`${DB}/${p}.json`,{method:m,body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);return r.json()}
 const GET=p=>api("GET",p);
 
+
+/* ---------- icônes ---------- */
+const ICP={
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+warn:'<path d="M12 3 2.5 20h19z"/><path d="M12 10v5M12 17.5h.01"/>',
+stop:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4M8 14h.01M16 14h.01"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+detour:'<path d="M5 20V10a4 4 0 0 1 4-4h9"/><path d="m14 2 4 4-4 4"/>',
+works:'<path d="M3 20h18M5 20l2-9h10l2 9M9 11V7h6v4"/>',
+rain:'<path d="M7 16a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 .5 7H7z"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',
+mega:'<path d="M3 10v4h3l8 5V5L6 10z"/><path d="M18 9a4 4 0 0 1 0 6"/>',
+check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/>',
+event:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ok2:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+send:'<path d="M3 11 21 3l-8 18-2-7z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>',
+sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+logout:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>',
+power:'<path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+room:'<path d="M3 11 12 4l9 7M5 10v10h14V10"/>',
+flag:'<path d="M5 21V4M5 5h13l-2 4 2 4H5"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+eyeoff:'<path d="M3 3l18 18M10 6.2A9.6 9.6 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.3 7.8A17 17 0 0 0 2 12s4 7 10 7a9.5 9.5 0 0 0 4-.9"/>',
+shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',
+exit:'<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>'
+};
+const ic=(n,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]||""}</svg>`;
+const BN_ICONS=[["info","Information"],["warn","Attention"],["stop","Interruption"],["detour","Déviation"],["works","Travaux"],["clock","Horaires"],["bus","Bus"],["rain","Météo"],["event","Événement"],["mega","Annonce"],["check","Rétabli"]];
+const KINDS={info:["Information","#2458c4"],warn:["Perturbation","#ff8a00"],alert:["Urgent","#d6281c"],ok:["Retour à la normale","#0a8a4a"]};
+const bnHtml=b=>`<div class="bn k-${KINDS[b.k]?b.k:"info"}" role="status"><span class="bn-i">${ic(ICP[b.ic]?b.ic:"info",22)}</span><span class="bn-x">${esc(b.x||"Votre message apparaîtra ici…")}</span></div>`;
+
 let toastT=null;
 function toast(t){let e=$("#toast");if(!e){e=document.createElement("div");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),3200)}
 const guard=async(fn,msg="Action impossible : vérifie la connexion.")=>{try{return await fn()}catch(e){toast(msg);return undefined}};
@@ -169,7 +246,7 @@ function ask({title,text,fields=[],ok="Valider",danger=false,wide=false}){
       ${fields.map(f=>`<label class="fld">${f.type==="select"?`<select id="f-${f.id}" aria-label="${esc(f.label)}">${f.options.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(f.value)?" selected":""}>${esc(l)}</option>`).join("")}</select>`
         :`<input id="f-${f.id}" type="text" maxlength="${f.max||80}" placeholder="${esc(f.label)}" value="${esc(f.value||"")}" aria-label="${esc(f.label)}" autocomplete="off">`}</label>`).join("")}
       <p class="msg-err" role="alert"></p>
-      <div class="frow"><button type="button" class="btn g" data-x>Annuler</button><button type="submit" class="btn${danger?" red":""}">${esc(ok)}</button></div></form>`;
+      <div class="frow"><button type="button" class="btn g" data-x>${ic("undo",16)}Annuler</button><button type="submit" class="btn${danger?" red":" ok"}">${ic(danger?"trash":"ok2",16)}${esc(ok)}</button></div></form>`;
     document.body.appendChild(o);
     const f=o.querySelector("form"),close=v=>{o.remove();res(v)};
     const first=o.querySelector("input,select");if(first)setTimeout(()=>first.focus(),50);
@@ -218,9 +295,14 @@ $("#out").onclick=()=>{try{sessionStorage.removeItem("adm_ok")}catch(_){}locatio
 /* ---------- navigation ---------- */
 let tab="acc",RT=null;
 const A=$("#app");
-const VIEWS={acc:vAcc,lig:vLig,sal:vSal,msg:vMsg,dis:vDis};
+const VIEWS={acc:vAcc,lig:vLig,sal:vSal,msg:vMsg,ban:vBan,dis:vDis};
+const NAVIC={acc:"user",lig:"bus",sal:"room",msg:"mega",ban:"flag",dis:"chat"};
+async function ping(){const c=$("#cn");try{const r=await fetch(`${DB}/config.json?shallow=true`);if(!r.ok)throw 0;c.className="cn ok";c.textContent="Connecté à l’appli"}catch(_){c.className="cn ko";c.textContent="Hors connexion"}}
 function start(){
   $("#hdr").hidden=false;A.hidden=false;
+  document.querySelectorAll("#nav button").forEach(b=>b.insertAdjacentHTML("afterbegin",ic(NAVIC[b.dataset.t]||"info",17)));
+  $("#out").innerHTML=ic("logout",16)+"Quitter";
+  ping();setInterval(ping,15000);
   setInterval(()=>{$("#hc").textContent=new Date().toLocaleTimeString("fr-FR")},1000);$("#hc").textContent=new Date().toLocaleTimeString("fr-FR");
   $("#nav").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.t)};
   show("acc");
@@ -262,10 +344,10 @@ function accRender(){
     return`<div class="urow${sn?" sanc":""}" style="--i:${Math.min(j,12)}" data-u="${esc(r.id)}"><span class="av" style="--lc:${c};--li:${ink(c)}">${esc((r.a.pseudo||"?")[0].toUpperCase())}</span>
       <div class="ub"><b>${esc(r.a.pseudo||"?")}</b><small>${esc(r.id)} · ${esc(r.a.ip||"IP inconnue")} · inscrit le ${r.a.created?fdt(r.a.created):"?"} · vu ${ago(r.a.seen)}</small></div>
       <span class="badge ${r.s.cls}">${esc(r.s.t)}</span>
-      <div class="acts"><button class="btn g sm" data-a="rename">Renommer</button>${sn?`<button class="btn sm" data-a="lift">Lever</button>`:`<button class="btn g sm" data-a="kick">Exclure</button><button class="btn g sm" data-a="ban">Bannir</button>`}${r.a.ip?`<button class="btn g sm" data-a="banip">Bannir l’IP</button>`:""}<button class="btn g sm" data-a="del">Supprimer</button></div></div>`}).join("")
+      <div class="acts"><button class="btn g sm" data-a="rename">${ic("edit",16)}Renommer</button>${sn?`<button class="btn ok sm" data-a="lift">${ic("unlock",16)}Lever</button>`:`<button class="btn warn sm" data-a="kick">${ic("exit",16)}Exclure</button><button class="btn red sm" data-a="ban">${ic("stop",16)}Bannir</button>`}${r.a.ip?`<button class="btn red sm" data-a="banip">${ic("shield",16)}Bannir l’IP</button>`:""}<button class="btn g sm" data-a="del">${ic("trash",16)}Supprimer</button></div></div>`}).join("")
     :`<p class="empty">Aucun compte ne correspond.</p>`;
   const ips=Object.entries(MI).filter(([,v])=>live(v));
-  $("#ipl").innerHTML=ips.length?ips.map(([k,v])=>`<div class="urow" data-k="${esc(k)}"><span class="av" style="--lc:#c21727;--li:#fff">IP</span><div class="ub"><b>${esc(v.ip||k)}</b><small>${esc(v.reason||"Sans motif")} · ${untilTxt(v)}</small></div><div class="acts"><button class="btn sm" data-a="unip">Lever</button></div></div>`).join(""):`<p class="empty">Aucune adresse IP bannie.</p>`;
+  $("#ipl").innerHTML=ips.length?ips.map(([k,v])=>`<div class="urow" data-k="${esc(k)}"><span class="av" style="--lc:#c21727;--li:#fff">IP</span><div class="ub"><b>${esc(v.ip||k)}</b><small>${esc(v.reason||"Sans motif")} · ${untilTxt(v)}</small></div><div class="acts"><button class="btn ok sm" data-a="unip">${ic("unlock",16)}Lever</button></div></div>`).join(""):`<p class="empty">Aucune adresse IP bannie.</p>`;
   $("#bw").innerHTML=BAD.map(w=>`<span class="chip">${esc(w.v)}<button data-k="${esc(w.k)}" aria-label="Retirer ${esc(w.v)}">×</button></span>`).join("")||`<span class="lab">Aucun mot interdit.</span>`;
 }
 async function vAcc(){
@@ -275,7 +357,7 @@ async function vAcc(){
   <div class="bd" id="ul"><p class="empty">Chargement…</p></div>
   <div class="sec">Adresses IP bannies</div><div class="bd" id="ipl"></div>
   <div class="sec">Pseudos interdits</div><section class="card"><p class="lab">Un pseudo contenant l’un de ces mots est refusé à l’inscription.</p>
-  <div class="frow" style="margin-top:10px"><label class="fld" style="flex:1"><input id="bwi" maxlength="30" placeholder="Ajouter un mot" autocomplete="off"></label><button class="btn" id="bwa" style="flex:0 0 auto">Ajouter</button></div><div class="chips" id="bw"></div></section>`;
+  <div class="frow" style="margin-top:10px"><label class="fld" style="flex:1"><input id="bwi" maxlength="30" placeholder="Ajouter un mot" autocomplete="off"></label><button class="btn ok" id="bwa" style="flex:0 0 auto">${ic("plus",18)}Ajouter</button></div><div class="chips" id="bw"></div></section>`;
   const sync=()=>document.querySelectorAll("#af button").forEach(b=>b.classList.toggle("on",b.dataset.f===accF));sync();
   $("#aq").oninput=e=>{accQ=e.target.value;accRender()};
   $("#af").onclick=e=>{const b=e.target.closest("button");if(b){accF=b.dataset.f;sync();accRender()}};
@@ -358,11 +440,11 @@ function dirBox(n,k){
   const opt=(sel,from,to)=>st.map((s,i)=>i>=from&&i<=to?`<option value="${i}"${i===sel?" selected":""}>${i+1}. ${esc(short(s))}</option>`:"").join("");
   return`<div class="dirbox" data-n="${n}" data-k="${k}"><div class="t"><span>Sens ${k+1} · vers ${esc(short(st[last]))}</span>${ov?`<span class="badge warn">Modifié</span>`:`<span class="badge">Par défaut</span>`}</div>
     <div class="frow"><label class="fld"><select class="sa" aria-label="Arrêt de départ">${opt(a,0,last-1)}</select></label><label class="fld"><select class="se" aria-label="Arrêt d’arrivée">${opt(e,1,last)}</select></label></div>
-    <div class="frow" style="justify-content:space-between"><span class="sub">Service assuré de l’arrêt ${a+1} à l’arrêt ${e+1}</span><span style="display:flex;gap:6px;flex:0 0 auto"><button class="btn g sm" data-a="reset"${ov?"":" disabled"}>Par défaut</button><button class="btn sm" data-a="save">Appliquer</button></span></div></div>`;
+    <div class="frow" style="justify-content:space-between"><span class="sub">Service assuré de l’arrêt ${a+1} à l’arrêt ${e+1}</span><span style="display:flex;gap:6px;flex:0 0 auto"><button class="btn g sm" data-a="reset"${ov?"":" disabled"}>${ic("undo",16)}Par défaut</button><button class="btn ok sm" data-a="save">${ic("ok2",16)}Appliquer</button></span></div></div>`;
 }
 async function vLig(){
   A.innerHTML=`<div class="hero v"><h2>Lignes</h2><p class="hint">Désactive une ligne (elle devient « suspendue » pour tout le monde) et ajuste le partiel assuré dans chaque sens.</p></div><div class="lgrid" id="lg"><p class="empty">Chargement…</p></div>
-  <div class="sec">Lignes personnalisées</div><div class="frow" style="justify-content:flex-start;margin-bottom:12px"><button type="button" class="btn" id="cu-new">Créer une ligne</button></div><div class="bd" id="cu-l"></div>`;
+  <div class="sec">Lignes personnalisées</div><div class="frow" style="justify-content:flex-start;margin-bottom:12px"><button type="button" class="btn lg" id="cu-new">${ic("plus",20)}Créer une ligne</button><button type="button" class="btn red lg" id="cu-all" hidden>${ic("trash",20)}Tout supprimer</button></div><div class="bd" id="cu-l"></div>`;
   await guard(cfLoad);
   if(tab!=="lig")return;
   $("#lg").innerHTML=ORDER.filter(n=>LINES[n]).map((n,j)=>{const c=LINES[n].c,on=lineIsOn(n);
@@ -370,17 +452,21 @@ async function vLig(){
       <div class="ub"><b>Ligne ${n}</b><small class="state">${on?"Active":"Désactivée"}</small></div><button type="button" class="sw" role="switch" aria-checked="${on}" aria-label="Activer la ligne ${n}"></button></div>${[0,1].map(k=>dirBox(n,k)).join("")}</section>`}).join("");
   const cuDraw=()=>{const ks=Object.keys(CF.custom);
     $("#cu-l").innerHTML=ks.length?ks.map(n=>{const r=CF.custom[n],on=lineIsOn(n),a=Object.values(r.s[0]),sc=r.sch||{};
-      return`<div class="urow" data-n="${esc(n)}"><span class="lb" style="--lc:${esc(r.c)};--li:${ink(/^#[0-9a-f]{6}$/i.test(r.c)?r.c:"#2458c4")}">${esc(n)}</span><div class="ub"><b>${esc(short(a[0]))} ⇄ ${esc(short(a.at(-1)))}</b><small>${tstr(sc.first)} → ${tstr(sc.last)} · toutes les ${sc.freq} min · ${on?"Active":"Désactivée"}</small></div><div class="acts"><button class="btn g sm" data-a="tog">${on?"Désactiver":"Activer"}</button><button class="btn g sm" data-a="edit">Modifier</button><button class="btn g sm" data-a="del">Supprimer</button></div></div>`}).join(""):`<p class="empty">Aucune ligne personnalisée.</p>`};
+      return`<div class="urow" data-n="${esc(n)}"><span class="lb" style="--lc:${esc(r.c)};--li:${ink(/^#[0-9a-f]{6}$/i.test(r.c)?r.c:"#2458c4")}">${esc(n)}</span><div class="ub"><b>${esc(short(a[0]))} ⇄ ${esc(short(a.at(-1)))}</b><small>Créée par l’admin · ${tstr(sc.first)} → ${tstr(sc.last)} · toutes les ${sc.freq} min · ${on?"Active":"Désactivée"}</small></div><div class="acts"><button class="btn ${on?"warn":"ok"} sm" data-a="tog">${ic("power",16)}${on?"Désactiver":"Activer"}</button><button class="btn g sm" data-a="edit">${ic("edit",16)}Modifier</button><button class="btn red sm" data-a="del">${ic("trash",16)}Supprimer</button></div></div>`}).join(""):`<p class="empty">Aucune ligne créée par un admin.</p>`;$("#cu-all").hidden=ks.length<2};
   cuDraw();
   $("#cu-new").onclick=async()=>{const r=await lineForm({title:"Créer une ligne",taken:n=>!!LINES[n]||!!CF.custom[n]});if(!r)return;
-    if(await guard(()=>api("PUT","config/custom/"+r.n,r))===undefined)return;CF.custom[r.n]=r;cuDraw();toast(`Ligne ${r.n} créée`)};
+    const rr={...r,by:"admin",t:Date.now()};if(await guard(()=>api("PUT","config/custom/"+r.n,rr))===undefined)return;CF.custom[r.n]=rr;cuDraw();toast(`Ligne ${r.n} créée`)};
   $("#cu-l").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const n=b.closest("[data-n]").dataset.n,r=CF.custom[n];
     if(b.dataset.a==="tog"){const on=lineIsOn(n);if(await guard(()=>on?api("PUT","config/lines/"+n,{on:false,t:Date.now()}):api("DELETE","config/lines/"+n))===undefined)return;
       if(on)CF.lines[n]={on:false};else delete CF.lines[n];cuDraw()}
     else if(b.dataset.a==="edit"){const v=await lineForm({title:"Modifier la ligne "+n,init:{...r,s:r.s.map(x=>Object.values(x))}});if(!v)return;
-      if(await guard(()=>api("PUT","config/custom/"+n,v))===undefined)return;CF.custom[n]=v;cuDraw();toast("Ligne modifiée")}
+      const vv={...v,by:r.by||"admin",t:r.t||Date.now()};if(await guard(()=>api("PUT","config/custom/"+n,vv))===undefined)return;CF.custom[n]=vv;cuDraw();toast("Ligne modifiée")}
     else{const v=await ask({title:"Supprimer la ligne "+n,text:"Elle disparaît pour tous les utilisateurs.",ok:"Supprimer",danger:true});if(!v)return;
       if(await guard(async()=>{await api("DELETE","config/custom/"+n);await api("DELETE","config/lines/"+n)})===undefined)return;delete CF.custom[n];delete CF.lines[n];cuDraw();toast("Ligne supprimée")}};
+  $("#cu-all").onclick=async()=>{const ks=Object.keys(CF.custom);if(!ks.length)return;
+    const v=await ask({title:"Supprimer toutes les lignes créées",text:`${ks.length} lignes (${ks.join(", ")}) disparaissent pour tous les utilisateurs.`,ok:"Tout supprimer",danger:true});if(!v)return;
+    if(await guard(async()=>{for(const n of ks){await api("DELETE","config/custom/"+n);await api("DELETE","config/lines/"+n)}})===undefined)return;
+    ks.forEach(n=>{delete CF.custom[n];delete CF.lines[n]});cuDraw();toast("Lignes supprimées")};
   const L=$("#lg");
   L.onclick=async e=>{
     const sw=e.target.closest(".sw");
@@ -441,7 +527,7 @@ async function vSal(){
       return`<div class="urow" style="--i:${Math.min(j,12)}" data-c="${esc(id)}"><span class="led">${esc(m.code||id)}</span>
         <div class="ub"><b>${esc(m.name)} <span class="badge ${m.pub?"ok":""}">${m.pub?"Public":"Privé"}</span></b>
         <small>Créateur : ${esc(ownerName)} · ${n} membre${n>1?"s":""} · ${rgCount} régulateur${rgCount>1?"s":""} · ${lnCount} ligne${lnCount>1?"s":""}</small></div>
-        <div class="acts"><button class="btn g sm" data-a="open">Gérer</button><button class="btn g sm" data-a="del">Supprimer</button></div></div>`
+        <div class="acts"><button class="btn sm" data-a="open">${ic("sliders",16)}Gérer</button><button class="btn red sm" data-a="del">${ic("trash",16)}Supprimer</button></div></div>`
     }).join(""):`<p class="empty">Aucun salon privé pour le moment.</p>`};
   await guard(roomsLoad);if(tab!=="sal")return;draw();
   $("#rl").onclick=async e=>{
@@ -471,7 +557,7 @@ async function roomAdmin(id){
         <div class="lab">Lignes du salon</div>
         <div class="stack" id="ra-ln"></div>
         <div class="lab">Message de régulation au salon</div>
-        <div class="frow"><label class="fld" style="flex:1"><input id="ra-gi" maxlength="300" placeholder="Envoyer un message à tout le salon" autocomplete="off"></label><button class="btn" id="ra-gs">Envoyer</button></div>
+        <div class="frow"><label class="fld" style="flex:1"><input id="ra-gi" maxlength="300" placeholder="Envoyer un message à tout le salon" autocomplete="off"></label><button class="btn" id="ra-gs">${ic("send",18)}Envoyer</button></div>
         <div class="lab">Messages de régulation actifs</div>
         <div class="stack" id="ra-g"></div>
       </div>
@@ -480,7 +566,7 @@ async function roomAdmin(id){
         <div class="stack" id="ra-c" style="max-height:52vh;overflow:auto"></div>
       </div>
     </div>
-    <div class="frow"><button class="btn g" data-x>Fermer</button></div></div>`;
+    <div class="frow"><button class="btn g" data-x>${ic("exit",16)}Fermer</button></div></div>`;
   document.body.appendChild(o);
   const close=()=>o.remove();
   o.querySelector("[data-x]").onclick=close;
@@ -495,16 +581,16 @@ async function roomAdmin(id){
       const isOwner=u===m.owner,isReg=!!(v&&v.r),on=v&&v.t&&(Date.now()-v.t<15000);
       return`<li class="cmsg"><span><b>${esc(v.n||u)}</b><small>${on?"En ligne · ":""}${isOwner?"Créateur":isReg?"Régulateur":"Membre"}</small></span>
         ${isOwner?"":`<span class="x" style="display:flex;gap:6px">
-          <button class="btn g sm" data-r="${esc(u)}" data-v="${isReg?0:1}">${isReg?"Retirer rég.":"Régulateur"}</button>
-          <button class="xbtn" data-k="${esc(u)}" title="Exclure du salon" aria-label="Exclure du salon">×</button>
+          <button class="btn ${isReg?"warn":"g"} sm" data-r="${esc(u)}" data-v="${isReg?0:1}">${ic("shield",16)}${isReg?"Retirer rég.":"Régulateur"}</button>
+          <button class="xbtn" data-k="${esc(u)}" title="Exclure du salon" aria-label="Exclure du salon">${ic("exit",16)}</button>
         </span>`}</li>`;
     }).join("")||`<p class="lab">Aucun membre.</p>`;
     $("#ra-ln").innerHTML=Object.entries(ln).map(([lid,r])=>{
       const s0=Array.isArray(r.s&&r.s[0])?r.s[0]:[];
-      return`<div class="cmsg"><span><b>Ligne ${esc(r.n||lid)}</b><small>${esc(short(s0[0]||""))} ⇄ ${esc(short(s0.at(-1)||""))}</small></span><button class="xbtn x" data-d="lines/${esc(lid)}" aria-label="Supprimer">×</button></div>`;
+      return`<div class="cmsg"><span><b>Ligne ${esc(r.n||lid)}</b><small>${esc(short(s0[0]||""))} ⇄ ${esc(short(s0.at(-1)||""))}</small></span><button class="xbtn x" data-d="lines/${esc(lid)}" aria-label="Supprimer">${ic("trash",16)}</button></div>`;
     }).join("")||`<p class="lab">Aucune ligne.</p>`;
-    $("#ra-g").innerHTML=Object.entries(msgs).filter(([,v])=>v&&v.x).sort((a,b)=>b[1].t-a[1].t).slice(-20).map(([mid,v])=>`<div class="cmsg"><span><b>${esc(v.f||"Administration")}</b><small>${fh(v.t)}</small><br>${esc(v.x)}</span><button class="xbtn x" data-d="msgs/${esc(mid)}" aria-label="Supprimer">×</button></div>`).join("")||`<p class="lab">Aucun message de régulation.</p>`;
-    $("#ra-c").innerHTML=Object.entries(ch||{}).filter(([,v])=>v&&v.x).sort((a,b)=>a[1].t-b[1].t).slice(-60).map(([cid,v])=>`<div class="cmsg"><span><b>${esc(v.n||"?")}</b><small>${fdt(v.t)}</small><br>${esc(v.x)}</span><button class="xbtn x" data-cd="${esc(cid)}" aria-label="Supprimer">×</button></div>`).join("")||`<p class="lab">Aucun message dans le chat.</p>`;
+    $("#ra-g").innerHTML=Object.entries(msgs).filter(([,v])=>v&&v.x).sort((a,b)=>b[1].t-a[1].t).slice(-20).map(([mid,v])=>`<div class="cmsg"><span><b>${esc(v.f||"Administration")}</b><small>${fh(v.t)}</small><br>${esc(v.x)}</span><button class="xbtn x" data-d="msgs/${esc(mid)}" aria-label="Supprimer">${ic("trash",16)}</button></div>`).join("")||`<p class="lab">Aucun message de régulation.</p>`;
+    $("#ra-c").innerHTML=Object.entries(ch||{}).filter(([,v])=>v&&v.x).sort((a,b)=>a[1].t-b[1].t).slice(-60).map(([cid,v])=>`<div class="cmsg"><span><b>${esc(v.n||"?")}</b><small>${fdt(v.t)}</small><br>${esc(v.x)}</span><button class="xbtn x" data-cd="${esc(cid)}" aria-label="Supprimer">${ic("trash",16)}</button></div>`).join("")||`<p class="lab">Aucun message dans le chat.</p>`;
   };
   await guard(load);
   o.onclick=async e=>{
@@ -530,7 +616,7 @@ async function vMsg(){
     <div class="lab">Ou sélectionner des salons privés</div>
     <div class="rooms-pick" id="mr"><span class="lab">Chargement…</span></div>
     <p class="msg-err" id="mer" role="alert"></p>
-    <button class="btn" id="ms">Envoyer</button>
+    <button class="btn lg" id="ms">${ic("send",20)}Envoyer</button>
   </section>
   <section class="card"><div class="lab">Messages récents par salon</div><div class="hist" id="mh" style="margin-top:10px"><p class="lab">Chargement…</p></div></section></div>`;
   const load=async()=>{
@@ -546,7 +632,7 @@ async function vMsg(){
       });
     });
     allMsgs.sort((a,b)=>b.t-a.t);
-    $("#mh").innerHTML=allMsgs.slice(0,30).map(v=>`<div class="hitem"><div class="tx"><b>${esc(v.roomName)}</b> · ${esc(v.x)}<div class="tg"><span class="badge">${esc(v.code)}</span><span class="badge">${esc(v.f||"Administration")}</span></div><small>${fdt(v.t)}</small></div><button class="xbtn" data-r="${esc(v.id)}" data-m="${esc(v.mid)}" aria-label="Retirer">×</button></div>`).join("")||`<p class="lab">Aucun message envoyé.</p>`;
+    $("#mh").innerHTML=allMsgs.slice(0,30).map(v=>`<div class="hitem"><div class="tx"><b>${esc(v.roomName)}</b> · ${esc(v.x)}<div class="tg"><span class="badge">${esc(v.code)}</span><span class="badge">${esc(v.f||"Administration")}</span></div><small>${fdt(v.t)}</small></div><button class="xbtn" data-r="${esc(v.id)}" data-m="${esc(v.mid)}" aria-label="Retirer">${ic("trash",16)}</button></div>`).join("")||`<p class="lab">Aucun message envoyé.</p>`;
   };
   await guard(load);
   $("#mh").onclick=async e=>{
@@ -571,6 +657,50 @@ async function vMsg(){
   };
 }
 
+
+/* =========================================================
+   BANDEAUX — messages avec icône affichés en haut d’index.html
+   ========================================================= */
+let BN={},bnD={ic:"info",k:"info"};
+const BN_DURS=[[30,"30 minutes"],[60,"1 heure"],[360,"6 heures"],[1440,"24 heures"],[10080,"7 jours"],[0,"Jusqu’à retrait"]];
+const bnSt=b=>b.on===false?"off":(b.exp&&b.exp<=Date.now()?"exp":"live");
+async function vBan(){
+  A.innerHTML=`<div class="hero v"><h2>Bandeaux</h2><p class="hint">Un bandeau s’affiche en haut de l’appli pour tous les utilisateurs (mise à jour sous 15 secondes). Il peut être fermé par chacun, mais revient à la prochaine ouverture.</p></div>
+  <section class="card stack v">
+    <label class="fld"><textarea id="bt" maxlength="200" placeholder="Ex. Ligne 316 : déviation entre Gaspard et Pyrénées" aria-label="Message du bandeau"></textarea></label>
+    <div class="lab">Icône</div><div class="pick" id="bi">${BN_ICONS.map(([k,l])=>`<button type="button" class="pk" data-ic="${k}" title="${l}" aria-label="${l}">${ic(k,24)}</button>`).join("")}</div>
+    <div class="lab">Style</div><div class="pick" id="bk">${Object.entries(KINDS).map(([k,[l,c]])=>`<button type="button" class="pk kd" data-k="${k}" style="background:${c}">${l}</button>`).join("")}</div>
+    <div class="frow"><label class="fld"><select id="bd" aria-label="Durée">${BN_DURS.map(([m,l])=>`<option value="${m}"${m===60?" selected":""}>Affiché : ${l}</option>`).join("")}</select></label></div>
+    <div class="lab">Aperçu</div><div style="border-radius:12px;overflow:hidden" id="bp"></div>
+    <p class="msg-err" id="ber" role="alert"></p>
+    <button class="btn lg" id="bs">${ic("send",20)}Publier le bandeau</button>
+  </section>
+  <div class="sec">Bandeaux envoyés</div><div class="bd" id="bl"><p class="empty">Chargement…</p></div>`;
+  const prev=()=>{$("#bp").innerHTML=bnHtml({x:$("#bt").value.trim(),ic:bnD.ic,k:bnD.k});
+    document.querySelectorAll("#bi .pk").forEach(b=>b.classList.toggle("on",b.dataset.ic===bnD.ic));
+    document.querySelectorAll("#bk .pk").forEach(b=>b.classList.toggle("on",b.dataset.k===bnD.k))};
+  prev();
+  $("#bt").oninput=prev;
+  $("#bi").onclick=e=>{const b=e.target.closest("[data-ic]");if(b){bnD.ic=b.dataset.ic;prev()}};
+  $("#bk").onclick=e=>{const b=e.target.closest("[data-k]");if(b){bnD.k=b.dataset.k;prev()}};
+  const draw=()=>{const es=Object.entries(BN).filter(([,b])=>b&&b.x).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+    $("#bl").innerHTML=es.length?es.map(([id,b],j)=>{const s=bnSt(b);
+      return`<div class="urow${s==="live"?"":" offb"}" style="--i:${Math.min(j,12)}" data-id="${esc(id)}"><div class="bnrow">${bnHtml(b)}</div>
+      <span class="badge ${s==="live"?"ok":s==="exp"?"ko":""}">${s==="live"?(b.exp?"Jusqu’à "+fdt(b.exp):"Sans limite"):s==="exp"?"Expiré":"Masqué"}</span>
+      <div class="acts"><button class="btn g sm" data-a="tog">${ic(b.on===false?"eye":"eyeoff",16)}${b.on===false?"Afficher":"Masquer"}</button><button class="btn red sm" data-a="del">${ic("trash",16)}Supprimer</button></div></div>`}).join("")
+      :`<p class="empty">Aucun bandeau envoyé.</p>`};
+  const refresh=async()=>{await guard(async()=>{BN=await GET("config/banners")||{}});if(tab==="ban")draw()};
+  await refresh();autoRefresh(refresh,15000);
+  $("#bs").onclick=async()=>{const t=$("#bt").value.trim(),er=$("#ber");er.textContent="";
+    if(!t){er.textContent="Écris le message du bandeau.";return}
+    const m=+$("#bd").value,rec={x:t.slice(0,200),ic:bnD.ic,k:bnD.k,t:Date.now(),exp:m?Date.now()+m*60000:0,on:true,by:"admin"};
+    if(await guard(()=>api("POST","config/banners",rec))===undefined)return;
+    $("#bt").value="";prev();toast("Bandeau publié");refresh()};
+  $("#bl").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.closest("[data-id]").dataset.id,r=BN[id];if(!r)return;
+    if(b.dataset.a==="del"){if(await guard(()=>api("DELETE","config/banners/"+id))===undefined)return;delete BN[id];draw();toast("Bandeau supprimé")}
+    else{const on=r.on===false;if(await guard(()=>api("PATCH","config/banners/"+id,{on}))===undefined)return;r.on=on;draw();toast(on?"Bandeau affiché":"Bandeau masqué")}};
+}
+
 /* =========================================================
    DISCUSSIONS — modération des chats de salons privés
    ========================================================= */
@@ -589,7 +719,7 @@ async function vDis(){
     if(!dsel){$("#dm").innerHTML=`<p class="lab">Aucun salon sélectionné.</p>`;return}
     const d=await GET(`prive_chat/${dsel}/gen`);if(tab!=="dis")return;
     const es=Object.entries(d||{}).filter(([,v])=>v&&v.x).sort((a,b)=>a[1].t-b[1].t).slice(-80);
-    $("#dm").innerHTML=es.length?es.map(([mid,v])=>`<div class="cmsg"><span><b>${esc(v.n||"?")}</b><small>${fdt(v.t)}</small><br>${esc(v.x)}</span><button class="xbtn x" data-id="${esc(mid)}" aria-label="Supprimer">×</button></div>`).join(""):`<p class="lab">Aucun message dans ce salon.</p>`;
+    $("#dm").innerHTML=es.length?es.map(([mid,v])=>`<div class="cmsg"><span><b>${esc(v.n||"?")}</b><small>${fdt(v.t)}</small><br>${esc(v.x)}</span><button class="xbtn x" data-id="${esc(mid)}" aria-label="Supprimer">${ic("trash",16)}</button></div>`).join(""):`<p class="lab">Aucun message dans ce salon.</p>`;
   };
   $("#dc").onchange=e=>{dsel=e.target.value;guard(draw)};
   $("#dm").onclick=async e=>{const b=e.target.closest("[data-id]");if(!b)return;await guard(()=>api("DELETE",`prive_chat/${dsel}/gen/${b.dataset.id}`));b.closest(".cmsg").remove();toast("Message supprimé")};
