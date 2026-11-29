@@ -90,20 +90,15 @@ h2{font-size:clamp(28px,5.6vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 
 /* ---------- Boutons ---------- */
 .btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;background:var(--blue);color:#fff;--arr:none;transition:transform .15s,background .2s,opacity .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{background:var(--blue-h)}
-.btn:active{transform:scale(.97)}
 .btn.sm{padding:8px 14px;font-size:14px}
 .btn[disabled]{opacity:.45;pointer-events:none;filter:grayscale(.5)}
 /* secondaire sur fond sombre */
 .btn.g{background:var(--glass);color:#fff;--arr:none}
-.btn.g:hover{background:rgba(255,255,255,.2)}
 /* secondaire sur carte claire */
 .card .btn.g{background:#fff;color:var(--ink);--arr:var(--bf);box-shadow:inset 0 0 0 1px var(--line)}
-.card .btn.g:hover{background:#eef2fb}
 .btn.g.on,.card .btn.g.on{background:var(--blue);color:#fff;--arr:none;box-shadow:none}
 /* bouton blanc « commencer la ligne » */
 .btn.sheet-go{background:#fff;color:var(--ink);--arr:var(--bf);box-shadow:0 1px 4px rgba(18,40,90,.18)}
-.btn.sheet-go:hover{background:#eaf0ff}
 
 .top{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .top .lg{height:48px;width:auto;border-radius:8px;display:block}
@@ -118,7 +113,6 @@ h2{font-size:clamp(28px,5.6vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 #hc{font-variant-numeric:tabular-nums;font-weight:700;font-size:clamp(18px,3.6vw,24px);color:var(--led);background:#000;padding:6px 12px;border-radius:9px}
 #hdr nav{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--glass)}
 #hdr nav button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:9px 20px;background:transparent;color:#fff;cursor:pointer;opacity:.78;transition:.2s}
-#hdr nav button:hover{opacity:1}
 #hdr nav button.on{background:var(--surface);color:var(--ink);opacity:1}
 
 /* ---------- Départs ---------- */
@@ -126,8 +120,6 @@ h2{font-size:clamp(28px,5.6vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 .rowx{display:flex;gap:10px;align-items:stretch}
 .pop .rowx{animation:in .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms)}
 .row{flex:1;min-width:0;display:flex;align-items:stretch;min-height:86px;padding:0;overflow:hidden;font:inherit;text-align:left;cursor:pointer;border:0;border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s,background .15s}
-button.row:hover{transform:translateY(-1px);background:#eef2fa}
-button.row:active{transform:scale(.99)}
 .row.off{cursor:default}
 .rowx.off .row{background:#c3c9d8;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .rowx.off .dn{color:#929292}
@@ -140,7 +132,6 @@ button.row:active{transform:scale(.99)}
 .tb b{height:48px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#000;color:var(--led);font-size:26px;font-variant-numeric:tabular-nums}
 .tb b.end{grid-column:1/-1;font-size:22px;padding:0 16px}
 .more{flex:none;width:58px;display:grid;place-items:center;border:0;border-radius:14px;background:var(--glass);color:#fff;cursor:pointer;transition:background .2s}
-.more:hover{background:rgba(255,255,255,.22)}
 
 /* ---------- Choix du sens ---------- */
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin:16px 0 18px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
@@ -167,7 +158,6 @@ button.row:active{transform:scale(.99)}
 .rl li.lit:after,.rl li.a:after,.rl li.b:after{opacity:1}
 .rl li.a:after{top:50%}.rl li.b:after{bottom:50%}
 .rl button{position:relative;z-index:1;display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 10px 6px 0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;border-radius:14px;transition:background .15s,opacity .2s}
-.rl button:hover{background:rgba(36,88,196,.08)}
 .pin{flex:none;width:42px;display:grid;place-items:center}
 .pin i{width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid var(--lc);box-shadow:0 0 0 2px rgba(18,40,90,.18);display:grid;place-items:center;font:700 15px/1 Parisine,system-ui,sans-serif;font-style:normal;color:#fff;transition:all .2s}
 .rl li.lit .pin i{border-color:var(--ink)}
@@ -188,7 +178,6 @@ button.row:active{transform:scale(.99)}
 .pn.b{background:var(--led);color:#000}
 .mt,.chips{display:flex;gap:8px;flex-wrap:wrap}
 .ck{flex:none;font:inherit;font-weight:700;font-size:20px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 13px;border:0;border-radius:10px;cursor:pointer;background:#000;color:var(--led);transition:transform .15s;font-variant-numeric:tabular-nums}
-.ck:hover{transform:translateY(-2px)}
 .ck small{white-space:nowrap;font-size:11px;font-weight:400;color:#aaa}
 .sum .act{margin:0}.sum .act .btn{flex:1 1 100%;font-size:18px;padding:16px}
 .two{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -229,12 +218,11 @@ button.row:active{transform:scale(.99)}
 .steps i.on{background:var(--led)}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:18px}
 .bcard{position:relative;display:block;padding:0;margin:0;border:0;border-radius:var(--r);overflow:hidden;background:var(--surface);cursor:pointer;font:inherit;color:var(--ink);text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:transform .15s}
-.bcard:hover{transform:translateY(-2px)}
 .bcard .bimg{display:block;width:100%;height:auto}
 .bcard .bn{display:block;padding:8px 12px;font-weight:700;font-size:14.5px;color:var(--ink)}
 .bcard .tick{position:absolute;top:0;right:0;width:30px;height:30px;display:none;align-items:center;justify-content:center;background:var(--led);color:#000;font-weight:900;border-bottom-left-radius:14px}
 .bcard.on{outline:3px solid var(--led);outline-offset:-3px}.bcard.on .tick{display:flex}
-.bcard.free{cursor:default}.bcard.free:hover{transform:none}
+.bcard.free{cursor:default}
 
 /* ---------- Fiche de service « ma journée » ---------- */
 #f-view .card{background:linear-gradient(135deg,#2358c9,var(--blue-d));color:#fff;box-shadow:none;--arr:none}
@@ -284,11 +272,9 @@ button.row:active{transform:scale(.99)}
 /* ---------- Menu des lignes ---------- */
 .cnt{display:inline-flex;gap:4px;padding:5px;border-radius:16px;background:rgba(18,40,90,.08);margin-bottom:18px}
 .cnt button{font:inherit;font-weight:800;font-size:20px;min-width:54px;height:46px;border:0;border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .15s,box-shadow .2s}
-.cnt button:hover{background:rgba(255,255,255,.7)}
 .cnt button.on{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(36,88,196,.45)}
 .line-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .lcard{position:relative;display:flex;flex-direction:column;padding:0;border:0;border-radius:18px;overflow:hidden;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(18,40,90,.16);transition:transform .18s,box-shadow .18s;--arr:var(--bf)}
-.lcard:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(18,40,90,.24)}
 .lcard .lh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 82%,#fff),var(--lc) 55%,color-mix(in srgb,var(--lc) 78%,#000));color:var(--li)}
 .lcard .ln{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
 .lcard .lk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2.5px solid color-mix(in srgb,var(--li) 55%,transparent);color:transparent;font-weight:900;font-size:16px;transition:all .18s}
@@ -343,11 +329,9 @@ button.row:active{transform:scale(.99)}
 .card.pk .lab{color:var(--on-dark-2);font-style:normal;font-size:14px}
 .pk .cnt{background:rgba(255,255,255,.06);border-radius:14px;padding:4px;gap:2px;margin-bottom:18px}
 .pk .cnt button{color:#fff;opacity:.75;border-radius:10px;height:42px;min-width:50px;font-weight:700}
-.pk .cnt button:hover{background:rgba(255,255,255,.08);opacity:1}
 .pk .cnt button.on{background:var(--blue);color:#fff;opacity:1;box-shadow:none}
 .pk .line-cards{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .pk .lcard{flex-direction:row;align-items:stretch;min-height:74px;border-radius:12px;background:#222c45;color:#fff;box-shadow:none;--arr:none;transition:background .15s,box-shadow .15s}
-.pk .lcard:hover{transform:none;background:#2a3554;box-shadow:none}
 .pk .lcard .lbk{flex:0 0 76px;display:flex;align-items:center;justify-content:center;background:var(--lc);color:var(--li);font-size:30px;font-weight:700;letter-spacing:-.01em}
 .pk .lcard .lb2{flex:1;min-width:0;justify-content:center;gap:2px;padding:10px 12px 10px 14px;font-size:14px;font-weight:700;line-height:1.25;color:#fff}
 .pk .lcard .lb2 span{overflow:hidden;text-overflow:ellipsis}
@@ -364,7 +348,6 @@ button.row:active{transform:scale(.99)}
 #f-view .card .badge{background:rgba(255,255,255,.14);box-shadow:none;font-weight:700}
 .f-launch-bar{gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.18)}
 .f-launch-bar .btn.sheet-go{background:#fff;color:var(--ink);box-shadow:none;border-radius:10px}
-.f-launch-bar .btn.sheet-go:hover{background:#eef2fb}
 .f-rail-line{background:repeating-linear-gradient(to bottom,rgba(255,255,255,.28) 0 6px,transparent 6px 12px)}
 .f-node{background:var(--lc,var(--blue-d));border-color:var(--page);box-shadow:none}
 .f-blocks{gap:10px}
@@ -382,7 +365,6 @@ button.row:active{transform:scale(.99)}
 .f-times{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px}
 .f-time{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;background:#eef1f8;border-radius:8px;padding:6px 11px}
 .f-card.run .btn.sheet-go{background:var(--blue);color:#fff;box-shadow:none;border-radius:10px;--arr:none}
-.f-card.run .btn.sheet-go:hover{background:var(--blue-h)}
 .f-card.run .btn.sheet-go .lbg{background:var(--lc);color:var(--li)}
 .f-card .badge,.f-card.run .badge{background:#eef1f8;box-shadow:none}
 .f-card.run .f-endpoints{border-top:1px solid #e3e8f3;margin-top:14px;padding-top:12px}
@@ -409,36 +391,28 @@ html.nv-open,html.nv-open body{overflow:hidden}
 .nv-mid{flex:1;min-height:0;overflow:auto;padding:14px 14px 22px}
 .nv-bot{flex:none;background:#4b4848;border-top:1px solid #353333;padding:7px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}
 .nv-red{background:#d0191f;color:#fff;font-weight:700;font-size:20px;height:44px;padding:0 24px 0 14px;border-radius:5px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 3px rgba(0,0,0,.4);transition:background .15s,transform .15s}
-.nv-red:hover{background:#e5242a}.nv-red:active,.nv-gray:active{transform:scale(.97)}
 .nv-red .arr{height:.9em;margin:0}
 .nv-gray{background:#a3a3a3;color:#fff;font-weight:700;font-size:20px;height:44px;min-width:min(425px,55vw);padding:0 14px 0 14px;border-radius:5px;display:flex;align-items:center;justify-content:space-between;gap:30px;box-shadow:0 2px 3px rgba(0,0,0,.35);transition:background .15s,transform .15s}
-.nv-gray:hover{background:#b6b6b6}
 .nv-gray .arr{height:.9em;margin:0}
 .nv-top.cn{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .nv-cnt{display:flex;align-items:center;gap:8px;color:#fff;font-size:14px;font-weight:700}
 .nv-cnt button{width:34px;height:34px;border-radius:5px;background:transparent;color:#fff;font-size:20px;font-weight:700;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);transition:background .15s}
-.nv-cnt button:hover{background:rgba(255,255,255,.14)}
 .nv-cnt b{min-width:26px;text-align:center;font-size:22px;color:#ff8a00;font-variant-numeric:tabular-nums}
 .nv-mini{display:flex;gap:8px}
 .nv-mini button{background:transparent;color:#fff;font-size:13px;font-weight:700;padding:8px 12px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);transition:background .15s}
-.nv-mini button:hover{background:rgba(255,255,255,.14)}
 
 /* ---- Écran 1 : constructeurs + véhicules ---- */
 .nv-pan{max-width:1225px;margin:0 auto;background:#555;border:1px solid #444;border-radius:9px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .nv-tabs{display:grid;grid-template-columns:repeat(7,minmax(104px,1fr));gap:10px;overflow-x:auto;padding-bottom:2px}
 .nv-tab{height:44px;border:0;border-radius:6px;isolation:isolate;background:none;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
 .nv-tab img{width:100%;height:100%;object-fit:contain;pointer-events:none;transition:filter .15s,transform .15s}
-.nv-tab:hover:not(.on) img{transform:translateY(-2px);filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 .nv-tab.on{background:#0b94ff}.nv-tab.on img{filter:invert(1);mix-blend-mode:lighten}
 .nv-cards{margin-top:8px;display:flex;flex-wrap:wrap;gap:10px;padding:8px 6px 12px;min-height:290px;background:#666;border-radius:6px;align-content:flex-start}
 .nv-bc{position:relative;width:160px;height:250px;border-radius:6px;padding:0;background:transparent;box-shadow:none;transition:transform .2s,box-shadow .2s;animation:nvcard .35s both}
 @keyframes nvcard{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.nv-bc:hover{transform:translateY(-5px)}
 .nv-bc.on{box-shadow:none}
-.nv-bc.on:hover{box-shadow:none}
 .nv-bw{position:absolute;inset:0;border-radius:5px;overflow:hidden}
 .nv-bw img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
-.nv-bc:hover .nv-bw img{transform:scale(1.07)}
 
 .nv-bt{position:absolute;left:7px;right:26px;bottom:7px;z-index:1;text-align:left;color:#fff;pointer-events:none}
 .nv-bt b{display:block;font-size:14.5px;line-height:1.1;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.7)}
@@ -450,12 +424,9 @@ html.nv-open,html.nv-open body{overflow:hidden}
 /* ---- Écran 2 : lignes du réseau ---- */
 .nv-grid{display:grid;grid-template-columns:repeat(4,190px);gap:10px 8px;justify-content:center;padding-top:6px}
 .nv-lt{position:relative;width:190px;height:197px;border-radius:5px;padding:0;background:transparent;box-shadow:none;transition:transform .22s,box-shadow .22s;animation:nvcard .35s both}
-.nv-lt:hover{transform:translateY(-6px) scale(1.045);z-index:3}
 .nv-lt.on{box-shadow:0 0 0 3px #fff}
-.nv-lt.on:hover{box-shadow:0 0 0 3px #fff}
 .nv-lw{position:absolute;inset:0;border-radius:5px;overflow:hidden}
 .nv-lw img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s,filter .25s}
-.nv-lt:hover .nv-lw img{transform:scale(1.08);filter:brightness(1.08)}
 
 .nv-ov{position:absolute;left:6px;right:6px;bottom:6px;z-index:2;text-align:left;pointer-events:none;color:#fff}
 .nv-lg{display:flex;align-items:center;gap:6px;margin-bottom:6px}
@@ -478,7 +449,6 @@ html.nv-open,html.nv-open body{overflow:hidden}
 .nv3{position:absolute;inset:0;display:flex;flex-direction:column;background:#dcdcdc;color:#25303B;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 .nv3-h{flex:none;height:58px;display:flex;align-items:center;gap:14px;padding:0 16px;background:linear-gradient(#4a4a4a,#363636);border-bottom:2px solid #2b2b2b;color:#fff;box-shadow:0 2px 4px rgba(0,0,0,.4);position:relative;z-index:2}
 .nv3-logo{display:flex;align-items:center;gap:7px;background:none;color:#fff;padding:0;transition:opacity .15s}
-.nv3-logo:hover{opacity:.78}
 .nv3-dir{margin-right:auto;margin-left:2px;display:flex;flex-direction:column;line-height:1;min-width:0}
 .nv3-dir small{font-size:9px;font-style:italic}
 .nv3-dir b{font-size:22px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -517,13 +487,11 @@ html.nv-open,html.nv-open body{overflow:hidden}
 .nv3-dbox small{font-size:11px;font-style:italic}
 .nv3-mini{display:flex;gap:3px;margin-top:5px;justify-content:center}
 .nv3-mini button{background:#25303B;color:#fff;font-weight:700;font-size:11px;width:22px;height:21px;border-radius:4px;padding:0;transition:background .15s,transform .1s}
-.nv3-mini button:hover{background:#333}.nv3-mini button:active{transform:scale(.9)}
 .nv3-mini i{width:1px;background:#999;margin:2px 2px}
 .nv3-nav{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
 .nv3-nb{height:38px;border-radius:6px;background:#d2d2d2;color:#25303B;font-weight:700;font-size:19px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;box-shadow:0 1px 2px rgba(0,0,0,.35);transition:background .15s,transform .1s}
 .nv3-nb.pv{flex-direction:row-reverse}
 .nv3-nb .arr{height:.85em;margin:0;filter:brightness(0) saturate(100%) invert(16%) sepia(14%) saturate(1411%) hue-rotate(172deg) brightness(96%) contrast(92%)}
-.nv3-nb:hover:not([disabled]){background:#bfbfbf}.nv3-nb:active:not([disabled]){transform:scale(.98)}
 .nv3-nb[disabled]{color:#a9a9a9;box-shadow:none;cursor:default;background:#cfcfcf}
 .nv3-nb[disabled] .arr{filter:brightness(0) saturate(100%) invert(16%) sepia(14%) saturate(1411%) hue-rotate(172deg) brightness(96%) contrast(92%) opacity(.3)}
 .nv3-ar-h{display:flex;justify-content:space-between;font-size:11.5px;font-style:italic}
@@ -556,10 +524,7 @@ html.nv-open,html.nv-open body{overflow:hidden}
 .nv3-bar{transform-origin:top;animation:nvgrow .7s .05s cubic-bezier(.2,.8,.2,1) both}
 @keyframes nvgrow{from{transform:scaleY(0)}to{transform:none}}
 .nv3-nb .arr{transition:transform .2s}
-.nv3-nb.nx:hover:not([disabled]) .arr{transform:translateX(4px)}
-.nv3-nb.pv:hover:not([disabled]) .arr{transform:translateX(-4px)}
 .nv3-dbox b{transition:color .25s,font-size .2s}
-.nv3-send:active{transform:scale(.95)}
 @media(max-width:1000px){
   .nv-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
   .nv-lt{width:auto;height:178px}
@@ -593,7 +558,6 @@ html.nv-open,html.nv-open body{overflow:hidden}
 
 .led{font:inherit;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:.14em;color:var(--led);background:#000;padding:5px 10px;border-radius:8px;border:0}
 button.led{cursor:pointer;height:48px;padding:0 16px;font-size:20px;transition:transform .15s}
-button.led:active{transform:scale(.97)}
 .gen-list{display:flex;flex-direction:column;gap:8px;margin:10px 0}
 .gen{padding:10px 12px;border-radius:10px;background:var(--surface-2);box-shadow:inset 4px 0 0 var(--led);line-height:1.35;word-break:break-word}
 
@@ -614,8 +578,7 @@ html,body{background:var(--bgx) fixed,var(--page)}
 .nv-sc{background:var(--bgx),var(--page)}
 .nv-top,.nv-bot{background:var(--bar);border-color:rgba(255,255,255,.08);box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .nv-top p{font-style:normal;color:var(--on-dark-2)}
-.nv-gray{background:var(--blue)}.nv-gray:hover{background:var(--blue-h);transform:translateY(-1px)}
-.nv-red:hover{transform:translateY(-1px)}
+.nv-gray{background:var(--blue)}
 .nv-tab{background:var(--surface);border-radius:8px;padding:4px 10px;transition:background .2s,transform .2s,box-shadow .2s}
 .nv-tab.on{background:#0b94ff;box-shadow:0 6px 16px rgba(11,148,255,.4)}
 .wait-hd{display:flex;justify-content:flex-end;margin:0 82px -2px 0;animation:wdin .6s var(--ez) both}
@@ -623,16 +586,13 @@ html,body{background:var(--bgx) fixed,var(--page)}
 @keyframes wdin{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 @media(max-width:640px){.wait-hd{margin-right:54px}.wait-hd img{width:112px}}
 .row{transition:transform .25s var(--ez),box-shadow .25s,filter .25s}
-.row:not(.off):hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35);filter:brightness(1.03)}
-.row:not(.off):active{transform:scale(.99)}
-.more{transition:background .2s,transform .2s var(--ez)}.more:hover{background:rgba(255,255,255,.22);transform:scale(1.06)}
-.tb b{transition:transform .25s var(--ez),box-shadow .25s}.row:hover .tb b{box-shadow:0 0 0 1px rgba(255,138,0,.4),0 0 14px rgba(255,138,0,.18)}
-#hdr nav button{transition:background .2s,color .2s,transform .2s}#hdr nav button:hover{transform:translateY(-1px)}
+.more{transition:background .2s,transform .2s var(--ez)}
+.tb b{transition:transform .25s var(--ez),box-shadow .25s}
+#hdr nav button{transition:background .2s,color .2s,transform .2s}
 .nv-cmid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
 .nv-nums{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .nv-num{width:132px;height:152px;border-radius:16px;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .25s var(--ez),box-shadow .25s,background .2s,color .2s;animation:nvcard .45s var(--ez) both}
 .nv-num b{font-size:62px;line-height:1;font-variant-numeric:tabular-nums}.nv-num span{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-.nv-num:hover{transform:translateY(-6px) scale(1.04)}
 .nv-num.on{background:var(--blue);color:#fff;box-shadow:0 0 0 3px var(--led),0 14px 30px rgba(36,88,196,.5);transform:translateY(-4px)}
 .nv-cnote{color:var(--on-dark-2);font-size:16px;min-height:1.4em}
 @media(max-width:640px){.nv-num{width:clamp(58px,17vw,88px);height:112px}.nv-num b{font-size:40px}.nv-num span{font-size:10px;letter-spacing:.04em}.nv-nums{gap:8px;flex-wrap:nowrap}}
@@ -656,18 +616,16 @@ html,body{background:var(--bgx) fixed,var(--page)}
 .nv-tabs{gap:12px;padding-bottom:6px}
 .nv-tab{height:52px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.28)}
 .nv-tab img{width:62%;height:58%}
-.nv-tab:hover:not(.on){transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.4)}
 .nv-tab.on{background:linear-gradient(135deg,#2f66d8,#0b94ff);box-shadow:0 8px 20px rgba(11,148,255,.45)}
 .nv-cards{gap:26px 22px;padding:22px 12px 26px;margin-top:12px;border-radius:16px;background:rgba(0,0,0,.16);justify-content:flex-start}
 .nv-bc{width:176px;height:262px;border-radius:14px;box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .28s var(--ez),box-shadow .28s,filter .28s}
 .nv-bw{border-radius:14px}
-.nv-bc:hover{transform:translateY(-7px) scale(1.02);box-shadow:0 16px 32px rgba(0,0,0,.55)}
-.nv-bc:not(.on){filter:saturate(.75) brightness(.9)}.nv-bc:not(.on):hover{filter:none}
-.nv-bc.on,.nv-bc.on:hover{box-shadow:0 0 0 3px var(--led),0 14px 30px rgba(255,138,0,.28)}
+.nv-bc:not(.on){filter:saturate(.75) brightness(.9)}
+.nv-bc.on{box-shadow:0 0 0 3px var(--led),0 14px 30px rgba(255,138,0,.28)}
 .nv-ck{width:32px;height:32px;right:-10px;bottom:-10px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
 .nv-grid{grid-template-columns:repeat(4,190px);gap:34px 30px;padding:14px 10px 22px}
 .nv-lt{border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.45)}.nv-lw{border-radius:12px}
-.nv-lt.on,.nv-lt.on:hover{box-shadow:0 0 0 3px #fff,0 12px 26px rgba(0,0,0,.5)}
+.nv-lt.on{box-shadow:0 0 0 3px #fff,0 12px 26px rgba(0,0,0,.5)}
 .nv-lt .nv-ov{left:0;right:0;bottom:0;padding:38px 10px 10px;border-radius:0 0 12px 12px;background:linear-gradient(180deg,rgba(8,14,30,0) 0,rgba(8,14,30,.94) 30%)}
 .nv-ov .nv-busimg{height:17px;filter:brightness(0) invert(1)}
 .nv-ov .nv-rerimg{filter:brightness(0) invert(1)}
@@ -685,22 +643,17 @@ html,body{background:var(--bgx) fixed,var(--page)}
 .nv-cards{border-radius:4px;background:rgba(0,0,0,.18)}
 .nv-bc,.nv-lt{border-radius:0;box-shadow:none;filter:none}
 .nv-bw,.nv-lw{border-radius:0}
-.nv-bc:not(.on),.nv-bc:not(.on):hover{filter:none}
-.nv-bc:hover,.nv-lt:hover{transform:translateY(-3px);box-shadow:none}
-.nv-lt:hover .nv-lw img{filter:none}
-.nv-bc.on,.nv-bc.on:hover,.nv-lt.on,.nv-lt.on:hover{box-shadow:none}
+.nv-bc:not(.on){filter:none}
+.nv-bc.on,.nv-lt.on{box-shadow:none}
 .nv-ck{filter:none}
 .nv-tab{border-radius:4px;box-shadow:none}
-.nv-tab:hover:not(.on){transform:none;box-shadow:none}
 .nv-tab.on{background:#0b94ff;box-shadow:none}
 .nv-top,.nv-bot{box-shadow:none}
-.nv-gray{background:var(--blue)}.nv-gray:hover{background:var(--blue-h);transform:none}
-.nv-red:hover{transform:none}
-.nv-num{border-radius:6px;box-shadow:none}.nv-num:hover{transform:translateY(-3px)}
-.nv-num.on,.nv-num.on:hover{background:var(--blue);color:#fff;box-shadow:none;transform:none}
-.row{border-radius:8px}.row:not(.off):hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.25);filter:none}
-.row:hover .tb b{box-shadow:none}
-.more{border-radius:8px}.more:hover{transform:none}
+.nv-gray{background:var(--blue)}
+.nv-num{border-radius:6px;box-shadow:none}
+.nv-num.on{background:var(--blue);color:#fff;box-shadow:none;transform:none}
+.row{border-radius:8px}
+.more{border-radius:8px}
 .tb b{border-radius:6px}
 .pre-in u{background:var(--led)}
 .lbg,.lbg.s,.lbg.m,.lbg.l,.lbg.xl{border-radius:3px}
@@ -709,11 +662,10 @@ html,body{background:var(--bgx) fixed,var(--page)}
 @media(max-width:900px){.nv-bc{border-radius:0}}
 /* ===== v5 : indices de ligne peu arrondis, aucun effet sur les images ===== */
 .lbg,.lbg.s,.lbg.m,.lbg.l,.lbg.xl,.nv-pill{border-radius:2px}
-.nv-bc,.nv-bc.on,.nv-bc:hover,.nv-bc.on:hover,.nv-lt,.nv-lt.on,.nv-lt:hover,.nv-lt.on:hover{box-shadow:none;outline:0;filter:none}
+.nv-bc,.nv-bc.on,.nv-lt,.nv-lt.on{box-shadow:none;outline:0;filter:none}
 .nv-ov{display:none}
 /* ===== v6 : écran 3 sans blanc, images non rognées ===== */
 .nv-bw img,.nv-lw img{object-fit:contain;background:var(--bar)}
-.nv-bc:hover .nv-bw img,.nv-lt:hover .nv-lw img{transform:none}
 .nv3{color:#e8edf8}
 .nv3-c{background:#1a274b;box-shadow:none;border-radius:4px}
 .nv3-lab{color:#9fb0d6}
@@ -721,10 +673,8 @@ html,body{background:var(--bgx) fixed,var(--page)}
 .nv-dot{border-color:#1a274b}
 .nv3-ls li.l .nv-dot{background:#e8edf8;border-color:#1a274b}
 .nv3-dbox,.nv3-mini button{background:#0e1628}
-.nv3-mini button:hover{background:#243662}
 .nv3-mini i{background:#3b4c7a}
 .nv3-nb{background:#2c4278;color:#fff;box-shadow:none}
-.nv3-nb:hover:not([disabled]){background:#37508e}
 .nv3-nb .arr{filter:brightness(0) invert(1)}
 .nv3-nb[disabled]{background:#222f57;color:#6f7fa8}
 .nv3-nb[disabled] .arr{filter:brightness(0) invert(1) opacity(.35)}
@@ -737,15 +687,12 @@ html,body{background:var(--bgx) fixed,var(--page)}
 .nv3-clk{background:#0e1628}
 /* ===== v7 : bouton accueil + animations des prochains arrêts ===== */
 .nv3-home{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:4px;background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:background .15s}
-.nv3-home:hover{background:rgba(255,255,255,.12)}
-.nv3-home:active{background:rgba(255,255,255,.2)}
 .nv3-trk{overflow:hidden}
 .nv3-trk::after{content:"";position:absolute;left:0;right:0;top:-24px;height:24px;background:rgba(255,255,255,.55);animation:nvflow 2.4s linear infinite}
 @keyframes nvflow{to{top:100%}}
 .nv3-ls li:first-of-type .nv-dot{animation:nvping 1.8s ease-out infinite}
 @keyframes nvping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lc) 70%,transparent)}70%,100%{box-shadow:0 0 0 9px transparent}}
 .nv3-ls li b{transition:transform .2s}
-.nv3-ls li:hover b{transform:translateX(3px)}
 .nv3-ls li:nth-of-type(n+5){opacity:.85}
 .nv3-ls li:nth-of-type(n+7){opacity:.7}
 .nv3-ns span{position:relative}
@@ -766,10 +713,8 @@ html,body{background:var(--bgx) fixed,var(--page)}
 .tr-b button{font:inherit;font-weight:700;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
 .tr-b button[hidden]{display:none}
 .tr-skip{background:none;color:#6b7ba8;padding-left:0!important;margin-right:auto}
-.tr-skip:hover{color:var(--ink)}
 .tr-prev{background:#d5dcec;color:var(--ink)}
 .tr-next{background:var(--blue);color:#fff}
-.tr-next:hover{background:var(--blue-h)}
 .pg-ghost{position:fixed;z-index:300;pointer-events:none;overflow:hidden}
 
 /* ===== v8 : ligne de service stylisée (trait cerné de noir, pastilles grises, correspondances) ===== */
@@ -796,7 +741,6 @@ html,body{background:var(--bgx) fixed,var(--page)}
 .cat{display:flex;flex-direction:column;gap:0}
 .cat+.cat{margin-top:22px}
 .cathd{display:flex;align-items:center;gap:14px;width:100%;padding:10px 16px;border:0;border-radius:10px;background:var(--glass);color:#fff;cursor:pointer;font:inherit;font-weight:700;text-align:left;transition:background .2s}
-.cathd:hover{background:rgba(255,255,255,.2)}
 .cathd .ci{height:38px;width:auto;max-width:160px;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
 .cathd .cn{margin-left:auto;font-size:14px;color:var(--on-dark-2);letter-spacing:.02em}
 .cathd .chev{height:16px;width:auto;flex:none;transition:transform .55s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
@@ -896,9 +840,7 @@ html,body{background:var(--bgx) fixed,var(--page)}
 .nv3-nav{gap:10px}
 .nv3-nb{flex:1;height:auto;min-height:44px;border-radius:12px;font-size:19px;padding:0 16px}
 .nv3-nb.nx{background:var(--blue-h);font-size:24px;font-weight:800;flex:2}
-.nv3-nb.nx:hover:not([disabled]){background:#4378ea}
 .nv3-nb.pv{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
-.nv3-nb.pv:hover:not([disabled]){background:rgba(255,255,255,.08)}
 .nv3-ar-r{align-items:center;margin-top:8px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.05)}
 .nv3-ar-r .n{font-size:clamp(18px,2vw,26px);font-weight:600}
 .nv3-ar-r:first-of-type .n{font-weight:800}
@@ -933,13 +875,55 @@ html,body{background:var(--bgx) fixed,var(--page)}
 #bnr .bn-i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.2)}
 #bnr .bn-x{flex:1;min-width:0;overflow-wrap:anywhere;font-size:clamp(14px,2.6vw,17px)}
 #bnr .bn-c{flex:none;border:0;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.18);color:inherit;cursor:pointer;display:grid;place-items:center}
-#bnr .bn-c:hover{background:rgba(0,0,0,.32)}
 #bnr .k-info{background:linear-gradient(90deg,#1d4ab0,#2f66d8)}
 #bnr .k-warn{background:linear-gradient(90deg,#ff8a00,#ffa733);color:#201000}#bnr .k-warn .bn-i{background:rgba(0,0,0,.14)}
 #bnr .k-alert{background:linear-gradient(90deg,#b81e14,#e5372b)}
 #bnr .k-ok{background:linear-gradient(90deg,#08733d,#0fa05a)}
 @keyframes bnin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-</style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><div id="bnr" aria-live="polite"></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button><button data-t="x">Exploitation</button><button data-t="s">Serveurs</button></nav></div></header><main id="app"></main>
+/* boutons : aucun effet (survol, appui, transition) */
+button,.btn,.row,.lcard,.bcard,.ck,.more,.nv-tab,.nv-bc,.nv-lt,.nv-red,.nv-gray,.sv-b,.sv-sw,.sv-sw:after,.rg-tabs button,.rg-ar{transition:none!important;animation:none!important}
+button:hover,button:active,.btn:hover,.btn:active,.row:hover,.lcard:hover,.bcard:hover{transform:none!important;filter:none!important}
+
+/* ===== finitions ===== */
+.card{border-radius:22px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 14px 34px -14px rgba(5,13,60,.55)}
+.hero h2{letter-spacing:-.015em}
+.btn{border-radius:14px;letter-spacing:.005em}
+.acc{display:inline-flex;align-items:center;gap:9px;max-width:200px;padding:4px 14px 4px 4px;border:0;border-radius:99px;background:var(--glass);color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.acc[hidden]{display:none}
+.acc b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-av,.nv3-av,.dc-av{position:relative;flex:none;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:var(--blue);color:#fff;font-weight:800;font-style:normal}
+.acc-av{width:30px;height:30px;font-size:14px}.dc-av{width:64px;height:64px;font-size:26px}
+.acc-av img,.nv3-av img,.dc-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.acc-av i,.nv3-av i,.dc-av i{font-style:normal}
+@media(max-width:700px){.acc b{display:none}.acc{padding:4px}}
+/* connexion Discord */
+.dc-gate{display:flex;flex-direction:column;gap:14px;align-items:stretch;text-align:center;width:min(440px,100%)}
+.dc-gate h2{margin:0;font-size:26px}.dc-gate p{margin:0;line-height:1.45;color:var(--muted)}
+.dc-ic{display:block;object-fit:contain}
+.dc-logo{width:72px;height:72px;margin:0 auto;border-radius:22px;display:grid;place-items:center;background:#5865f2;color:#fff}
+.dc-btn{background:#5865f2!important;font-size:17px;padding:15px 22px}
+.dc-pts{display:grid;gap:8px;text-align:left;margin:2px 0;padding:0;list-style:none;color:var(--ink);font-size:14.5px}
+.dc-pts li{display:flex;gap:10px;align-items:flex-start}.dc-pts svg{flex:none;margin-top:2px;color:var(--ok)}
+.dc-me{display:flex;align-items:center;gap:14px;text-align:left}.dc-me b{display:block;font-size:20px;color:var(--ink)}.dc-me small{color:var(--muted)}
+/* discussions de ligne */
+.nv3-who{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.nv3-w{display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 3px;border:0;border-radius:99px;background:rgba(255,255,255,.1);color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer;max-width:100%}
+.nv3-w span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:120px}
+.nv3-w.me{background:var(--lc,var(--blue));color:var(--li,#fff);cursor:default}
+.nv3-w .nv3-av{width:24px;height:24px;font-size:12px}
+.nv3-w.on:before{content:"";width:8px;height:8px;border-radius:50%;background:#2fd47b;order:3;margin-left:-2px;flex:none}
+.nv3-wc{font-size:12.5px;font-weight:700;opacity:.75;margin-right:2px}
+.nv3-msgs{gap:10px!important}
+.nv3-msg{display:flex!important;align-items:flex-end;gap:9px;max-width:100%!important;padding:0!important;background:none!important;border-radius:0!important}
+.nv3-msg.me{flex-direction:row-reverse}
+.nv3-msg .nv3-av{width:30px;height:30px;font-size:13px}
+.nv3-bub{min-width:0;max-width:min(84%,440px);padding:8px 13px;border-radius:16px 16px 16px 5px;background:rgba(255,255,255,.1)}
+.nv3-msg.me .nv3-bub{background:var(--blue);color:#fff;border-radius:16px 16px 5px 16px}
+.nv3-mh{display:flex;align-items:baseline;gap:8px}
+.nv3-mh b{font-size:12.5px;opacity:.9}.nv3-mh em{margin:0!important;font-size:11px!important}
+.nv3-bub p{margin:2px 0 0;line-height:1.35;font-size:15px;word-break:break-word}
+.nv3-msgs .nv3-empty{margin:auto;text-align:center;opacity:.65;font-size:14px;line-height:1.4;padding:14px}
+</style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><div id="bnr" aria-live="polite"></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><button type="button" id="acc" class="acc" hidden></button><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button><button data-t="x">Exploitation</button><button data-t="s">Serveurs</button></nav></div></header><main id="app"></main>
 <script>
 
 const GAME_OFFSET=36e5;
@@ -1228,7 +1212,7 @@ setInterval(()=>{if(tab==="d"&&line==null)home(true)},15000);
 
 const R=()=>DATA[line].s[dir].slice(startIdx,end+1);
 function push(){if(!line||dir===null)return;try{window.SRV&&window.SRV.pub&&window.SRV.pub()}catch(_){}fetch(`${DB}/live/${line}/${sid}.json`,{method:"PUT",body:JSON.stringify({dir,dest:R().at(-1),stop:R()[i-startIdx],delta:dl,dep:sTs(startIdx),t:Date.now()})}).catch(()=>{})}
-function leave(){try{window.SRV&&window.SRV.unpub&&window.SRV.unpub()}catch(_){}fetch(`${DB}/live/${line}/${sid}.json`,{method:"DELETE"}).catch(()=>{})}
+function leave(){try{nvUnpres()}catch(_){}try{window.SRV&&window.SRV.unpub&&window.SRV.unpub()}catch(_){}fetch(`${DB}/live/${line}/${sid}.json`,{method:"DELETE"}).catch(()=>{})}
 if(location.hash==="#seed")fetch(DB+"/lines.json",{method:"PUT",body:JSON.stringify(Object.fromEntries(Object.entries(DATA).map(([k,v])=>[k,{jours:v.j,couleur:v.c,sens1:v.s[0],sens2:v.s[1]}])))});
 addEventListener("pagehide",()=>{if(line)leave()});
 
@@ -1775,7 +1759,35 @@ function nvRenderCons(){
   [...e.children].forEach((p,j)=>{if(!prev.has(p.textContent))anim(p,[{opacity:0,transform:"translateX(-12px)"},{opacity:1,transform:"none"}],{duration:380,delay:j*60,easing:EASE,fill:"backwards"})});
 }
 const nvKey=m=>m.t+"|"+m.a+"|"+m.m;
-const nvMsgHtml=(m,me)=>`<div class="nv3-msg${m.a===me?" me":""}"><b>${esc(m.a)}</b><em>${fmt(m.t)}</em><br>${esc(m.m)}</div>`;
+let nvPresT=0,nvPresSig="",nvPresPth="";
+const nvScope=()=>window.SVROOM||"g";
+const nvChatPath=()=>nvScope()==="g"?`discussions/${encodeURIComponent(line)}`:`svx/${nvScope()}/chat/${encodeURIComponent(line)}`;
+const nvPresPathOf=()=>`presence/${nvScope()}/${encodeURIComponent(line)}`;
+const nvMine=m=>!!(acct&&((m.u&&m.u===acct.uid)||(!m.u&&m.a===acct.pseudo)));
+const nvMsgHtml=m=>`<div class="nv3-msg${nvMine(m)?" me":""}">${dcAvHtml(m.av,m.a,"nv3-av")}<div class="nv3-bub"><div class="nv3-mh"><b>${esc(m.a)}</b><em>${fmt(m.t)}</em></div><p>${esc(m.m)}</p></div></div>`;
+const nvEmpty=()=>`<div class="nv3-empty">Personne n’a encore écrit ici.<br>Dis bonjour aux conducteurs de la ligne ${esc(line)}${window.SVROOM?" de ton serveur":""} !</div>`;
+/* présence : qui est sur la ligne en ce moment */
+function nvBeat(){
+  if(!acct||line==null||dir===null||lockRec)return;
+  const p=nvPresPathOf(),n=Date.now();
+  if(nvPresPth&&nvPresPth!==p)nvUnpres();
+  if(n-nvPresT<12000&&nvPresPth===p)return;
+  nvPresT=n;nvPresPth=p;
+  fetch(`${DB}/${p}/${acct.uid}.json`,{method:"PUT",body:JSON.stringify({n:acct.pseudo,av:okAv(acct.av),k:dir,t:rn()})}).catch(()=>{});
+}
+function nvUnpres(){
+  if(!nvPresPth||!acct)return;
+  try{fetch(`${DB}/${nvPresPth}/${acct.uid}.json`,{method:"DELETE",keepalive:true}).catch(()=>{})}catch(_){}
+  nvPresPth="";nvPresT=0;
+}
+function nvRenderWho(list){
+  const e=$("#nv-who");if(!e)return;
+  const sig=JSON.stringify(list.map(x=>[x.id,x.n,x.av]));if(sig===nvPresSig)return;nvPresSig=sig;
+  e.innerHTML=`<span class="nv3-wc">${list.length} sur la ligne</span>`+list.map(x=>x.id===(acct&&acct.uid)
+    ?`<span class="nv3-w me on">${dcAvHtml(x.av,x.n,"nv3-av")}<span>Toi</span></span>`
+    :`<button type="button" class="nv3-w on" data-n="${esc(x.n)}" title="Mentionner ${esc(x.n)}">${dcAvHtml(x.av,x.n,"nv3-av")}<span>${esc(x.n)}</span></button>`).join("");
+  e.querySelectorAll("button[data-n]").forEach(b=>b.onclick=()=>{const i=$("#nv-in");if(!i)return;i.value=(i.value&&!/\s$/.test(i.value)?i.value+" ":i.value)+"@"+b.dataset.n+" ";i.focus()});
+}
 function nvRenderChat(force){
   const e=$("#nv-msgs");if(!e)return;
   const all=[...nvMsgs];
@@ -1786,9 +1798,10 @@ function nvRenderChat(force){
   const stick=e.scrollHeight-e.scrollTop-e.clientHeight<40;
   const me=nvPseudo();
   const prefix=nvKeys.length<=keys.length&&nvKeys.every((k,j)=>k===keys[j]);
-  if(!prefix||!nvKeys.length){e.innerHTML=all.map(m=>nvMsgHtml(m,me)).join("")}
+  if(!all.length){e.innerHTML=nvEmpty();nvKeys=[];return}
+  if(!prefix||!nvKeys.length){e.innerHTML=all.map(m=>nvMsgHtml(m)).join("")}
   else for(let j=nvKeys.length;j<all.length;j++){
-    const t=document.createElement("div");t.innerHTML=nvMsgHtml(all[j],me);const d=t.firstChild;e.appendChild(d);
+    const t=document.createElement("div");t.innerHTML=nvMsgHtml(all[j]);const d=t.firstChild;e.appendChild(d);
     anim(d,[{opacity:0,transform:"translateY(12px) scale(.97)"},{opacity:1,transform:"none"}],{duration:340,easing:EASE});
   }
   nvKeys=keys;
@@ -1800,17 +1813,23 @@ async function nvPoll(){
   const L=encodeURIComponent(line),ch=line;
   try{const[a,b]=await Promise.all([fetch(`${DB}/consignes/${L}.json`).then(r=>r.json()),fetch(`${DB}/consignes/all.json`).then(r=>r.json()),genPoll()]);
     const n=[...nvFlat(b),...nvFlat(a),...genLines()];if(n.join("|")!==nvCons.join("|")){nvCons=n;nvRenderCons()}}catch(_){}
-  try{const j=await fetch(`${DB}/discussions/${L}.json?orderBy="$key"&limitToLast=60`).then(r=>r.json());
+  nvBeat();
+  try{const j=await fetch(`${DB}/${nvChatPath()}.json?orderBy="$key"&limitToLast=60`).then(r=>r.json());
     if(ch!==line)return;
-    if(j&&!j.error){nvMsgs=Object.values(j).filter(m=>m&&m.m);nvRenderChat()}}catch(_){}
+    if(j&&!j.error){nvMsgs=Object.values(j).filter(m=>m&&m.m);nvRenderChat()}
+    else if(!j){nvRenderChat()}}catch(_){}
+  try{const pr=await fetch(`${DB}/${nvPresPathOf()}.json`).then(r=>r.json());
+    if(ch!==line)return;
+    const now=rn(),list=Object.entries(pr&&!pr.error?pr:{}).filter(([,v])=>v&&v.n&&now-(v.t||0)<40000).map(([id,v])=>({id,n:String(v.n),av:v.av||""})).sort((a,b)=>(a.id===(acct&&acct.uid)?-1:b.id===(acct&&acct.uid)?1:a.n.localeCompare(b.n)));
+    nvRenderWho(list)}catch(_){}
 }
 function nvSend(){
   const inp=$("#nv-in"),txt=inp.value.trim();if(!txt)return;
   let p=nvPseudo();
   if(!p||lockRec)return;
-  const m={a:p,u:acct&&acct.uid,m:txt.slice(0,300),t:Date.now()};
+  const m={a:p,u:acct&&acct.uid,av:okAv(acct&&acct.av),m:txt.slice(0,300),t:Date.now()};
   nvLocal.push(m);inp.value="";nvRenderChat(true);
-  fetch(`${DB}/discussions/${encodeURIComponent(line)}.json`,{method:"POST",body:JSON.stringify(m)}).catch(()=>{});
+  fetch(`${DB}/${nvChatPath()}.json`,{method:"POST",body:JSON.stringify(m)}).catch(()=>{});
 }
 function nvSetDeparture(){
   const v=prompt("À quelle heure démarres-tu ? (HH:MM)",fmt(sTs(startIdx)));if(!v)return;
@@ -1838,7 +1857,7 @@ const NV_CR_H=20;
 const nvImp=n=>/\bRER\b|\bGare\b|Métro|Tramway|\bTram\b|\bT[0-9]{1,2}\b|Transilien|Pôle d.échanges|Aéroport/i.test(n);
 function view(){
   const d=DATA[line],s=R(),col=d.c;
-  setLineTheme(line);CORR=null;nvChatSig="";nvCons=[];nvMsgs=[];nvLocal=[];nvConsSig="";nvKeys=[];nvPrevI=null;nvAnc=null;nvShown=0;cancelAnimationFrame(nvTw);nvR2a=null;
+  setLineTheme(line);CORR=null;nvChatSig="";nvCons=[];nvMsgs=[];nvLocal=[];nvConsSig="";nvKeys=[];nvPresT=0;nvPresSig="";nvPrevI=null;nvAnc=null;nvShown=0;cancelAnimationFrame(nvTw);nvR2a=null;
   nvShow(`<div class="nv3" style="--lc:${col};--li:${ink(col)}">
     <header class="nv3-h">
       <button type="button" class="nv3-home" id="nv-home" title="Retour à l’accueil" aria-label="Accueil"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-6h4v6"/></svg></button>
@@ -1876,9 +1895,10 @@ function view(){
           </div></section>
       </div>
       <section class="nv3-c nv3-r" style="--d:.32s">
-        <span class="nv3-lab">Discussions</span>
+        <span class="nv3-lab">Discussions${window.SVROOM?" · ton serveur":""}</span>
+        <div class="nv3-who" id="nv-who"></div>
         <div class="nv3-msgs" id="nv-msgs"></div>
-        <div class="nv3-in"><input id="nv-in" type="text" maxlength="300" placeholder="Écrire un message…" autocomplete="off"><button type="button" id="nv-send">Envoyer</button></div>
+        <div class="nv3-in"><input id="nv-in" type="text" maxlength="300" placeholder="Écrire aux conducteurs de la ligne ${esc(line)}…" autocomplete="off"><button type="button" id="nv-send">Envoyer</button></div>
       </section>
     </div></div>`);
   $("#nv-quit").onclick=quit;
@@ -1886,7 +1906,7 @@ function view(){
   $("#nv-next").onclick=next;$("#nv-prev").onclick=prev;
   NVH.querySelectorAll(".nv3-mini button").forEach(b=>b.onclick=()=>ecart(+b.dataset.v));
   $("#nvc").onclick=nvSetDeparture;
-  $("#nv-send").onclick=nvSend;
+  $("#nv-send").onclick=nvSend;{const m0=$("#nv-msgs");if(m0)m0.innerHTML=nvEmpty()}
   $("#nv-in").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();nvSend()}};
   if(window.ResizeObserver){const ro=new ResizeObserver(()=>{if(line!=null&&dir!==null&&$("#nv-ls"))nvList(i-startIdx,dl*60000,1,true)});ro.observe($("#nv-ls"))}
   clearInterval(nvT);nvT=setInterval(nvPoll,4000);nvPoll();
@@ -2153,7 +2173,7 @@ let tab="d";
 function mark(){document.querySelectorAll("#hdr nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));clock()}
 document.querySelectorAll("#hdr nav button").forEach(b=>b.onclick=()=>{if(line!=null&&dir!==null)leave();line=null;dir=null;b.dataset.t==="f"?fichesMenu():b.dataset.t==="x"?expView():b.dataset.t==="s"?openSrv():home()});
 /* ---------- serveurs privés : chargement à la demande de serveur.js ---------- */
-const SRV_V=21;let _srvP=null;
+const SRV_V=22;let _srvP=null;
 function loadSrv(){
   if(window.SRV)return Promise.resolve(true);if(_srvP)return _srvP;
   _srvP=new Promise(res=>{const sc=document.createElement("script");sc.src="serveur.js?v="+SRV_V;sc.onload=()=>res(!!window.SRV);sc.onerror=()=>{_srvP=null;res(false)};document.head.appendChild(sc)});
@@ -2232,36 +2252,87 @@ function pseudoCheck(p){
   if(CFG.bad.some(w=>{const x=normS(String(w||""));return x&&k.includes(x)}))return"Ce pseudo n’est pas autorisé.";
   return"";
 }
+/* ---------- connexion Discord (remplace le choix d’un pseudo) ---------- */
+const DC_ID="1575157600050216970",DC_K="reg_discord_v1",DC_S="reg_dc_st",DC_F="reg_dc_from";
+let DCU=ls.get(DC_K);
+const dcOK=()=>!!(DCU&&DCU.id&&DCU.exp>Date.now());
+const okAv=u=>/^https:\/\/cdn\.discordapp\.com\//.test(String(u||""))?String(u):"";
+const dcAvHtml=(u,n,cls)=>{const v=okAv(u);return`<span class="${cls}">${v?`<img src="${esc(v)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<i>${esc((n||"?")[0].toUpperCase())}</i></span>`};
+const DCI='<rect x="3" y="8" width="18" height="9" rx="4"/><path d="M8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"/>';
+const DC_LOGO="https://static.vecteezy.com/system/resources/thumbnails/065/386/541/small/discord-white-icon-logo-app-transparent-background-premium-social-media-design-for-digital-download-free-png.png";
+const dcSvg=s=>{const e=document.createElement("span");e.innerHTML=`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DCI}</svg>`;return e.firstChild};
+const dcLogoImg=s=>`<img class="dc-ic" src="${DC_LOGO}" width="${s}" height="${s}" alt="" referrerpolicy="no-referrer" onerror="this.replaceWith(dcSvg(${s}))">`;
+function dcLogin(from){
+  const s=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  try{sessionStorage.setItem(DC_S,s);sessionStorage.setItem(DC_F,from||"")}catch(_){}
+  location.href="https://discord.com/oauth2/authorize?client_id="+DC_ID+"&response_type=token&scope=identify&redirect_uri="+encodeURIComponent(location.origin+location.pathname)+"&state="+encodeURIComponent(s);
+}
+async function dcReturn(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null,"",location.pathname+location.search);
+  let from="";try{from=sessionStorage.getItem(DC_F)||"";sessionStorage.removeItem(DC_F)}catch(_){}
+  if(h.get("error")){toast("Connexion Discord annulée.");return}
+  const tok=h.get("access_token");let ok=false;
+  try{ok=!!h.get("state")&&h.get("state")===sessionStorage.getItem(DC_S);sessionStorage.removeItem(DC_S)}catch(_){}
+  if(!tok||!ok){toast("Connexion Discord invalide, réessaie.");return}
+  try{
+    const r=await fetch("https://discord.com/api/v10/users/@me",{headers:{Authorization:"Bearer "+tok}});if(!r.ok)throw 0;const u=await r.json();
+    const img=u.avatar?`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=64`:`https://cdn.discordapp.com/embed/avatars/${Number((BigInt(u.id)>>22n)%6n)}.png`;
+    DCU={id:String(u.id),name:String(u.global_name||u.username||"Joueur").replace(/[<>&"`]/g,"").replace(/\s+/g," ").trim().slice(0,20)||"Joueur",avatar:img,exp:Date.now()+(+h.get("expires_in")||604800)*1000};
+    ls.set(DC_K,DCU);window.__dcBack=from==="srv";
+    await dcAccount();toast("Connecté avec Discord");
+  }catch(_){toast("Discord injoignable, réessaie.")}
+}
+/* crée (ou retrouve) le compte lié à l’identifiant Discord : un compte = un Discord */
+async function dcAccount(){
+  const id=DCU.id,av=DCU.avatar,old=await jget("accounts/"+id);
+  if(old){
+    await jsend("PATCH","accounts/"+id,{seen:rn(),av,did:id,...(myIp?{ip:myIp}:{})});
+    acct={uid:id,pseudo:old.pseudo||DCU.name,av};
+  }else{
+    let p=DCU.name.replace(/[^\p{L}\p{N} ._-]/gu,"").replace(/\s+/g," ").trim();
+    if(p.length<3||pseudoCheck(p))p="Joueur-"+id.slice(-4);
+    const r=await jsend("PUT","accounts/"+id,{pseudo:p,key:normS(p),created:rn(),seen:rn(),ip:myIp||null,av,did:id});
+    if(!r.ok)throw new Error("put");
+    acct={uid:id,pseudo:p,av};hook(p,id);
+  }
+  ls.set(AK,acct);
+}
+function dcLogout(){
+  try{if(line!=null)leave()}catch(_){}
+  ls.del(AK);ls.del(DC_K);ls.del("reg_sv_cur");location.reload();
+}
+function accDraw(){
+  const b=document.getElementById("acc");if(!b)return;
+  if(!acct){b.hidden=true;return}
+  b.hidden=false;b.title="Mon compte Discord";b.onclick=accMenu;
+  b.innerHTML=dcAvHtml(acct.av,acct.pseudo,"acc-av")+`<b>${esc(acct.pseudo)}</b>`;
+}
+function accMenu(){
+  if(!acct||document.getElementById("acc-m"))return;
+  const o=document.createElement("div");o.className="ovl";o.id="acc-m";
+  o.innerHTML=`<div class="card dc-gate" role="dialog" aria-label="Mon compte"><div class="dc-me">${dcAvHtml(acct.av,acct.pseudo,"dc-av")}<div><b>${esc(acct.pseudo)}</b><small>Connecté avec Discord</small></div></div>
+  <p>Ce pseudo et cet avatar apparaissent dans les discussions de ligne et sur tes serveurs.</p>
+  <button type="button" class="btn" data-o="out">Se déconnecter</button><button type="button" class="btn g" data-o="x">Fermer</button></div>`;
+  document.body.appendChild(o);
+  o.addEventListener("mousedown",e=>{if(e.target===o)o.remove()});
+  o.querySelector('[data-o="x"]').onclick=()=>o.remove();
+  o.querySelector('[data-o="out"]').onclick=dcLogout;
+}
 function signup(){
-  return new Promise(res=>{
+  return new Promise(async res=>{
     if(document.getElementById("signup"))return;
+    if(dcOK()){try{await dcAccount();accDraw();return res()}catch(_){}}   /* déjà connecté à Discord : compte créé sans rien demander */
     const o=document.createElement("div");o.className="ovl";o.id="signup";
-    o.innerHTML=`<form class="card" autocomplete="off" novalidate>
+    o.innerHTML=`<div class="card dc-gate" role="dialog" aria-label="Connexion">
+      <span class="dc-logo">${dcLogoImg(44)}</span>
       <h2>Bienvenue</h2>
-      <p>Choisis un pseudo : il sera visible dans les discussions.</p>
-      <label class="srch"><input id="su-p" maxlength="20" placeholder="Ton pseudo" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Pseudo"></label>
-      <p class="rm-err" id="su-e" role="alert"></p>
-      <button class="btn" id="su-b" type="submit">Entrer</button></form>`;
+      <p>Connecte-toi avec Discord pour entrer. Un compte Discord = un joueur : plus de pseudo à choisir.</p>
+      <ul class="dc-pts"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ton pseudo et ton avatar Discord sont repris dans les discussions.</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tu retrouves tes serveurs privés sur tous tes appareils.</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Nous ne recevons ni ton mot de passe ni ton e-mail.</li></ul>
+      <button type="button" class="btn dc-btn" id="dc-go">${dcLogoImg(24)}Se connecter avec Discord</button>
+      <p class="rm-err" id="su-e" role="alert"></p></div>`;
     document.body.appendChild(o);
-    const f=o.querySelector("form"),inp=o.querySelector("#su-p"),err=o.querySelector("#su-e"),btn=o.querySelector("#su-b");
-    setTimeout(()=>inp.focus(),60);
-    const fail=m=>{err.textContent=m;btn.disabled=false;f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake")};
-    f.onsubmit=async ev=>{
-      ev.preventDefault();err.textContent="";
-      const p=inp.value.trim().replace(/\s+/g," "),bad=pseudoCheck(p);
-      if(bad)return fail(bad);
-      btn.disabled=true;
-      try{
-        await modCheck();if(lockRec){btn.disabled=false;return}
-        const all=await jget("accounts"),k=normS(p);
-        if(Object.values(all||{}).some(a=>a&&(a.key||normS(a.pseudo||""))===k))return fail("Ce pseudo est déjà pris, essaies-en un autre.");
-        const uid="u"+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
-        const rec={pseudo:p,key:k,created:rn(),seen:rn(),ip:myIp||null};
-        const r=await jsend("PUT",`accounts/${uid}`,rec);if(!r.ok)throw new Error("put");
-        acct={uid,pseudo:p};ls.set(AK,acct);hook(p,uid);
-        o.remove();res();
-      }catch(_){fail("Connexion impossible. Réessaie dans un instant.")}
-    };
+    o.querySelector("#dc-go").onclick=()=>{o.querySelector("#su-e").textContent="Redirection vers Discord…";dcLogin("")};
   });
 }
 function beat(){if(!acct||lockRec)return;const b={seen:rn()};if(myIp)b.ip=myIp;jsend("PATCH",`accounts/${acct.uid}`,b).catch(()=>{})}
@@ -2274,7 +2345,7 @@ async function modCheck(){
     ls.del(AK);acct=null;if(line!=null){leave();line=null;dir=null}nvHide();
     toast("Ton compte a été supprimé.");await signup();home();return;
   }
-  if(acct&&a&&a!==true&&a.pseudo&&a.pseudo!==acct.pseudo){acct.pseudo=a.pseudo;ls.set(AK,acct);toast(`Ton pseudo est maintenant « ${a.pseudo} »`)}
+  if(acct&&a&&a!==true&&a.pseudo&&a.pseudo!==acct.pseudo){acct.pseudo=a.pseudo;ls.set(AK,acct);toast(`Ton pseudo est maintenant « ${a.pseudo} »`);accDraw()}
   setLock(live(u)?{...u}:live(ip)?{...ip,type:"ban",ipban:true}:null);
 }
 function setLock(rec){
@@ -2325,10 +2396,13 @@ async function boot(){
   try{localStorage.removeItem("reg_rooms_v1")}catch(_){}
   acct=ls.get(AK);
   await Promise.all([getIp(),cfgLoad()]);
+  if(/access_token=|error=/.test(location.hash))await dcReturn();
+  if(acct&&(!/^\d{15,25}$/.test(String(acct.uid))||!dcOK())){ls.del(AK);acct=null}   /* ancien compte à pseudo ou session Discord expirée : reconnexion */
   await modCheck();
   if(!acct)await signup();
+  accDraw();
   await genPoll();home();
-  try{const back=/access_token=|error=/.test(location.hash);if(back||(ls.get("reg_discord_v1")&&ls.get("reg_sv_cur")))loadSrv().then(ok=>{if(ok){try{window.SRV.boot()}catch(_){}}})}catch(_){}
+  try{if(window.__dcBack||(ls.get("reg_discord_v1")&&ls.get("reg_sv_cur")))loadSrv().then(ok=>{if(ok){try{window.SRV.boot()}catch(_){}}})}catch(_){}
   setInterval(modCheck,6000);setInterval(()=>{if(acct&&!lockRec)genPoll()},15000);
   setInterval(()=>cfgLoad().then(cfgApply),15000);setInterval(bnrDraw,20000);
   setInterval(beat,60000);setInterval(lockTick,1000);beat();
@@ -2496,7 +2570,7 @@ Object.keys(PAGE_RANK).forEach(n=>{const f=window[n];if(typeof f!=="function")re
     {el:".nv3-dlt",t:"Écart horaire",p:"Règle ton avance ou ton retard avec +5, +1, -1 et -5 minutes : les heures de passage s’ajustent."},
     {el:".nv3-cons",pad:4,t:"Consignes de régulation",p:"Les consignes automatiques (attendre, limiter les arrêts…) et celles envoyées pour ta ligne s’affichent ici."},
     {el:()=>{const e=document.querySelector("#ar1n");return e&&e.closest(".nv3-c")},pad:4,t:"Arrivée",p:"Le terminus et le temps estimé avant d’y arriver, mis à jour selon ton écart."},
-    {el:".nv3-r",pad:4,t:"Discussions",p:"Échange avec les autres régulateurs de la même ligne."},
+    {el:".nv3-r",pad:4,t:"Discussions",p:"Écris aux autres conducteurs de la même ligne (de ton serveur si tu en as rejoint un). Touche un nom pour le mentionner."},
     {el:"#nvc",t:"Heure de départ",p:"Touche l’horloge pour régler l’heure de départ de ton service."},
     {el:"#nv-home",t:"Retour à l’accueil",p:"Ce bouton te ramène à l’accueil. Le bouton avec l’indice de ligne te ramène à l’écran précédent."}
   ];
