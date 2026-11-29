@@ -34,13 +34,13 @@
 :root{
   --page:#0e1628;        /* fond de page */
   --bar:#162343;         /* barre du haut */
-  --ink:#425ba2;         /* texte sur surface claire */
+  --ink:#050d9e;         /* texte sur surface claire */
   --blue:#2458c4;        /* action principale */
   --blue-h:#2f66d8;      /* action principale (survol) */
   --blue-d:#173c8c;      /* bleu profond (hero) */
   --surface:#e6ebf5;     /* cartes */
   --surface-2:#f4f6fb;   /* champs / sous-blocs */
-  --muted:#425ba2;       /* texte secondaire sur clair */
+  --muted:#050d9e;       /* texte secondaire sur clair */
   --line:rgba(18,40,90,.14);
   --on-dark:#fff;
   --on-dark-2:rgba(255,255,255,.72);
@@ -48,7 +48,7 @@
   --led:#ff8a00;         /* accent LED (focus, A/B, coches) */
   --warn-bg:#f3ead3;--warn-ink:#5f4a1c;--warn-bar:#d9b45a;
   --ok:#0a8a4a;--late:#d6281c;
-  --y:#425ba2;           /* « à l’heure » = encre */
+  --y:#050d9e;           /* « à l’heure » = encre */
   --lc:#2458c4;          /* couleur de ligne (réglée par le JS) */
   --bf:brightness(0) invert(17%) sepia(95%) saturate(3500%) hue-rotate(215deg);
   --arr:none;            /* filtre des flèches : blanches par défaut */
@@ -130,7 +130,7 @@ button.row:hover{transform:translateY(-1px);background:#eef2fa}
 button.row:active{transform:scale(.99)}
 .row.off{cursor:default}
 .rowx.off .row{background:#c3c9d8;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.rowx.off .dn{color:#7a839e}
+.rowx.off .dn{color:#929292}
 .rowx.off .tb b{opacity:.5}
 .rowx.off .more{cursor:default;pointer-events:none;opacity:.35}
 .lb{position:relative;isolation:isolate;flex:0 0 128px;width:128px;display:flex;align-items:center;justify-content:center;font-size:clamp(38px,8vw,56px);font-weight:700;letter-spacing:-.02em;background:var(--lc)}
@@ -148,6 +148,9 @@ button.row:active{transform:scale(.99)}
 .seg button small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
 .seg button b{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:clamp(15px,3.4vw,21px);line-height:1.15}
 .seg button:not(.on) .rer{background:#fff;border-radius:5px;padding:2px 3px}
+.rer.r-gr,.rer.r-old{display:none}
+.rowx.off .rer.r-on{display:none}.rowx.off .rer.r-gr{display:inline}
+.seg button.on .rer.r-on{display:none}.seg button.on .rer.r-old{display:inline}
 .seg button.on{background:var(--surface);color:var(--ink);--arr:var(--bf)}
 
 /* ---------- Partiel libre ---------- */
@@ -786,7 +789,157 @@ html,body{background:var(--bgx) fixed,var(--page)}
 .nv3-bl{display:inline-flex;align-items:center;flex:none}
 .nv3-busl{height:16px;width:auto;display:block;pointer-events:none}
 .nv3-p{flex:none;font-style:normal;font-weight:800;font-size:11px;line-height:20px;height:20px;min-width:30px;padding:0 8px;text-align:center;border-radius:5px;background:var(--pc);color:var(--pi)}
-</style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button></nav></div></header><main id="app"></main>
+
+/* =========================================================
+   EXPLOITATION + CATÉGORIES DE LIGNES
+   ========================================================= */
+.cat{display:flex;flex-direction:column;gap:0}
+.cat+.cat{margin-top:22px}
+.cathd{display:flex;align-items:center;gap:14px;width:100%;padding:10px 16px;border:0;border-radius:10px;background:var(--glass);color:#fff;cursor:pointer;font:inherit;font-weight:700;text-align:left;transition:background .2s}
+.cathd:hover{background:rgba(255,255,255,.2)}
+.cathd .ci{height:38px;width:auto;max-width:160px;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.cathd .cn{margin-left:auto;font-size:14px;color:var(--on-dark-2);letter-spacing:.02em}
+.cathd .chev{height:16px;width:auto;flex:none;transition:transform .55s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.cat.shut .chev{transform:rotate(-90deg)}
+.catbd{padding-top:12px}
+.catin{display:flex;flex-direction:column;gap:12px;will-change:transform}
+.cat.hid .catbd{display:none}
+.lb.im{background:var(--bar)}
+.lb.im img{max-width:84%;max-height:64px;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.dn.lg{font-size:clamp(15px,2.9vw,22px);line-height:1.15}
+.rowx.off .tb b.end.na{opacity:1;color:#929292;font-size:14px;line-height:1.15;text-align:center;height:auto;min-height:48px;padding:4px 12px}
+@media(max-width:560px){.rowx.off .tb b.end.na{font-size:11.5px;padding:3px 6px;min-height:44px}.cathd .ci{height:32px}}
+
+.ex-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.ex-st{padding:12px 16px;border-radius:10px;background:var(--glass)}
+.ex-st b{display:block;font-size:clamp(26px,5vw,38px);line-height:1;font-variant-numeric:tabular-nums}
+.ex-st small{display:block;margin-top:4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--on-dark-2)}
+.ex-st.ok b{color:#5fe39a}.ex-st.ko b{color:#ff8b82}
+.ex-ctl{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+.ex-ctl .lab2{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.ex-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ex-chips .btn{padding:8px 16px;font-size:15px}
+.ex-g{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+.ex-g h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:clamp(18px,3.4vw,24px);font-weight:700;letter-spacing:-.01em;color:var(--on-dark)}
+.ex-g .gn{margin-left:auto;font-size:14px;color:var(--on-dark-2)}
+.ex-g .gn b{color:#5fe39a}
+.ex-l{display:flex;flex-direction:column;gap:8px}
+.exv{display:flex;align-items:center;gap:14px;padding:10px 14px 10px 10px;border-radius:8px;background:var(--surface);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.exv.off{background:#c3c9d8;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.exv .num{flex:none;width:84px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#d3d8e6;color:#050d9e;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.exv.off .num{background:#b4bbcf;color:#929292}
+.exv .mod{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.exv .mod b{font-size:clamp(16px,3vw,20px);line-height:1.15}
+.exv .mod small{font-size:13.5px;color:var(--muted);letter-spacing:.04em}
+.exv.off .mod b,.exv.off .mod small{color:#929292}
+.exv .ln{display:flex;flex-wrap:wrap;gap:4px;flex:0 1 auto;justify-content:flex-end;max-width:180px}
+.exv .dp{flex:0 0 150px;font-size:14px;font-weight:700;color:var(--muted)}
+.exv.off .dp{color:#929292}
+.exv .st{flex:0 0 112px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:var(--ok)}
+.exv .st:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.exv.off .st{color:var(--late)}
+.ex-none{padding:28px 8px;color:var(--on-dark-2);font-size:17px}
+@media(max-width:720px){
+  .exv{flex-wrap:wrap;gap:8px 12px}
+  .exv .mod{flex:1 1 calc(100% - 110px)}
+  .exv .ln{max-width:none;justify-content:flex-start;flex:1 1 100%;order:3}
+  .exv .dp{flex:1 1 auto;order:4}.exv .st{flex:0 0 auto;order:5}
+  .ex-stats{gap:6px}.ex-st{padding:10px 12px}
+}
+
+/* ===== v9 : indices plus lisibles, horaires, RER A, bus en noir ===== */
+.arr-n{filter:none!important;height:.9em;width:auto;vertical-align:-.1em;margin:0 4px}
+.lbg.s{font-size:18px;height:24px;min-width:40px;padding:0 8px}
+.lbg.m{font-size:23px;height:32px;min-width:52px;padding:0 10px}
+.lbg.l{font-size:29px;height:40px;min-width:62px;padding:0 12px}
+.lbg.xl{font-size:34px;height:48px;min-width:72px;padding:0 14px}
+.nv-pill{font-size:17px;min-width:34px}
+.nv3-p{font-size:15px;line-height:20px;height:20px;min-width:30px;padding:0 8px}
+.f-pt .tm{margin-left:auto;padding-left:14px;float:none}
+.f-top .f-end{margin-left:auto;flex:none}
+.f-times{justify-content:flex-start}
+.exv .mod b,.exv .mod small{color:#000}
+.exv.off .mod b,.exv.off .mod small{color:#929292}
+.f-card.walk .f-sub span{color:#000}
+
+/* ===== v9 : écran de conduite — refonte visuelle ===== */
+.nv3-h{height:70px;padding:0 18px;gap:16px;box-shadow:inset 0 -4px 0 var(--lc)}
+.nv3-home{width:44px;height:44px;border-radius:10px}
+.nv3-logo{gap:10px;padding:5px 8px;border-radius:10px;background:rgba(255,255,255,.07)}
+.nv3-logo .nv-pill{font-size:22px}
+.nv3-dir small{font-size:11px;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#9fb0d6}
+.nv3-dir b{font-size:clamp(20px,2.4vw,30px);margin-top:4px}
+.nv3-clk{font-size:34px;padding:8px 16px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.nv3-b{grid-template-columns:minmax(260px,31%) minmax(0,1.1fr) minmax(0,.85fr);gap:12px;padding:12px}
+.nv3-bar{display:none}
+.nv3-m{margin-right:0;gap:12px;grid-template-rows:minmax(0,1fr) 228px 190px}
+.nv3-m>.nv3-c:nth-child(2),.nv3-m>.nv3-c:nth-child(3){overflow:hidden}
+.nv3-c{background:#18244a;border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:14px 16px}
+.nv3-lab,.nv3-ar-h{font-family:Parisine,"Trebuchet MS",system-ui,sans-serif;font-size:12px;font-style:italic;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#8fa3d1}
+.nv3-ns{margin-top:10px;align-items:center}
+.nv3-ns span{font-size:clamp(26px,3vw,42px);line-height:1.08}
+.nv3-ns span::after{display:none}
+.nv3-ns em{font-size:clamp(20px,2vw,28px);font-style:normal;font-weight:800;padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.1);color:#fff;white-space:nowrap}
+.nv3-ns em:empty{display:none}
+.nv3-ls{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.nv3-cons{overflow:auto}
+.nv3-cons p{font-size:16px;line-height:1.35;margin-top:8px;padding:10px 12px 10px 14px;border-radius:10px;background:rgba(255,255,255,.05);border-left:4px solid var(--blue-h)}
+.nv3-cons p.f{background:rgba(255,138,0,.12);border-left-color:#ff8a00}
+.nv3-tools{display:grid;grid-template-columns:minmax(130px,170px) 1fr;gap:16px;margin-top:10px}
+.nv3-dlt{width:auto}
+.nv3-dbox{height:104px;padding:0;align-items:center;gap:5px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.nv3-dbox b{font-size:60px}.nv3-dbox small{font-size:13px;font-style:normal;color:#9fb0d6}
+.nv3-mini{display:grid;grid-template-columns:1fr 1fr 1px 1fr 1fr;gap:5px;margin-top:8px;align-items:stretch}
+.nv3-mini button{width:auto;height:36px;font-size:15px;border-radius:8px}
+.nv3-mini button[data-v="5"],.nv3-mini button[data-v="1"]{color:#ff9d92}
+.nv3-mini button[data-v="-1"],.nv3-mini button[data-v="-5"]{color:#7fe8a6}
+.nv3-nav{gap:10px}
+.nv3-nb{flex:1;height:auto;min-height:44px;border-radius:12px;font-size:19px;padding:0 16px}
+.nv3-nb.nx{background:var(--blue-h);font-size:24px;font-weight:800;flex:2}
+.nv3-nb.nx:hover:not([disabled]){background:#4378ea}
+.nv3-nb.pv{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22)}
+.nv3-nb.pv:hover:not([disabled]){background:rgba(255,255,255,.08)}
+.nv3-ar-r{align-items:center;margin-top:8px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.05)}
+.nv3-ar-r .n{font-size:clamp(18px,2vw,26px);font-weight:600}
+.nv3-ar-r:first-of-type .n{font-weight:800}
+.nv3-ar-r .t{font-size:clamp(26px,2.8vw,36px);display:flex;align-items:baseline;gap:3px}
+.nv3-ar-r .t small{font-size:13px;font-style:normal}
+.nv3-msgs{gap:8px;margin-top:10px}
+.nv3-msg{align-self:flex-start;max-width:90%;padding:8px 12px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.08);font-size:15px}
+.nv3-msg b{font-size:12.5px;opacity:.9}
+.nv3-msg.me{align-self:flex-end;background:var(--blue);border-radius:14px 14px 4px 14px}
+.nv3-msg.me b,.nv3-msg.me em{color:#fff}
+.nv3-in{margin-top:10px;gap:8px}
+.nv3-in input{height:44px;border-radius:12px;padding:0 14px;font-size:15px}
+.nv3-in button{height:44px;border-radius:12px;padding:0 18px;background:var(--blue)}
+@media(max-width:860px){.nv3-m{grid-template-rows:none}.nv3-b{grid-template-columns:1fr}.nv3-h{height:62px}.nv3-clk{font-size:24px}.nv3-tools{grid-template-columns:1fr}}
+
+/* ===== v10 : charte des indices — boîte 14 × 9 u ; marges 2 u gauche/droite, 1 u haut/bas ; chiffres gras de 10 × 7 u ===== */
+.lbg,.nv-pill,.nv3-p{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;aspect-ratio:14/9;padding:0;min-width:0;line-height:1;font-weight:700;letter-spacing:0;white-space:nowrap;overflow:hidden;font-variant-numeric:lining-nums}
+.ixs{display:block;width:100%;height:100%;overflow:visible}
+.lbg.s{height:24px;width:37.33px;font-size:26.7px;padding:0;min-width:0}
+.lbg.m{height:32px;width:49.78px;font-size:35.6px;padding:0;min-width:0}
+.lbg.l{height:40px;width:62.22px;font-size:44.4px;padding:0;min-width:0}
+.lbg.xl{height:48px;width:74.67px;font-size:53.3px;padding:0;min-width:0}
+.nv-pill{height:36px;width:56px;font-size:40px;border-radius:2px}
+.nv3-logo .nv-pill{height:40px;width:62.22px;font-size:44.4px}
+.nv3-p{height:22px;width:34.22px;font-size:24.4px;border-radius:2px}
+
+/* ===== bandeaux d'information (administration) ===== */
+#bnr{position:relative;z-index:31}
+#bnr .bn{display:flex;align-items:center;gap:12px;padding:10px clamp(14px,4vw,40px);color:#fff;font-weight:700;line-height:1.3;animation:bnin .45s cubic-bezier(.2,.8,.2,1) both}
+#bnr .bn:first-child{padding-top:calc(10px + env(safe-area-inset-top))}
+#bnr:not(:empty)+#hdr{padding-top:0}
+#bnr .bn-i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.2)}
+#bnr .bn-x{flex:1;min-width:0;overflow-wrap:anywhere;font-size:clamp(14px,2.6vw,17px)}
+#bnr .bn-c{flex:none;border:0;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.18);color:inherit;cursor:pointer;display:grid;place-items:center}
+#bnr .bn-c:hover{background:rgba(0,0,0,.32)}
+#bnr .k-info{background:linear-gradient(90deg,#1d4ab0,#2f66d8)}
+#bnr .k-warn{background:linear-gradient(90deg,#ff8a00,#ffa733);color:#201000}#bnr .k-warn .bn-i{background:rgba(0,0,0,.14)}
+#bnr .k-alert{background:linear-gradient(90deg,#b81e14,#e5372b)}
+#bnr .k-ok{background:linear-gradient(90deg,#08733d,#0fa05a)}
+@keyframes bnin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+</style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><div id="bnr" aria-live="polite"></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button><button data-t="x">Exploitation</button></nav></div></header><main id="app"></main>
 <script>
 
 const GAME_OFFSET=36e5;
@@ -819,7 +972,7 @@ window.Date=G})();
 const PROD=true;
 if(PROD){document.addEventListener("selectstart",e=>{if(!/^(INPUT|TEXTAREA)$/.test(e.target.tagName||""))e.preventDefault()});document.addEventListener("dragstart",e=>e.preventDefault());const k=e=>e.preventDefault();addEventListener("contextmenu",k);addEventListener("keydown",e=>{const c=e.key.toLowerCase();if(e.key==="F12"||(e.ctrlKey&&e.shiftKey&&"ijc".includes(c))||(e.ctrlKey&&(c==="u"||c==="s"))||(e.metaKey&&e.altKey&&"iuj".includes(c)))k(e)})}
 const DB="https://confluens-default-rtdb.europe-west1.firebasedatabase.app";
-let acct=null,myIp=null,CFG={lines:{},svc:{},bad:[],custom:{}},GEN={bc:[]},lockRec=null;
+let acct=null,myIp=null,CFG={lines:{},svc:{},bad:[],custom:{},banners:{}},GEN={bc:[]},lockRec=null;
 const ARR={
   bas:"https://image.noelshack.com/fichiers/2026/47/5/1795191436-fleche-ratp-bas-blanche.png",
   haut:"https://image.noelshack.com/fichiers/2026/47/5/1795191436-fleche-ratp-haute-blanche.png",
@@ -833,7 +986,9 @@ const ARR={
   walk:"https://image.noelshack.com/fichiers/2026/47/5/1795199625-prendre-mon-service-1.png",
   bus:"https://image.noelshack.com/fichiers/2026/47/5/1795201194-prendre-mon-service-2.png"
 };
+ARR.dn="https://image.noelshack.com/fichiers/2026/48/7/1795986634-fl-che-ratp-new.png";
 const ic=(k,cls="arr")=>`<img class="${cls}" src="${ARR[k]}" alt="">`;
+const icB=()=>`<img class="arr arr-n" src="${ARR.dn}" alt="">`;
 /* Couleurs Seine Sud Est — 134 #9a0e54 · 135 #ffbe00 · 142 #c4a2cb · 149 #6e6e00 · 233 #008080 · 242 #003da4 · 257 #74dc65 · 315 #dbac29 · 316 #c21727 · 433 #00643c · N76 #f51c28 */
 const LINE_COLOR={
   "257":"#74dc65",
@@ -853,7 +1008,27 @@ const TT={"134":[{"s":["Chaillot-Batignolles RER","Karakert","Alphand","Généra
 const N="https://image.noelshack.com/fichiers/2026/47/5/";
 const IMG={"257":"1795185323-257.png","134":"1795185378-257-1.png","135":"1795185417-257-2.png","142":"1795185461-257-3.png","149":"1795185536-257-4.png","233":"1795185595-257-5.png","315":"1795185634-257-6.png","316":"1795185670-257-7.png","433":"1795185714-257-8.png","N76":"1795185809-257-9.png","242":"1795185846-257-10.png"};
 const BSZ={"l-ico":"m","lg":"xl","btn-idl":"s","f-ico":"l","hlp-lg":"m"};
-const img=(n,c)=>{const col=LINE_COLOR[n]||"#0b6f86";const v=parseInt(col.slice(1),16);const dk=(((v>>16)*299+((v>>8)&255)*587+(v&255)*114)/1000>150);return `<span class="lbg ${BSZ[c]||"m"}" style="--lc:${col};--li:${dk?"#000":"#fff"}" role="img" aria-label="Ligne ${n}">${n}</span>`};
+/* Indices de ligne — charte : cadre 14 × 9 unités.
+   1–2 caractères : texte de 10 × 7 u (2 u de vide à gauche/droite, 1 u en haut/bas)
+   3 caractères et plus : texte de 11 × 5 u (1,5 u à gauche/droite, 2 u en haut/bas)
+   Le texte remplit exactement la zone (largeur ajustée), centré dans le cadre. */
+const IXFAM="Parisine,'Trebuchet MS',system-ui,sans-serif",IXC={},IXCTX=document.createElement("canvas").getContext("2d");
+function ixLay(n){
+  if(IXC[n])return IXC[n];
+  const ch=[...n],len=ch.length,W=len>=3?11:10,H=len>=3?5:7,c=IXCTX;
+  c.font="700 100px "+IXFAM;
+  const wh=c.measureText(n),inkH=(wh.actualBoundingBoxAscent+wh.actualBoundingBoxDescent)||1,u=H/inkH;
+  const g=ch.map((x,i)=>{const m=c.measureText(x);return{ch:x,pos:c.measureText(ch.slice(0,i).join("")).width,l:m.actualBoundingBoxLeft,r:m.actualBoundingBoxRight}});
+  const nat=(g[len-1].pos+g[len-1].r-(g[0].pos-g[0].l))*u,sx=len===1?1:W/nat;
+  const left=-g[0].l*u*sx,right=g[len-1].pos*u*sx+g[len-1].r*u*sx,sh=(14-(right-left))/2-left;
+  const y=(9-H)/2+wh.actualBoundingBoxAscent*u;
+  return IXC[n]={size:100*u,t:g.map(q=>`<text transform="translate(${(q.pos*u*sx+sh).toFixed(3)} ${y.toFixed(3)}) scale(${sx.toFixed(4)} 1)">${q.ch.replace(/[&<>]/g,"")}</text>`).join("")};
+}
+const ixIn=n=>{const L=ixLay(n);return `<g font-family="${IXFAM}" font-weight="700" font-size="${L.size.toFixed(3)}" fill="currentColor">${L.t}</g>`};
+const ix=n=>{n=String(n);return `<svg class="ixs" viewBox="0 0 14 9" data-n="${n.replace(/[&<>"]/g,"")}" aria-hidden="true">${ixIn(n)}</svg>`};
+const ixRefit=()=>{for(const k in IXC)delete IXC[k];document.querySelectorAll("svg.ixs").forEach(e=>{e.innerHTML=ixIn(e.dataset.n)})};
+if(document.fonts){document.fonts.load("700 100px Parisine").catch(()=>{}).then(()=>document.fonts.ready).then(ixRefit)}
+const img=(n,c)=>{const col=LINE_COLOR[n]||"#0b6f86";const v=parseInt(col.slice(1),16);const dk=(((v>>16)*299+((v>>8)&255)*587+(v&255)*114)/1000>150);return `<span class="lbg ${BSZ[c]||"m"}" style="--lc:${col};--li:${LTXT[n]||(dk?"#000":"#fff")}" role="img" aria-label="Ligne ${n}">${ix(n)}</span>`};
 const DATA={};
 const dec=(r,len)=>{const t=new Array(len).fill(null);let a=r[0],x=r[1];t[a]=x;for(let k=2;k<r.length;k++){x+=r[k];t[a+k-1]=x}return{o:a,e:a+r.length-2,t}};
 Object.entries(TT).forEach(([n,dirs])=>{DATA[n]={j:"",s:dirs.map(x=>x.s),C:dirs.map(x=>x.c.map(r=>dec(r,x.s.length))),c:LINE_COLOR[n]||"#0b6f86",night:n==="N76"}});
@@ -1057,7 +1232,11 @@ function leave(){fetch(`${DB}/live/${line}/${sid}.json`,{method:"DELETE"}).catch
 if(location.hash==="#seed")fetch(DB+"/lines.json",{method:"PUT",body:JSON.stringify(Object.fromEntries(Object.entries(DATA).map(([k,v])=>[k,{jours:v.j,couleur:v.c,sens1:v.s[0],sens2:v.s[1]}])))});
 addEventListener("pagehide",()=>{if(line)leave()});
 
-const ink=h=>{const n=parseInt(h.slice(1),16);return(((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150)?"#000":"#fff"};
+const LTXT={"134":"#FFFFFF","135":"#000000","136":"#FFFFFF","142":"#17072C","149":"#FFFFFF","218":"#FFFFFF","222":"#000000","224":"#FFFFFF","233":"#FFFFFF","236":"#000000","242":"#FFFFFF","257":"#000000","265":"#17072C","285":"#FFFFFF","286":"#FFFFFF","293":"#17072C","293a":"#17072C","293b":"#17072C","313":"#000000","314":"#000000","315":"#000000","316":"#FFFFFF","342":"#FFFFFF","344":"#FFFFFF","345":"#000000","349":"#000000","371":"#000000","376":"#000000","411":"#000000","415":"#FFFFFF","429":"#FFFFFF","430":"#17072C","431":"#000000","433":"#FFFFFF","458":"#FFFFFF"};
+let INKMAP=null;
+const ink=h=>{if(!INKMAP){INKMAP={};const all={...LINE_COLOR,...NEWCOL};for(const k in all)if(LTXT[k])INKMAP[String(all[k]).toLowerCase()]=LTXT[k]}
+  const m=INKMAP[String(h).toLowerCase()];if(m)return m;
+  const n=parseInt(h.slice(1),16);return(((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>150)?"#000":"#fff"};
 const SVC={"134":[[0,25],[7,33]],"135":[[4,31],[0,27]],"142":[[0,19],[14,33]],"149":[[0,15],[6,19]],"315":[[0,12],[13,25]],"316":[[7,30,"Narbérale - Rue de Cherbourg"],[14,37]],"433":[[19,28],[0,10]],"N76":[[21,42],[25,47,"Berthée - Rosenberg"]]};
 const PTK={"134":[0],"135":[1],"142":[0],"149":[0],"315":[0],"316":[0,1],"433":[1],"N76":[0,1]};
 ["233","242","257"].forEach(n=>{SVC[n]=DATA[n].s.map(s=>[0,s.length-1])});
@@ -1068,16 +1247,132 @@ const isFullRun=(n,k,a,e)=>{const[x,y]=svR(n,k);return a===x&&e===y};
 const svLab=(n,k)=>{const v=svc(n,k);return v[2]||DATA[n].s[k][v[1]]};
 function deps(n,k,c=2){const[a,e]=svc(n,k),p=!!SVC[n]||!!ovGet(n,k),now=Date.now(),o=[];for(const b of bases())for(const x of DATA[n].C[k]){if(x.t[a]==null||(p&&x.t[e]==null))continue;const ts=b+x.t[a]*MIN;if(ts>=now-3e4)o.push(ts)}return o.sort((q,w)=>q-w).slice(0,c)}
 const RER="https://image.noelshack.com/fichiers/2026/48/1/1795444285-design-sans-titre.png";
-const rer=s=>/ RER$/.test(s)?`<img class="rer" src="${RER}" alt="RER">`:"";
+const RER_ON="https://image.noelshack.com/fichiers/2026/48/7/1795986299-ajouter-un-sous-titre-2.png",RER_OFF="https://image.noelshack.com/fichiers/2026/48/7/1795986432-ajouter-un-sous-titre-3.png";
+const rer=s=>/ RER$/.test(s)?`<img class="rer r-on" src="${RER_ON}" alt="RER"><img class="rer r-gr" src="${RER_OFF}" alt="" aria-hidden="true"><img class="rer r-old" src="${RER}" alt="" aria-hidden="true">`:"";
 const short=s=>s.replace(/ RER$/,"");
 const sn=s=>/ RER$/.test(s)?`<span class="sn">${short(s)}${rer(s)}</span>`:short(s);
 const PLI=`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="6" r="2.6"/><path d="M6 15.4V11a3 3 0 0 1 3-3h6.4"/></svg>`;
 const HORIZON=120*MIN;
 
+
+/* ---------- Catégories de lignes (Bus / RER / Tramway) ---------- */
+const CI="https://image.noelshack.com/fichiers/2026/48/7/";
+const CATIMG={bus:CI+"1795980101-design-sans-titre-12.png",rer:CI+"1795980457-design-sans-titre-14.png",tram:CI+"1795980537-design-sans-titre-15.png"};
+const CATLAB={bus:"Bus",rer:"RER",tram:"Tramway"};
+let CATSHUT={};try{CATSHUT=JSON.parse(localStorage.getItem("sse_catshut")||"{}")||{}}catch(_){}
+/* Lignes ajoutées : informations indisponibles, affichage seul (ni jouables, ni cliquables) */
+const NEWL=[
+  ["136","Les Hauts d’Arlande","Néville - Centre","#4B2D1E"],
+  ["218","Chaillot-Batignolles RER","Calvire-et-Cuire - Métro","#372798"],
+  ["224","Gare d’Andoire","Maseval - Boulevard Militaire","#0264FF"],
+  ["236","Circulaire - Marigny - Jardins d’Europe",null,"#A4CE49"],
+  ["265","Chaillot-Batignolles RER","Saint-Firmin - Le Breuil RER","#73C2FC"],
+  ["293","Marigny – Jardins d’Europe","Le Petit-Passy – Rose Bertin / Andoire – Liberté","#FEBCCE"],
+  ["313","Athis-sur-Orge - Général Leclerc","Simonville RER","#41F5BF"],
+  ["314","Basse-Haie - Saverne - Strasbourg","Salerne-le-Roi RER","#FFD802"],
+  ["342","Salerne-le-Roi RER","Le Plessin-Mendinel - Val de Seine RER","#847B3E"],
+  ["344","Neuilly-aux-Roses - Les Pincevents","Mirancourt RER","#4A2C1D"],
+  ["345","Narbérale - Louison Bobet","Lycée de Mandres-les-Roses","#FFD804"],
+  ["349","Berthée - Cramain RER","Brévannes - Beauséjour","#EB7202"],
+  ["371","Simonville - Portvaillant","Alises - Houdan","#A5CE4E"],
+  ["376","Cramain - Université RER","Le Plessin-Mendinel - Val de Seine RER","#A7CE4A"],
+  ["411","Sous-Préfecture - Champagne","Sénia - Métro","#EE7100"],
+  ["415","Le Plessin-Mendinel - Val de Seine RER","Chaillot-Batignolles RER","#0366FD"],
+  ["429","Coeur de Berthée","Sarazel RER - Madeleine","#4B2D1E"],
+  ["458","Chaillot-Batignolles RER","Le Petit-Passy - Place des Victoires","#4B2D1E"]
+];
+const NEWCOL=Object.fromEntries(NEWL.map(x=>[x[0],x[3]]));
+const RERL=[{n:"A",img:CI+"1795980408-image-2026-11-29-202646746.png",a:null,b:null,dirs:["Branche de Chaillot-Batignolles","Branche de Marne la Vallée Chessy","Branche Cergy","Branche Poissy"]}];
+const TRAML=[{n:"T14",img:CI+"1795981798-design-sans-titre-17.png",a:"Cramain – Université",b:"Gare de Joinville-le-Pont"}];
+const NA='<b class="end na">informations indisponibles</b>';
+/* une ligne par direction (destination = terminus du sens), comme les autres lignes */
+const dirsOf=x=>x.dirs?x.dirs:x.b?[x.b,x.a]:x.a?[x.a]:["Sens 1","Sens 2"];
+function rowNA(x,dest,i){
+  const c=x.c||"#162343",lb=x.img?`<span class="lb im"><img src="${x.img}" alt="${esc(x.n)}" draggable="false"></span>`:`<span class="lb" style="color:${ink(c)}">${esc(x.n)}</span>`;
+  return `<div class="rowx off" style="--i:${i}"><div class="row off" style="--lc:${c}">${lb}<span class="dn${dest.length>38?" lg":""}">${sn(dest)}</span><span class="tb">${NA}</span></div><button class="more" disabled tabindex="-1" aria-hidden="true">${PLI}</button></div>`;
+}
+function rowsNA(x,i){return dirsOf(x).map((d,j)=>rowNA(x,d,i+j)).join("")}
+function catH(k,rows,n){
+  const shut=!!CATSHUT[k];
+  return `<section class="cat${shut?" shut hid":""}"><button type="button" class="cathd" data-c="${k}" aria-expanded="${!shut}" aria-label="${CATLAB[k]}"><img class="ci" src="${CATIMG[k]}" alt="" draggable="false"><span class="cn">${n} ligne${n>1?"s":""}</span><img class="chev" src="${ARR.bas}" alt="" draggable="false"${shut?' style="transform:rotate(-90deg)"':""}></button><div class="catbd"><div class="catin">${rows}</div></div></section>`;
+}
+/* repli animé : la flèche pivote, la liste "s'enroule" vers le haut sous l'en-tête (et se déroule à l'ouverture) */
+function catToggle(c){
+  const body=c.querySelector(".catbd"),inn=c.querySelector(".catin"),shut=!c.classList.contains("shut");
+  [body,inn].forEach(e=>e.getAnimations().forEach(x=>x.cancel()));
+  const hdr=c.querySelector(".chev");
+  hdr.style.transform=shut?"rotate(-90deg)":"rotate(0deg)";
+  c.classList.toggle("shut",shut);
+  if(!body.animate){c.classList.toggle("hid",shut);return}
+  const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  c.classList.remove("hid");
+  const h=body.scrollHeight,dur=Math.round(Math.min(950,Math.max(420,380+h/11))),ez="cubic-bezier(.65,0,.35,1)";
+  const hs=shut?[{height:h+"px",paddingTop:"12px"},{height:"0px",paddingTop:"0px"}]:[{height:"0px",paddingTop:"0px"},{height:h+"px",paddingTop:"12px"}];
+  const ts=shut?[{transform:"translateY(0)",opacity:1},{transform:`translateY(${-h}px)`,opacity:0}]:[{transform:`translateY(${-h}px)`,opacity:0},{transform:"translateY(0)",opacity:1}];
+  if(rm)ts.forEach(k=>k.transform="none");
+  body.style.overflow="hidden";
+  const a=body.animate(hs,{duration:dur,easing:ez,fill:"both"});
+  inn.animate(ts,{duration:dur,easing:shut?"cubic-bezier(.65,0,.35,1)":ez,fill:"both"});
+  a.onfinish=()=>{[body,inn].forEach(e=>e.getAnimations().forEach(x=>x.cancel()));body.style.overflow="";if(c.classList.contains("shut"))c.classList.add("hid")};
+}
+function catsH(list){
+  let i=list.length+1;
+  const bus=list.map(rowH).join("")+NEWL.map(x=>{const r=rowsNA({n:x[0],a:x[1],b:x[2],c:x[3]},i);i+=2;return r}).join("");
+  const rer=RERL.map(x=>{const r=rowsNA(x,i);i+=dirsOf(x).length;return r}).join("");
+  const tram=TRAML.map(x=>{const r=rowsNA(x,i);i+=2;return r}).join("");
+  return catH("bus",bus,Object.keys(DATA).length+NEWL.length)+catH("rer",rer,RERL.length)+catH("tram",tram,TRAML.length);
+}
+
+/* ---------- Exploitation : effectifs ---------- */
+/* [numéro, constructeur, modèle, immatriculation, lignes[], dépôt, en service] — export citineo-grand-paris-confluens-vehicules.json */
+const FLEET=[["1677","Irisbus","Citelis 18",null,["257"],"Berthée",0],["1900","Heuliez Bus","GX337 ELEC","GE - 156 - GU",["134"],"Brévannes-lès-Roses",1],["1901","Heuliez Bus","GX337 ELEC","GE - 984 - SZ",["134"],"Brévannes-lès-Roses",1],["1902","Heuliez Bus","GX337 ELEC","GE - 237 - HP",["134"],"Brévannes-lès-Roses",1],["1903","Heuliez Bus","GX337 ELEC","GD - 494 - KY",["134"],"Brévannes-lès-Roses",1],["1904","Heuliez Bus","GX337 ELEC","GG - 384 - RP",["134"],"Brévannes-lès-Roses",1],["1905","Heuliez Bus","GX337 ELEC","GF - 302 - BY",["134"],"Brévannes-lès-Roses",1],["1906","Heuliez Bus","GX337 ELEC","GE - 089 - VA",["134"],"Brévannes-lès-Roses",1],["1907","Heuliez Bus","GX337 ELEC","GC - 851 - JD",["134"],"Brévannes-lès-Roses",1],["1908","Heuliez Bus","GX337 ELEC","GG - 774 - KV",["134"],"Brévannes-lès-Roses",1],["1909","Heuliez Bus","GX337 ELEC","GC - 396 - BK",["134"],"Brévannes-lès-Roses",1],["1910","Heuliez Bus","GX337 ELEC","GF - 725 - ZZ",["224"],"Brévannes-lès-Roses",1],["1911","Heuliez Bus","GX337 ELEC","GF - 620 - FW",["224"],"Brévannes-lès-Roses",1],["1912","Heuliez Bus","GX337 ELEC","GE - 328 - AN",["224"],"Brévannes-lès-Roses",1],["1913","Heuliez Bus","GX337 ELEC","GG - 781 - BK",["224"],"Brévannes-lès-Roses",1],["1914","Heuliez Bus","GX337 ELEC","GF - 942 - GT",["224"],"Brévannes-lès-Roses",1],["1915","Heuliez Bus","GX337 ELEC","GF - 245 - HR",["224"],"Brévannes-lès-Roses",1],["1916","Heuliez Bus","GX337 ELEC","GC - 323 - YO",["224"],"Brévannes-lès-Roses",1],["1917","Heuliez Bus","GX337 ELEC","GC - 424 - XE",["224"],"Brévannes-lès-Roses",1],["1918","Heuliez Bus","GX337 ELEC","GF - 925 - IM",["224"],"Brévannes-lès-Roses",1],["1919","Heuliez Bus","GX337 ELEC","GE - 512 - BY",["224"],"Brévannes-lès-Roses",1],["1920","Heuliez Bus","GX337 ELEC","GA - 822 - IK",["224"],"Brévannes-lès-Roses",1],["1921","Heuliez Bus","GX337 ELEC","GA - 492 - FG",["224"],"Brévannes-lès-Roses",1],["1922","Heuliez Bus","GX337 ELEC","GG - 862 - DH",["224"],"Brévannes-lès-Roses",1],["1923","Heuliez Bus","GX337 ELEC","GE - 842 - JY",["224"],"Brévannes-lès-Roses",1],["1924","Heuliez Bus","GX337 ELEC","GE - 754 - SS",["224"],"Brévannes-lès-Roses",1],["1925","Heuliez Bus","GX337 ELEC","GC - 319 - MB",["224"],"Brévannes-lès-Roses",1],["1926","Heuliez Bus","GX337 ELEC","GA - 980 - LF",["224"],"Brévannes-lès-Roses",1],["2902","Heuliez Bus","GX337 GNV",null,["GMR"],"VOO",1],["3001","Bolloré","Bluebus 12","GF - 852 - DG",["136","236"],"Brévannes-lès-Roses",0],["3002","Bolloré","Bluebus 12","GF - 200 - RV",["136","236"],"Brévannes-lès-Roses",0],["3003","Bolloré","Bluebus 12","GG - 959 - NJ",["136","236"],"Brévannes-lès-Roses",0],["3004","Bolloré","Bluebus 12","GD - 723 - SQ",["136","236"],"Brévannes-lès-Roses",0],["3005","Bolloré","Bluebus 12","GE - 804 - ID",["136","236"],"Brévannes-lès-Roses",0],["3006","Bolloré","Bluebus 12","GG - 295 - XL",["136","236"],"Brévannes-lès-Roses",0],["3007","Bolloré","Bluebus 12","GC - 128 - MB",["136","236"],"Brévannes-lès-Roses",0],["3008","Bolloré","Bluebus 12","GB - 732 - OD",["136","236"],"Brévannes-lès-Roses",0],["3009","Bolloré","Bluebus 12","GG - 996 - ET",["136","236"],"Brévannes-lès-Roses",0],["3010","Bolloré","Bluebus 12","GA - 310 - RB",["136","236"],"Brévannes-lès-Roses",0],["3011","Bolloré","Bluebus 12","GG - 660 - GN",["136","236"],"Brévannes-lès-Roses",0],["3012","Bolloré","Bluebus 12","GB - 397 - MO",["136","236"],"Brévannes-lès-Roses",0],["3013","Bolloré","Bluebus 12","GE - 759 - LY",["136","236"],"Brévannes-lès-Roses",0],["3014","Bolloré","Bluebus 12","GA - 254 - VZ",["136","236"],"Brévannes-lès-Roses",0],["3015","Bolloré","Bluebus 12","GC - 953 - DU",["136","236"],"Brévannes-lès-Roses",0],["3016","Bolloré","Bluebus 12","GD - 783 - FC",["136","236"],"Brévannes-lès-Roses",0],["3016","Bolloré","Bluebus 12","GD - 783 - FC",["136","236"],"Brévannes-lès-Roses",0],["3017","Bolloré","Bluebus 12","GB - 693 - LM",["136","236"],"Brévannes-lès-Roses",0],["3018","Bolloré","Bluebus 12","GD - 298 - KM",["136","236"],"Brévannes-lès-Roses",0],["4179","MAN","Lion’s City A37 Hybride",null,["GMR"],"VOO",1],["4463","Heuliez Bus","GX437 Hybride",null,["GMR"],"VOO",0],["4951","Iveco","Urbanway 12 Hybride",null,["149"],"Brévannes-lès-Roses",1],["5003","MAN","Lion’s City 12G EfficientHybrid","GB - 368 - JF",["142"],"Berthée",0],["5004","MAN","Lion’s City 12G EfficientHybrid","GB - 857 - QB",["142"],"Berthée",0],["5005","MAN","Lion’s City 12G EfficientHybrid","GB - 582 - HZ",["142"],"Berthée",0],["5006","MAN","Lion’s City 12G EfficientHybrid","GB - 186 - ZO",["142"],"Berthée",0],["5007","MAN","Lion’s City 12G EfficientHybrid","GB - 798 - VH",["142"],"Berthée",0],["5008","MAN","Lion’s City 12G EfficientHybrid","GB - 168 - WF",["142"],"Berthée",0],["5009","MAN","Lion’s City 12G EfficientHybrid","GB - 836 - UF",["142"],"Berthée",0],["5010","MAN","Lion’s City 12G EfficientHybrid","GB - 653 - GR",["142"],"Berthée",0],["5011","MAN","Lion’s City 12G EfficientHybrid","GB - 235 - SG",["142"],"Berthée",0],["5012","MAN","Lion’s City 12G EfficientHybrid","GB - 745 - RB",["142"],"Berthée",0],["5013","MAN","Lion’s City 12G EfficientHybrid","GB - 057 - VY",["142"],"Berthée",0],["5014","MAN","Lion’s City 12G EfficientHybrid","GB - 943 - BZ",["142"],"Berthée",0],["5015","MAN","Lion’s City 12G EfficientHybrid","GB - 840 - UQ",["142"],"Berthée",0],["5016","MAN","Lion’s City 12G EfficientHybrid","GB - 169 - LG",["142"],"Berthée",0],["5017","MAN","Lion’s City 12G EfficientHybrid","GB - 389 - YR",["142"],"Berthée",0],["5018","MAN","Lion’s City 12G EfficientHybrid","GB - 297 - VF",["142"],"Berthée",0],["5019","MAN","Lion’s City 12G EfficientHybrid","GB - 276 - PB",["142"],"Berthée",0],["5020","MAN","Lion’s City 12G EfficientHybrid","GB - 198 - VR",["142"],"Berthée",0],["5021","MAN","Lion’s City 12G EfficientHybrid","GB - 486 - AE",["142"],"Berthée",0],["5022","MAN","Lion’s City 12G EfficientHybrid","GB - 106 - WX",["142"],"Berthée",0],["5023","MAN","Lion’s City 12G EfficientHybrid","GB - 145 - MD",["142"],"Berthée",0],["5024","MAN","Lion’s City 12G EfficientHybrid","GA - 922 - ZA",["142"],"Berthée",0],["5025","MAN","Lion’s City 12G EfficientHybrid","GB - 480 - HO",["142"],"Berthée",0],["5026","MAN","Lion’s City 12G EfficientHybrid","GB - 571 - PN",["142"],"Berthée",0],["5027","MAN","Lion’s City 12G EfficientHybrid","GB - 053 - AB",["142"],"Berthée",0],["5028","MAN","Lion’s City 12G EfficientHybrid","GA - 832 - XI",["142"],"Berthée",0],["5029","MAN","Lion’s City 12G EfficientHybrid","GB - 336 - XU",["142"],"Berthée",0],["5030","MAN","Lion’s City 12G EfficientHybrid","GB - 822 - OJ",["142"],"Berthée",0],["5031","MAN","Lion’s City 12G EfficientHybrid","GC - 776 - DB",["142"],"Berthée",0],["5032","MAN","Lion’s City 12G EfficientHybrid","GC - 178 - HM",["142"],"Berthée",0],["5033","MAN","Lion’s City 12G EfficientHybrid","GB - 979 - DF",["142"],"Berthée",0],["5034","MAN","Lion’s City 12G EfficientHybrid","GA - 750 - VA",["142"],"Berthée",0],["5035","MAN","Lion’s City 12G EfficientHybrid","GB - 085 - NJ",["142"],"Berthée",0],["5036","MAN","Lion’s City 12G EfficientHybrid","GB - 017 - ZH",["142"],"Berthée",0],["5037","MAN","Lion’s City 12G EfficientHybrid","GA - 390 - WH",["142"],"Berthée",0],["5037","MAN","Lion’s City 12G EfficientHybrid",null,["142"],"Berthée",0],["5038","MAN","Lion’s City 12G EfficientHybrid","GA - 866 - PU",["142"],"Berthée",0],["5039","MAN","Lion’s City 12G EfficientHybrid","GA - 999 - GW",["142"],"Berthée",0],["5040","MAN","Lion’s City 12G EfficientHybrid","GA - 610 - XN",["142"],"Berthée",0],["5041","MAN","Lion’s City 12G EfficientHybrid","GA - 496 - WP",["142"],"Berthée",0],["5042","MAN","Lion’s City 12G EfficientHybrid","GB - 381 - KI",["142"],"Berthée",0],["5957","Irisbus","Citelis 12 Hybride",null,["GMR"],"VOO",1],["6256","Iveco","Urbanway 12 Hybride",null,["149"],"Brévannes-lès-Roses",1],["7133","Iveco","Urbanway 18 Hybride","FN - 570 - DF",["293"],"Brévannes-lès-Roses",0],["7134","Iveco","Urbanway 18 Hybride","FP - 351 - GE",["293"],"Brévannes-lès-Roses",0],["7135","Iveco","Urbanway 18 Hybride","FN - 461 - YM",["293"],"Brévannes-lès-Roses",0],["7136","Iveco","Urbanway 18 Hybride","FP - 622 - UV",["293"],"Brévannes-lès-Roses",0],["7137","Iveco","Urbanway 18 Hybride","FO - 646 - PW",["293"],"Brévannes-lès-Roses",0],["7138","Iveco","Urbanway 18 Hybride","FN - 502 - MQ",["293"],"Brévannes-lès-Roses",0],["7139","Iveco","Urbanway 18 Hybride","FN - 602 - JP",["293"],"Brévannes-lès-Roses",0],["7140","Iveco","Urbanway 18 Hybride","FP - 521 - CM",["293"],"Brévannes-lès-Roses",0],["7141","Iveco","Urbanway 18 Hybride","FO - 760 - AZ",["293"],"Brévannes-lès-Roses",0],["7142","Iveco","Urbanway 18 Hybride","FP - 219 - VE",["293"],"Brévannes-lès-Roses",0],["7143","Iveco","Urbanway 18 Hybride","FP - 783 - ZE",["293"],"Brévannes-lès-Roses",0],["7144","Iveco","Urbanway 18 Hybride","FO - 758 - EE",["293"],"Brévannes-lès-Roses",0],["7145","Iveco","Urbanway 18 Hybride","FO - 970 - GP",["293"],"Brévannes-lès-Roses",0],["7146","Iveco","Urbanway 18 Hybride","FP - 980 - RX",["293"],"Brévannes-lès-Roses",0],["7147","Iveco","Urbanway 18 Hybride","FP - 240 - NF",["293"],"Brévannes-lès-Roses",0],["7148","Iveco","Urbanway 18 Hybride","FN - 998 - JC",["293"],"Brévannes-lès-Roses",0],["7149","Iveco","Urbanway 18 Hybride","FP - 412 - LO",["293"],"Brévannes-lès-Roses",0],["7150","Iveco","Urbanway 18 Hybride","FN - 649 - OK",["293"],"Brévannes-lès-Roses",0],["7151","Iveco","Urbanway 18 Hybride","FO - 721 - EZ",["293"],"Brévannes-lès-Roses",0],["7152","Iveco","Urbanway 18 Hybride","FO - 387 - RQ",["293"],"Brévannes-lès-Roses",0],["7153","Iveco","Urbanway 18 Hybride","FP - 802 - WO",["293"],"Brévannes-lès-Roses",0],["7154","Iveco","Urbanway 18 Hybride","FO - 455 - JW",["293"],"Brévannes-lès-Roses",0],["7155","Iveco","Urbanway 18 Hybride","FN - 575 - IF",["293"],"Brévannes-lès-Roses",0],["7156","Iveco","Urbanway 18 Hybride","FO - 419 - GI",["293"],"Brévannes-lès-Roses",0],["7157","Iveco","Urbanway 18 Hybride","FP - 750 - HV",["293"],"Brévannes-lès-Roses",0],["7158","Iveco","Urbanway 18 Hybride","FO - 386 - LF",["293"],"Brévannes-lès-Roses",0],["7159","Iveco","Urbanway 18 Hybride","FP - 908 - ED",["293"],"Brévannes-lès-Roses",0],["7160","Iveco","Urbanway 18 Hybride","FP - 494 - EM",["293"],"Brévannes-lès-Roses",0],["7161","Iveco","Urbanway 18 Hybride","FN - 364 - RM",["293"],"Brévannes-lès-Roses",0],["7162","Iveco","Urbanway 18 Hybride","FO - 516 - EF",["293"],"Brévannes-lès-Roses",0],["7163","Iveco","Urbanway 18 Hybride","FN - 271 - ET",["293"],"Brévannes-lès-Roses",0],["7201","Iveco","Urbanway 12 GNV","GB-677-KK",["135","316","N76"],"Berthée",1],["7202","Iveco","Urbanway 12 GNV","GB - 366 - UH",["135","316","N76"],"Berthée",1],["7203","Iveco","Urbanway 12 GNV","GC - 158 - UT",["135","316","N76"],"Berthée",1],["7204","Iveco","Urbanway 12 GNV","GA - 957 - EJ",["135","316","N76"],"Berthée",1],["7205","Iveco","Urbanway 12 GNV","GA - 310 - VS",["135","316","N76"],"Berthée",1],["7206","Iveco","Urbanway 12 GNV","GC - 033 - JQ",["135","316","N76"],"Berthée",1],["7207","Iveco","Urbanway 12 GNV","GB - 838 - GE",["135","316","N76"],"Berthée",1],["7208","Iveco","Urbanway 12 GNV","GB - 707 - NZ",["135","316","N76"],"Berthée",1],["7209","Iveco","Urbanway 12 GNV","GC - 533 - DF",["135","316","N76"],"Berthée",1],["7210","Iveco","Urbanway 12 GNV","GA - 998 - VU",["135","316","N76"],"Berthée",1],["7211","Iveco","Urbanway 12 GNV","GC - 756 - ST",["135","316","N76"],"Berthée",1],["7212","Iveco","Urbanway 12 GNV","GB - 706 - AB",["135","316","N76"],"Berthée",1],["7213","Iveco","Urbanway 12 GNV","GA - 566 - WN",["135","316","N76"],"Berthée",1],["7214","Iveco","Urbanway 12 GNV","GB - 028 - LL",["135","316","N76"],"Berthée",1],["7408","Alstom","Aptis","GA - 543 - UT",["149"],"Brévannes-lès-Roses",1],["7409","Alstom","Aptis","GA - 425 - SU",["149"],"Brévannes-lès-Roses",1],["7410","Alstom","Aptis","GC - 496 - AI",["149"],"Brévannes-lès-Roses",1],["7411","Alstom","Aptis","GE - 683 - PV",["149"],"Brévannes-lès-Roses",1],["7412","Alstom","Aptis","GE - 945 - VT",["149"],"Brévannes-lès-Roses",1],["7413","Alstom","Aptis","GB - 185 - HK",["149"],"Brévannes-lès-Roses",1],["7414","Alstom","Aptis","GG - 236 - QP",["149"],"Brévannes-lès-Roses",1],["7415","Alstom","Aptis","GB - 625 - RR",["149"],"Brévannes-lès-Roses",1],["7416","Alstom","Aptis","GG - 887 - GB",["149"],"Brévannes-lès-Roses",1],["7417","Alstom","Aptis","GB - 162 - AT",["149"],"Brévannes-lès-Roses",1],["7418","Alstom","Aptis","GG - 207 - IS",["149"],"Brévannes-lès-Roses",1],["7419","Alstom","Aptis","GD - 216 - TB",["149"],"Brévannes-lès-Roses",1],["7463","MAN","Lion’s City A21 GNV",null,["GMR"],"VOO",1],["8805","Irisbus","Citelis 12",null,["GMR"],"VOO",1],["8932","Iveco","Urbanway 12",null,["GMR"],"VOO",1],["9600","Solaris","Urbino 18 IV GNV","FK - 011 - VA",["376"],"Berthée",1],["9601","Solaris","Urbino 18 IV GNV","FL - 639 - QO",["376"],"Berthée",1],["9602","Solaris","Urbino 18 IV GNV","FN - 837 - KF",["376"],"Berthée",1],["9603","Solaris","Urbino 18 IV GNV","FA - 945 - CU",["376"],"Berthée",1],["9604","Solaris","Urbino 18 IV GNV","FL - 046 - FI",["376"],"Berthée",1],["9605","Solaris","Urbino 18 IV GNV","FM - 592 - HG",["376"],"Berthée",1],["9606","Solaris","Urbino 18 IV GNV","FN - 740 - HO",["376"],"Berthée",1],["9607","Solaris","Urbino 18 IV GNV","FK - 193 - UQ",["376"],"Berthée",1],["9608","Solaris","Urbino 18 IV GNV","FK - 386 - VJ",["376"],"Berthée",1],["9609","Solaris","Urbino 18 IV GNV","FO - 043 - FK",["376"],"Berthée",1],["9610","Solaris","Urbino 18 IV GNV","FM - 194 - LM",["376"],"Berthée",1],["9611","Solaris","Urbino 18 IV GNV","FK - 099 - IO",["376"],"Berthée",1],["9612","Solaris","Urbino 18 IV GNV","FO - 677 - KL",["376"],"Berthée",1],["9613","Solaris","Urbino 18 IV GNV","FW - 358 - MW",["376"],"Berthée",1],["9614","Solaris","Urbino 18 IV GNV","FM - 345 - OW",["376"],"Berthée",1],["9615","Solaris","Urbino 18 IV GNV","FK - 230 - DJ",["376"],"Berthée",1],["9616","Solaris","Urbino 18 IV GNV","FN - 666 - RN",["376"],"Berthée",1],["9617","Solaris","Urbino 18 IV GNV","FK - 284 - GF",["376"],"Berthée",1],["9951","MAN","Lion’s City A37",null,["GMR"],"VOO",1],["Pas de numéro","Volvo","7900E",null,["345"],"Brévannes-lès-Roses",1],["Pas de numéro","Volvo","7900AE",null,["GMR"],"VOO",1]].map(r=>({n:r[0],c:r[1],m:r[2],im:r[3],L:r[4],d:r[5],s:!!r[6]}));
+const EXBY=[["ligne","Ligne"],["constructeur","Constructeur"],["materiel","Matériel"],["depot","Dépôt"],["statut","Statut"]];
+const EX={by:"ligne",q:""};
+const expCol=n=>LINE_COLOR[n]||NEWCOL[n]||"#6b7280";
+const expPill=n=>{const c=expCol(n);return `<span class="lbg s" style="--lc:${c};--li:${ink(c)}">${ix(n)}</span>`};
+const exNum=v=>parseInt(v.n,10);
+const exKey=v=>EX.by==="ligne"?v.L.join("|"):EX.by==="constructeur"?v.c:EX.by==="materiel"?v.c+" "+v.m:EX.by==="depot"?v.d:(v.s?"En service":"Hors service");
+const exCmp=(a,b)=>a.localeCompare(b,"fr",{numeric:true});
+function exMatch(v,q){
+  if(!q)return true;
+  const h=normS([v.n,v.c,v.m,v.im||"",v.L.join(" "),v.d,v.s?"en service":"hors service"].join(" "));
+  return q.split(" ").every(w=>h.includes(w));
+}
+function exCard(v){
+  const num=isNaN(exNum(v))?"—":esc(v.n);
+  return `<article class="exv${v.s?"":" off"}"><span class="num" title="${esc(v.n)}">${num}</span><div class="mod"><b>${esc(v.c)} ${esc(v.m)}</b><small>${v.im?esc(v.im):"Immatriculation inconnue"}</small></div><div class="ln">${v.L.map(expPill).join("")}</div><span class="dp">${esc(v.d)}</span><span class="st">${v.s?"En service":"Hors service"}</span></article>`;
+}
+function exList(){
+  const q=normS(EX.q),list=FLEET.filter(v=>exMatch(v,q)),g=new Map();
+  for(const v of list){const k=exKey(v);(g.get(k)||g.set(k,[]).get(k)).push(v)}
+  const ent=[...g.entries()].sort((a,b)=>EX.by==="statut"?(a[0]==="En service"?-1:1):exCmp(a[0],b[0]));
+  const out=ent.map(([k,vs])=>{
+    vs.sort((a,b)=>(isNaN(exNum(a))?1e9:exNum(a))-(isNaN(exNum(b))?1e9:exNum(b))||exCmp(a.n,b.n));
+    const on=vs.filter(v=>v.s).length;
+    const t=EX.by==="ligne"?vs[0].L.map(expPill).join(""):esc(k);
+    return `<div class="ex-g"><h3>${t}</h3><span class="gn"><b>${on}</b> en service · ${vs.length} véhicule${vs.length>1?"s":""}</span></div><div class="ex-l">${vs.map(exCard).join("")}</div>`;
+  }).join("");
+  $("#ex-r").innerHTML=out||`<p class="ex-none">Aucun véhicule ne correspond à la recherche.</p>`;
+  $("#ex-c").textContent=`${list.length} véhicule${list.length>1?"s":""}`;
+}
+function expView(){
+  tab="x";mark();line=null;dir=null;nvHide();setLineTheme(null);A.classList.remove("pop");
+  const on=FLEET.filter(v=>v.s).length;
+  A.innerHTML=`<div class="hero v"><h2>Exploitation</h2><p class="hint">Effectifs du parc de véhicules du réseau.</p></div>
+  <div class="ex-stats v"><div class="ex-st"><b>${FLEET.length}</b><small>Véhicules</small></div><div class="ex-st ok"><b>${on}</b><small>En service</small></div><div class="ex-st ko"><b>${FLEET.length-on}</b><small>Hors service</small></div></div>
+  <section class="card ex-ctl v"><label class="srch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="ex-q" type="search" placeholder="Rechercher un numéro, une immatriculation…" autocomplete="off" value="${esc(EX.q)}"></label>
+  <div><span class="lab2">Trier par</span><div class="ex-chips" id="ex-b" style="margin-top:8px">${EXBY.map(([k,l])=>`<button type="button" class="btn g sm${EX.by===k?" on":""}" data-by="${k}">${l}</button>`).join("")}</div></div>
+  <span class="lab2" id="ex-c"></span></section>
+  <div id="ex-r"></div>`;
+  $("#ex-q").oninput=e=>{EX.q=e.target.value;exList()};
+  A.querySelectorAll("#ex-b .btn").forEach(b=>b.onclick=()=>{EX.by=b.dataset.by;A.querySelectorAll("#ex-b .btn").forEach(x=>x.classList.toggle("on",x===b));exList()});
+  exList();
+}
+
 function rowH(r){
   const d=DATA[r.n],[ia,ie,lab]=svc(r.n,r.k),s=lab||d.s[r.k][ie],off=!r.t.length,tg=off?"div":"button";
   const attrs=off?"":` data-l="${r.n}" data-k="${r.k}"`;
-  const box=off?`<b class="end">${r.susp?"ligne suspendue":"service terminé"}</b>`:r.t.map(ts=>`<b class="mn" data-ts="${ts}"></b>`).join("");
+  const box=off?(r.susp?`<b class="end na">informations indisponibles</b>`:`<b class="end">service terminé</b>`):r.t.map(ts=>`<b class="mn" data-ts="${ts}"></b>`).join("");
   const more=`<button class="more"${off?" disabled":` data-m="${r.n}" data-k="${r.k}"`} title="Partiel libre" aria-label="Partiel libre">${PLI}</button>`;
   return `<div class="rowx${off?" off":""}" style="--i:${r.i}"><${tg} class="row${off?" off":""}"${attrs} style="--lc:${d.c}"><span class="lb${isPart(r.n,r.k)?" tri":""}" style="color:${ink(d.c)}">${r.n}</span><span class="dn">${sn(s)}${d.room?`<small class="rtag">${esc(d.room)}</small>`:""}</span><span class="tb">${box}</span></${tg}>${more}</div>`;
 }
@@ -1096,7 +1391,8 @@ function home(refresh){
   A.classList.toggle("pop",!refresh);
   const hint=nx?`Reprise du service à <b>${fmt(nx.ts)}</b> · ligne <b>${nx.n}</b>.`:"";
   A.innerHTML=`<div class="hero v"><h2>${on.length?"Prochains départs":"Plus de départ pour le moment"}</h2>${nx?`<p class="hint">${hint}</p>`:""}</div>`
-    +(on.length||off.length?`<div class="bd">${on.length?`<div class="wait-hd"><img src="https://image.noelshack.com/fichiers/2026/48/2/1795549179-temps-dattente.png" alt="Temps d’attente en minutes" draggable="false"></div>`:""}${[...on,...off].map(rowH).join("")}</div>`:"");
+    +(on.length||off.length?`<div class="bd">${on.length?`<div class="wait-hd"><img src="https://image.noelshack.com/fichiers/2026/48/2/1795549179-temps-dattente.png" alt="Temps d’attente en minutes" draggable="false"></div>`:""}${catsH([...on,...off])}</div>`:"");
+  A.querySelectorAll(".cathd").forEach(b=>b.onclick=()=>{const c=b.closest(".cat");catToggle(c);const s=c.classList.contains("shut");b.setAttribute("aria-expanded",s?"false":"true");CATSHUT[b.dataset.c]=s;try{localStorage.setItem("sse_catshut",JSON.stringify(CATSHUT))}catch(_){}});
   A.querySelectorAll(".row[data-l]").forEach(b=>b.onclick=()=>{line=b.dataset.l;const k=+b.dataset.k,[a,e]=svc(line,k);go(k,a,e)});
   A.querySelectorAll(".lb.tri").forEach(e=>e.style.animationDelay=-(Date.now()%2000)/1000+"s");
   A.querySelectorAll(".more").forEach(b=>b.onclick=()=>{line=b.dataset.m;dest(+b.dataset.k)});
@@ -1360,14 +1656,14 @@ const nvN=s=>/ RER$/.test(s)?`<span class="nv-sn">${esc(short(s))}${RERB}</span>
 const TRAM='<svg class="nv-tr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="1.5" width="10" height="10" rx="2"/><path d="M3 7h10M5 14l-1.5 1.5M11 14l1.5 1.5"/></svg>';
 const nvLineN=s=>nvN(s.replace(" §T","")) + (/§T/.test(s)?TRAM:"");
 const nvBusLogo=n=>n==="N76"?'<span class="nv-bus n">N<sup>*</sup></span>':`<img class="nv-busimg" src="${BUSIMG}" alt="BUS">`;
-const nvPill=n=>{const c=LINE_COLOR[n]||"#0b6f86";return `<i class="nv-pill" style="--lc:${c};--li:${ink(c)==="#000"?"#25303B":"#fff"}">${n}</i>`};
+const nvPill=n=>{const c=LINE_COLOR[n]||"#0b6f86";return `<i class="nv-pill" style="--lc:${c};--li:${ink(c)}">${ix(n)}</i>`};
 
 /* ---------- Écran 1 : véhicules ---------- */
 let nvBrand="man";
 function nvBuses(){
   const own=b=>FREE_BUSES.includes(b)||fState.selectedPaid.includes(b);
   nvShow(`<div class="nv-sc">
-    <div class="nv-top"><div><h1>${ic("d")} Mes véhicules</h1><p>Cochez les véhicules que vous possédez.</p></div>${nvSteps(1)}</div>
+    <div class="nv-top"><div><h1>${ic("d")} Mes véhicules</h1><p>Coche les véhicules que tu possèdes.</p></div>${nvSteps(1)}</div>
     <div class="nv-mid"><div class="nv-pan">
       <div class="nv-tabs" id="nv-tabs"></div>
       <div class="nv-cards" id="nv-cards"></div>
@@ -1400,7 +1696,7 @@ const nvTx=([t,p])=>`<span class="nv-tx">${nvLineN(t)}${p?'<i class="nv-par" tit
 function nvLines(){
   const codes=NV_LINE_ORDER.filter(c=>DATA[c]);
   nvShow(`<div class="nv-sc">
-    <div class="nv-top"><div><h1>${ic("d")} Les lignes du réseau</h1><p>Choisissez vos préférences d’affectation.</p></div>${nvSteps(2)}</div>
+    <div class="nv-top"><div><h1>${ic("d")} Les lignes du réseau</h1><p>Choisis les lignes que tu préfères conduire.</p></div>${nvSteps(2)}</div>
     <div class="nv-mid"><div class="nv-grid" id="nv-grid">${codes.map((c,j)=>{const t=LINE_TILE[c];const on=(fState.prefLines||[]).includes(c);
       return `<button type="button" class="nv-lt${on?" on":""}" data-l="${c}" style="animation-delay:${j*30}ms"><span class="nv-lw"><img src="${NVI}${t.i}" alt="Ligne ${c}" draggable="false"></span><img class="nv-ck" src="${COCHE}" alt=""></button>`}).join("")}</div></div>
     <div class="nv-bot">
@@ -1418,13 +1714,13 @@ function nvLines(){
 function nvCount(){
   const cur=Math.min(5,Math.max(1,fState.lineCount||2));
   nvShow(`<div class="nv-sc">
-    <div class="nv-top"><div><h1>${ic("d")} Nombre de lignes</h1><p>Combien de lignes souhaitez-vous assurer sur cette fiche de service ?</p></div>${nvSteps(3)}</div>
+    <div class="nv-top"><div><h1>${ic("d")} Nombre de lignes</h1><p>Sur combien de lignes veux-tu rouler pendant ton service ?</p></div>${nvSteps(3)}</div>
     <div class="nv-mid nv-cmid"><div class="nv-nums" id="nv-nums">${[1,2,3,4,5].map((n,j)=>`<button type="button" class="nv-num${n===cur?" on":""}" data-n="${n}" style="animation-delay:${j*70}ms"><b>${n}</b><span>${n>1?"lignes":"ligne"}</span></button>`).join("")}</div><p class="nv-cnote" id="nv-cnote"></p></div>
     <div class="nv-bot">
       <button type="button" class="nv-red" id="nv-back">${ic("g")} Retour</button>
       <button type="button" class="nv-gray" id="nv-gen"><span>Générer ma fiche de service</span>${ic("d")}</button>
     </div></div>`);
-  const note=()=>{const n=Math.min(5,Math.max(1,fState.lineCount||2));$("#nv-cnote").textContent=n===1?"Une seule ligne sur toute la journée.":`Une fiche enchaînant ${n} lignes.`};
+  const note=()=>{const n=Math.min(5,Math.max(1,fState.lineCount||2));$("#nv-cnote").textContent=n===1?"Une seule ligne pour toute ta journée.":`Tu enchaîneras ${n} lignes.`};
   note();
   $("#nv-nums").onclick=e=>{const b=e.target.closest(".nv-num");if(!b)return;fState.lineCount=+b.dataset.n;saveFState();$("#nv-nums").querySelectorAll(".nv-num").forEach(x=>x.classList.toggle("on",x===b));note()};
   $("#nv-back").onclick=()=>{fStep=2;fichesMenu()};
@@ -1444,19 +1740,19 @@ function nvAuto(){
   const s=R(),rel=i-startIdx,now=Date.now(),last=s.length-1,o=[];
   if(rel===0){
     const dep=sTs(i)+dl*60000;
-    o.push(now<dep-3e4?`Départ prévu à ${fmt(dep)} de ${short(s[0])}. Attendez l’heure théorique avant de partir.`:`Heure de départ atteinte : vous pouvez partir.`);
+    o.push(now<dep-3e4?`Départ prévu à ${fmt(dep)} depuis ${short(s[0])}. Patiente jusqu’à l’heure indiquée avant de partir.`:`C’est l’heure : tu peux partir, bonne route !`);
   }
   if(rel<last){
-    if(dl<0)o.push(`Vous êtes en avance de ${-dl} min : patientez à l’arrêt ${short(s[rel])} jusqu’à ${fmt(sTs(i))}.`);
-    else if(dl>=8)o.push(`Retard important (${dl} min) : réduisez les temps d’arrêt et signalez-le dans les discussions.`);
-    else if(dl>=3)o.push(`Retard de ${dl} min : limitez le temps d’arrêt à chaque station.`);
-    else if(rel>0)o.push(`À l’heure : poursuivez normalement.`);
+    if(dl<0)o.push(`Tu as ${-dl} min d’avance : patiente à l’arrêt ${short(s[rel])} jusqu’à ${fmt(sTs(i))}.`);
+    else if(dl>=8)o.push(`Gros retard (${dl} min) : raccourcis les temps d’arrêt et préviens les autres dans les discussions.`);
+    else if(dl>=3)o.push(`Tu as ${dl} min de retard : reste efficace à chaque arrêt pour rattraper le temps.`);
+    else if(rel>0)o.push(`Tu es à l’heure : continue comme ça !`);
   }else{
     if(isFullRun(line,dir,startIdx,end)){
       const k=1-dir,[a0,lastO]=svR(line,k),calc=sTs(end)+LAYOVER*MIN;
       const p=nextCourse(line,k,a0,lastO,calc)||pickCourse(line,k,a0,lastO,calc);
-      if(p)o.push(`Terminus : faites descendre les voyageurs. Prochain départ à ${fmt(p.base+tOf(p.c,a0)*MIN)} vers ${short(svLab(line,k))}.`);
-    }else o.push(`Fin du partiel : terminez votre service.`);
+      if(p)o.push(`Terminus : fais descendre les voyageurs. Prochain départ à ${fmt(p.base+tOf(p.c,a0)*MIN)} vers ${short(svLab(line,k))}.`);
+    }else o.push(`Fin du partiel : ton service est terminé, bien joué !`);
   }
   return o;
 }
@@ -1470,7 +1766,7 @@ let nvConsSig="",nvKeys=[],nvPrevI=null,nvShown=0,nvTw=0,nvR2a=null,nvAnc=null;
 function nvEta(k){const t0=sTs(k);if(!nvAnc)return t0+dl*6e4;return Math.max(Date.now(),nvAnc.t+(t0-sTs(nvAnc.i))+(dl-nvAnc.dl)*6e4)}
 function nvRenderCons(){
   const e=$("#nv-cons");if(!e||line==null||dir===null)return;
-  const items=[...nvCons.map(t=>[t,1]),...nvAuto().map(t=>[t,0])];
+  const items=[];
   const sig=JSON.stringify(items);if(sig===nvConsSig)return;nvConsSig=sig;
   const prev=new Set([...e.children].map(p=>p.textContent));
   e.innerHTML=items.map(([t,f])=>`<p${f?' class="f"':""}>${esc(t)}</p>`).join("");
@@ -1515,7 +1811,7 @@ function nvSend(){
   fetch(`${DB}/discussions/${encodeURIComponent(line)}.json`,{method:"POST",body:JSON.stringify(m)}).catch(()=>{});
 }
 function nvSetDeparture(){
-  const v=prompt("Heure de départ du service (HH:MM) :",fmt(sTs(startIdx)));if(!v)return;
+  const v=prompt("À quelle heure démarres-tu ? (HH:MM)",fmt(sTs(startIdx)));if(!v)return;
   const m=/^(\d{1,2})\s*[:h]\s*(\d{2})$/.exec(v.trim());if(!m)return;
   const x=new Date();x.setHours(+m[1],+m[2],0,0);
   let t=x.getTime();if(t<Date.now()-12*36e5)t+=864e5;
@@ -1534,7 +1830,7 @@ function corrOf(st){
   if(!CORR){CORR={};for(const L in DATA){if(!lineOn(L))continue;for(const d of DATA[L].s)for(const x of d){const k=canonStop(x.replace(/ §T/,""));(CORR[k]||(CORR[k]=new Set())).add(L)}}}
   const o=CORR[canonStop(st.replace(/ §T/,""))];
   return o?NV_LINE_ORDER.filter(l=>l!==line&&o.has(l)):[]}
-const nvCorrInner=st=>{const c=corrOf(st);return c.length?`<span class="nv3-bl"><img class="nv3-busl" src="${BUSIMG}" alt="BUS"></span>`+c.map(n=>{const col=LINE_COLOR[n]||"#0b6f86";return `<i class="nv3-p" style="--pc:${col};--pi:${ink(col)}">${n}</i>`}).join(""):""};
+const nvCorrInner=st=>{const c=corrOf(st);return c.length?`<span class="nv3-bl"><img class="nv3-busl" src="${BUSIMG}" alt="BUS"></span>`+c.map(n=>{const col=LINE_COLOR[n]||"#0b6f86";return `<i class="nv3-p" style="--pc:${col};--pi:${ink(col)}">${ix(n)}</i>`}).join(""):""};
 const nvCorrRow=st=>{const h=nvCorrInner(st);return h?`<div class="nv3-cr">${h}</div>`:""};
 const NV_CR_H=20;
 const nvImp=n=>/\bRER\b|\bGare\b|Métro|Tramway|\bTram\b|\bT[0-9]{1,2}\b|Transilien|Pôle d.échanges|Aéroport/i.test(n);
@@ -1741,7 +2037,7 @@ function renderSheetView(){
   setLineTheme(g.lines[0]||null);
 
   const runSegments=g.segments.filter(s=>s.type==="run");
-  const launchButtonsHtml=runSegments.map((s,idx)=>`<button type="button" class="btn sheet-go sm" data-run-idx="${idx}">Commencer la ligne ${img(s.line,"btn-idl")} ${ic("d")}</button>`).join("");
+  const launchButtonsHtml=runSegments.map((s,idx)=>`<button type="button" class="btn sheet-go sm" data-run-idx="${idx}">Commencer la ligne ${img(s.line,"btn-idl")} ${icB()}</button>`).join("");
 
   const nodesHtml=g.segments.map((sg,idx)=>`<div class="f-node" data-n-idx="${idx}"${sg.color?` style="--lc:${sg.color}"`:""}></div>`).join("");
 
@@ -1751,8 +2047,8 @@ function renderSheetView(){
         <div class="f-row">
           <img class="f-ico" src="${ARR.walk}" alt="À pied">
           <div>
-            <div class="f-title">Marcher vers le véhicule</div>
-            <div class="f-sub">${ic("d")} <span>${seg.bus}</span></div>
+            <div class="f-title">Rejoins ton véhicule</div>
+            <div class="f-sub">${icB()} <span>${seg.bus}</span></div>
           </div>
         </div>
       </div>`;
@@ -1763,7 +2059,7 @@ function renderSheetView(){
           <img class="f-ico" src="${ARR.bus}" alt="Bus">
           <div>
             <div class="f-title">Haut-le-pied</div>
-            <div class="f-sub">${ic("d")} <span>${seg.to}</span></div>
+            <div class="f-sub">${icB()} <span>${seg.to}</span></div>
           </div>
         </div>
         <div class="f-route" style="--lc:${seg.color}">
@@ -1787,10 +2083,10 @@ function renderSheetView(){
     return `<div class="f-card run ${ink(seg.color)==="#000"?"lt":""}" style="animation-delay:${idx*50}ms;--lc:${seg.color};--li:${ink(seg.color)}">
       <div class="f-top">
         ${img(seg.line,"f-ico")}
-        <div class="f-title">${sn(seg.from)} ${ic("d")} ${sn(seg.to)}</div>
+        <div class="f-title">${sn(seg.from)} ${icB()} ${sn(seg.to)}</div>
+        <span class="f-time f-end">${seg.startTime} → ${seg.endTime}</span>
       </div>
       <div class="f-times">
-        <span class="f-time">${seg.startTime} → ${seg.endTime}</span>
         <button type="button" class="btn sm sheet-go" data-direct-run="${rIdx}">Commencer la ligne ${img(seg.line,"btn-idl")} ${ic("d")}</button>
       </div>
       <div class="f-endpoints">
@@ -1853,7 +2149,7 @@ function renderSheetView(){
 
 let tab="d";
 function mark(){document.querySelectorAll("#hdr nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));clock()}
-document.querySelectorAll("#hdr nav button").forEach(b=>b.onclick=()=>{if(line!=null&&dir!==null)leave();line=null;dir=null;b.dataset.t==="f"?fichesMenu():home()});
+document.querySelectorAll("#hdr nav button").forEach(b=>b.onclick=()=>{if(line!=null&&dir!==null)leave();line=null;dir=null;b.dataset.t==="f"?fichesMenu():b.dataset.t==="x"?expView():home()});
 /* =========================================================
    COMPTES · MODÉRATION · CONFIG
    ========================================================= */
@@ -1872,7 +2168,7 @@ let toastT=null;
 function toast(t){let e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";e.className="toast";e.setAttribute("role","status");document.body.appendChild(e)}e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),3600)}
 
 /* ---------- configuration pilotée par l’administration ---------- */
-async function cfgLoad(){try{const c=await jget("config")||{};CFG={lines:c.lines||{},svc:c.svc||{},bad:Object.values(c.bad||{}),custom:c.custom||{}};syncCustom()}catch(_){}}
+async function cfgLoad(){try{const c=await jget("config")||{};CFG={lines:c.lines||{},svc:c.svc||{},bad:Object.values(c.bad||{}),custom:c.custom||{},banners:c.banners||{}};try{bnrDraw()}catch(_){}syncCustom()}catch(_){}}
 function lineOn(n){return!(CFG.lines[n]&&CFG.lines[n].on===false)}
 function ovGet(n,k){
   const o=CFG.svc&&CFG.svc[n]&&CFG.svc[n][k];if(!o||!DATA[n])return null;
@@ -1917,7 +2213,7 @@ function hook(p,uid){
 function pseudoCheck(p){
   if(p.length<3)return"Au moins 3 caractères.";
   if(p.length>20)return"20 caractères maximum.";
-  if(!/^[\p{L}\p{N} ._-]+$/u.test(p))return"Lettres, chiffres, espace, point, tiret et underscore uniquement.";
+  if(!/^[\p{L}\p{N} ._-]+$/u.test(p))return"Utilise seulement des lettres, chiffres, espaces, points, tirets ou underscores.";
   const k=normS(p);
   if(CFG.bad.some(w=>{const x=normS(String(w||""));return x&&k.includes(x)}))return"Ce pseudo n’est pas autorisé.";
   return"";
@@ -1944,7 +2240,7 @@ function signup(){
       try{
         await modCheck();if(lockRec){btn.disabled=false;return}
         const all=await jget("accounts"),k=normS(p);
-        if(Object.values(all||{}).some(a=>a&&(a.key||normS(a.pseudo||""))===k))return fail("Ce pseudo est déjà pris.");
+        if(Object.values(all||{}).some(a=>a&&(a.key||normS(a.pseudo||""))===k))return fail("Ce pseudo est déjà pris, essaies-en un autre.");
         const uid="u"+Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
         const rec={pseudo:p,key:k,created:rn(),seen:rn(),ip:myIp||null};
         const r=await jsend("PUT",`accounts/${uid}`,rec);if(!r.ok)throw new Error("put");
@@ -1996,6 +2292,20 @@ function genLines(){
   return GEN.bc.filter(x=>x&&x.m&&x.pub&&(!x.exp||x.exp>now)).sort((a,b)=>a.t-b.t).map(x=>x.m);
 }
 
+/* ---------- bandeaux d’information (administration) ---------- */
+const BNP={info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',warn:'<path d="M12 3 2.5 20h19z"/><path d="M12 10v5M12 17.5h.01"/>',stop:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4M8 14h.01M16 14h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',detour:'<path d="M5 20V10a4 4 0 0 1 4-4h9"/><path d="m14 2 4 4-4 4"/>',works:'<path d="M3 20h18M5 20l2-9h10l2 9M9 11V7h6v4"/>',rain:'<path d="M7 16a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 .5 7H7z"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',mega:'<path d="M3 10v4h3l8 5V5L6 10z"/><path d="M18 9a4 4 0 0 1 0 6"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/>',event:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
+const bnSvg=(n,s)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BNP[n]||BNP.info}</svg>`;
+const bnDis=()=>{try{return JSON.parse(sessionStorage.getItem("reg_bn_x"))||[]}catch(_){return[]}};
+function bnrDraw(){
+  const box=document.getElementById("bnr");if(!box)return;
+  const now=rn(),dis=bnDis();
+  const html=Object.entries(CFG.banners||{}).filter(([id,b])=>b&&b.x&&b.on!==false&&(!b.exp||b.exp>now)&&!dis.includes(id))
+    .sort((a,b)=>(a[1].t||0)-(b[1].t||0))
+    .map(([id,b])=>`<div class="bn k-${["info","warn","alert","ok"].includes(b.k)?b.k:"info"}" role="status"><span class="bn-i">${bnSvg(b.ic,22)}</span><span class="bn-x">${esc(b.x)}</span><button type="button" class="bn-c" data-id="${esc(id)}" aria-label="Fermer ce bandeau"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join("");
+  if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("#bnr .bn-c");if(!b)return;const d=bnDis();d.push(b.dataset.id);try{sessionStorage.setItem("reg_bn_x",JSON.stringify(d.slice(-50)))}catch(_){}bnrDraw()});
+
 /* ---------- démarrage ---------- */
 async function boot(){
   try{localStorage.removeItem("reg_rooms_v1")}catch(_){}
@@ -2005,7 +2315,7 @@ async function boot(){
   if(!acct)await signup();
   await genPoll();home();
   setInterval(modCheck,6000);setInterval(()=>{if(acct&&!lockRec)genPoll()},15000);
-  setInterval(()=>cfgLoad().then(cfgApply),15000);
+  setInterval(()=>cfgLoad().then(cfgApply),15000);setInterval(bnrDraw,20000);
   setInterval(beat,60000);setInterval(lockTick,1000);beat();
 }
 
