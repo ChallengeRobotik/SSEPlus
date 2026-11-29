@@ -939,7 +939,7 @@ html,body{background:var(--bgx) fixed,var(--page)}
 #bnr .k-alert{background:linear-gradient(90deg,#b81e14,#e5372b)}
 #bnr .k-ok{background:linear-gradient(90deg,#08733d,#0fa05a)}
 @keyframes bnin{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-</style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><div id="bnr" aria-live="polite"></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button><button data-t="x">Exploitation</button></nav></div></header><main id="app"></main>
+</style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><div id="bnr" aria-live="polite"></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button><button data-t="x">Exploitation</button><button data-t="s">Serveurs</button></nav></div></header><main id="app"></main>
 <script>
 
 const GAME_OFFSET=36e5;
@@ -1227,8 +1227,8 @@ setInterval(()=>{if(tab==="d"&&line==null)home(true)},15000);
 
 
 const R=()=>DATA[line].s[dir].slice(startIdx,end+1);
-function push(){if(!line||dir===null)return;fetch(`${DB}/live/${line}/${sid}.json`,{method:"PUT",body:JSON.stringify({dir,dest:R().at(-1),stop:R()[i-startIdx],delta:dl,dep:sTs(startIdx),t:Date.now()})}).catch(()=>{})}
-function leave(){fetch(`${DB}/live/${line}/${sid}.json`,{method:"DELETE"}).catch(()=>{})}
+function push(){if(!line||dir===null)return;try{window.SRV&&window.SRV.pub&&window.SRV.pub()}catch(_){}fetch(`${DB}/live/${line}/${sid}.json`,{method:"PUT",body:JSON.stringify({dir,dest:R().at(-1),stop:R()[i-startIdx],delta:dl,dep:sTs(startIdx),t:Date.now()})}).catch(()=>{})}
+function leave(){try{window.SRV&&window.SRV.unpub&&window.SRV.unpub()}catch(_){}fetch(`${DB}/live/${line}/${sid}.json`,{method:"DELETE"}).catch(()=>{})}
 if(location.hash==="#seed")fetch(DB+"/lines.json",{method:"PUT",body:JSON.stringify(Object.fromEntries(Object.entries(DATA).map(([k,v])=>[k,{jours:v.j,couleur:v.c,sens1:v.s[0],sens2:v.s[1]}])))});
 addEventListener("pagehide",()=>{if(line)leave()});
 
@@ -1393,7 +1393,7 @@ function home(refresh){
   A.innerHTML=`<div class="hero v"><h2>${on.length?"Prochains départs":"Plus de départ pour le moment"}</h2>${nx?`<p class="hint">${hint}</p>`:""}</div>`
     +(on.length||off.length?`<div class="bd">${on.length?`<div class="wait-hd"><img src="https://image.noelshack.com/fichiers/2026/48/2/1795549179-temps-dattente.png" alt="Temps d’attente en minutes" draggable="false"></div>`:""}${catsH([...on,...off])}</div>`:"");
   A.querySelectorAll(".cathd").forEach(b=>b.onclick=()=>{const c=b.closest(".cat");catToggle(c);const s=c.classList.contains("shut");b.setAttribute("aria-expanded",s?"false":"true");CATSHUT[b.dataset.c]=s;try{localStorage.setItem("sse_catshut",JSON.stringify(CATSHUT))}catch(_){}});
-  A.querySelectorAll(".row[data-l]").forEach(b=>b.onclick=()=>{line=b.dataset.l;const k=+b.dataset.k,[a,e]=svc(line,k);go(k,a,e)});
+  A.querySelectorAll(".row[data-l]").forEach(b=>b.onclick=()=>{line=b.dataset.l;const k=+b.dataset.k,[a,e]=svc(line,k);go(k,a,e);if(dir===null)line=null});
   A.querySelectorAll(".lb.tri").forEach(e=>e.style.animationDelay=-(Date.now()%2000)/1000+"s");
   A.querySelectorAll(".more").forEach(b=>b.onclick=()=>{line=b.dataset.m;dest(+b.dataset.k)});
   tick();
@@ -1475,6 +1475,8 @@ function dest(k0){
   build();
 }
 function go(k,aIdx,eIdx,customDep=null){
+  /* serveur : il faut l’accord d’un régulateur pour conduire une ligne (hors serveur : toujours autorisé) */
+  try{const L0=line;if(window.SRV&&window.SRV.canDrive&&!window.SRV.canDrive(L0,()=>{line=L0;go(k,aIdx,eIdx,customDep)}))return}catch(_){}
   dir=k;startIdx=aIdx;end=eIdx;i=aIdx;
   const p=customDep?nearestCourse(line,k,aIdx,eIdx,customDep):pickCourse(line,k,aIdx,eIdx,Date.now());
   cur={c:p.c,base:p.base,off:0};
@@ -1766,7 +1768,7 @@ let nvConsSig="",nvKeys=[],nvPrevI=null,nvShown=0,nvTw=0,nvR2a=null,nvAnc=null;
 function nvEta(k){const t0=sTs(k);if(!nvAnc)return t0+dl*6e4;return Math.max(Date.now(),nvAnc.t+(t0-sTs(nvAnc.i))+(dl-nvAnc.dl)*6e4)}
 function nvRenderCons(){
   const e=$("#nv-cons");if(!e||line==null||dir===null)return;
-  const items=[];
+  let items=[];try{items=window.SRV&&window.SRV.cons?window.SRV.cons():[]}catch(_){items=[]}
   const sig=JSON.stringify(items);if(sig===nvConsSig)return;nvConsSig=sig;
   const prev=new Set([...e.children].map(p=>p.textContent));
   e.innerHTML=items.map(([t,f])=>`<p${f?' class="f"':""}>${esc(t)}</p>`).join("");
@@ -2149,7 +2151,17 @@ function renderSheetView(){
 
 let tab="d";
 function mark(){document.querySelectorAll("#hdr nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));clock()}
-document.querySelectorAll("#hdr nav button").forEach(b=>b.onclick=()=>{if(line!=null&&dir!==null)leave();line=null;dir=null;b.dataset.t==="f"?fichesMenu():b.dataset.t==="x"?expView():home()});
+document.querySelectorAll("#hdr nav button").forEach(b=>b.onclick=()=>{if(line!=null&&dir!==null)leave();line=null;dir=null;b.dataset.t==="f"?fichesMenu():b.dataset.t==="x"?expView():b.dataset.t==="s"?openSrv():home()});
+/* ---------- serveurs privés : chargement à la demande de serveur.js ---------- */
+const SRV_V=21;let _srvP=null;
+function loadSrv(){
+  if(window.SRV)return Promise.resolve(true);if(_srvP)return _srvP;
+  _srvP=new Promise(res=>{const sc=document.createElement("script");sc.src="serveur.js?v="+SRV_V;sc.onload=()=>res(!!window.SRV);sc.onerror=()=>{_srvP=null;res(false)};document.head.appendChild(sc)});
+  return _srvP}
+async function openSrv(){
+  const ok=await loadSrv();
+  if(!ok){toast("Les serveurs sont indisponibles pour le moment.");home();return}
+  try{window.SRV.view()}catch(_){toast("Les serveurs sont indisponibles pour le moment.");home()}}
 /* =========================================================
    COMPTES · MODÉRATION · CONFIG
    ========================================================= */
@@ -2193,6 +2205,8 @@ let cusSig="";
 function syncCustom(){
   const want={};
   for(const[k,r]of Object.entries(CFG.custom||{}))if(r&&r.s&&r.sch&&/^[A-Z0-9]{1,5}$/.test(k))want[k]={r,room:null,src:"admin"};
+  /* lignes locales du serveur courant (injectées par serveur.js) : l’administration et les lignes de base restent prioritaires */
+  for(const[k,r]of Object.entries(window.SVLINES||{}))if(!want[k]&&r&&r.s&&r.sch&&/^[A-Z0-9]{1,5}$/.test(k)&&!(DATA[k]&&!DATA[k].custom))want[k]={r,room:window.SVROOM||"srv",src:"server"};
   const sig=JSON.stringify(Object.entries(want).map(([k,v])=>[k,v.r,v.room]));
   if(sig===cusSig)return;cusSig=sig;
   for(const k of Object.keys(DATA))if(DATA[k].custom&&!want[k]){delete DATA[k];delete LINE_COLOR[k]}
@@ -2299,7 +2313,7 @@ const bnDis=()=>{try{return JSON.parse(sessionStorage.getItem("reg_bn_x"))||[]}c
 function bnrDraw(){
   const box=document.getElementById("bnr");if(!box)return;
   const now=rn(),dis=bnDis();
-  const html=Object.entries(CFG.banners||{}).filter(([id,b])=>b&&b.x&&b.on!==false&&(!b.exp||b.exp>now)&&!dis.includes(id))
+  const html=window.SVNOBN?"":Object.entries(CFG.banners||{}).filter(([id,b])=>b&&b.x&&b.on!==false&&(!b.exp||b.exp>now)&&!dis.includes(id))
     .sort((a,b)=>(a[1].t||0)-(b[1].t||0))
     .map(([id,b])=>`<div class="bn k-${["info","warn","alert","ok"].includes(b.k)?b.k:"info"}" role="status"><span class="bn-i">${bnSvg(b.ic,22)}</span><span class="bn-x">${esc(b.x)}</span><button type="button" class="bn-c" data-id="${esc(id)}" aria-label="Fermer ce bandeau"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join("");
   if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html}
@@ -2314,6 +2328,7 @@ async function boot(){
   await modCheck();
   if(!acct)await signup();
   await genPoll();home();
+  try{const back=/access_token=|error=/.test(location.hash);if(back||(ls.get("reg_discord_v1")&&ls.get("reg_sv_cur")))loadSrv().then(ok=>{if(ok){try{window.SRV.boot()}catch(_){}}})}catch(_){}
   setInterval(modCheck,6000);setInterval(()=>{if(acct&&!lockRec)genPoll()},15000);
   setInterval(()=>cfgLoad().then(cfgApply),15000);setInterval(bnrDraw,20000);
   setInterval(beat,60000);setInterval(lockTick,1000);beat();
