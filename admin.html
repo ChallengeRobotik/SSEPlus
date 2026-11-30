@@ -161,7 +161,7 @@ button:hover,button:active,.btn:hover,.btn:active,.row:hover,.lcard:hover,.bcard
 </style></head>
 <body>
 <header id="hdr" hidden><div class="hi"><div class="gt"><b id="hg">Administration</b><small id="hd">Régulation Bus</small></div><span class="cn" id="cn">Connexion…</span><time id="hc">--:--:--</time>
-<nav id="nav"><button data-t="acc">Comptes</button><button data-t="lig">Lignes</button><button data-t="sal">Salons</button><button data-t="msg">Messages</button><button data-t="ban">Bandeaux</button><button data-t="dis">Discussions</button><button data-t="srv">Serveurs</button></nav>
+<nav id="nav"><button data-t="acc">Comptes</button><button data-t="lig">Lignes</button><button data-t="sal">Salons</button><button data-t="msg">Messages</button><button data-t="ban">Bandeaux</button><button data-t="dis">Discussions</button><button data-t="srv">Serveurs</button><button data-t="sai">Saisons</button><button data-t="cod">Codes</button></nav>
 <button type="button" class="btn g sm" id="out">Quitter</button></div></header>
 <main id="app" hidden></main>
 <div class="ovl" id="gate"><form class="card dlg" id="gf" autocomplete="off" novalidate><h2 id="gt">Administration</h2><p id="gp">Chargement…</p>
@@ -286,8 +286,8 @@ $("#out").onclick=()=>{try{sessionStorage.removeItem("adm_ok")}catch(_){}locatio
 /* ---------- navigation ---------- */
 let tab="acc",RT=null;
 const A=$("#app");
-const VIEWS={acc:vAcc,lig:vLig,sal:vSal,msg:vMsg,ban:vBan,dis:vDis,srv:vSrv};
-const NAVIC={acc:"user",lig:"bus",sal:"room",msg:"mega",ban:"flag",dis:"chat",srv:"room"};
+const VIEWS={acc:vAcc,lig:vLig,sal:vSal,msg:vMsg,ban:vBan,dis:vDis,srv:vSrv,sai:vSai,cod:vCod};
+const NAVIC={acc:"user",lig:"bus",sal:"room",msg:"mega",ban:"flag",dis:"chat",srv:"room",sai:"event",cod:"unlock"};
 async function ping(){const c=$("#cn");try{const r=await fetch(`${DB}/config.json?shallow=true`);if(!r.ok)throw 0;c.className="cn ok";c.textContent="Connecté à l’appli"}catch(_){c.className="cn ko";c.textContent="Hors connexion"}}
 function start(){
   $("#hdr").hidden=false;A.hidden=false;
@@ -757,6 +757,88 @@ async function vSrv(){
     if(done){L=L.filter(y=>y.id!==id);draw();toast("Serveur supprimé")}
   };
   autoRefresh(()=>guard(async()=>{await load();draw()}),8000);
+}
+
+/* =========================================================
+   SAISONS — config/season {id,name,start,end,p (pause),x (arrêt)} · temps de jeu = Date.now()-GAME_OFFSET
+   ========================================================= */
+const SMIN=30,DAY=864e5,gnow=()=>Date.now()-GAME_OFFSET,gfd=t=>fdt(t+GAME_OFFSET);
+function seasState(v){if(!v||!v.id)return"none";if(+v.x)return"stop";if(+v.p)return"pause";return gnow()>=+v.end?"end":"live"}
+async function vSai(){
+  A.innerHTML=`<div class="hero v"><h2>Saisons</h2><p class="hint">Une saison dure au minimum ${SMIN} jours. À son lancement, un menu plein écran prévient chaque utilisateur.</p></div>
+  <div class="bd" id="sa-c"><p class="empty">Chargement…</p></div>
+  <div class="sec">Nouvelle saison</div>
+  <section class="card stack v">
+    <label class="fld"><input id="sa-n" type="text" maxlength="40" placeholder="Nom de la saison (ex. Saison 1)" aria-label="Nom de la saison" autocomplete="off"></label>
+    <label class="fld"><input id="sa-d" type="number" min="${SMIN}" max="365" step="1" value="${SMIN}" inputmode="numeric" aria-label="Durée en jours"><span>jours (min. ${SMIN})</span></label>
+    <p class="msg-err" id="sa-e" role="alert"></p>
+    <button class="btn lg" id="sa-s">${ic("plus",20)}Lancer la saison</button>
+  </section>`;
+  let S=null;
+  const draw=()=>{if(tab!=="sai")return;const st=seasState(S),box=$("#sa-c");
+    if(st==="none"){box.innerHTML=`<p class="empty">Aucune saison pour le moment.</p>`;return}
+    const left=Math.max(0,+S.end-(+S.p||+S.x||gnow())),dl=Math.ceil(left/DAY);
+    const lb={live:["En cours","ok"],pause:["En pause",""],stop:["Arrêtée","ko"],end:["Terminée","ko"]}[st];
+    box.innerHTML=`<div class="urow"><div class="ub"><b>${esc(S.name||"Saison")} <span class="badge ${lb[1]}">${lb[0]}</span></b>
+      <small>Du ${gfd(+S.start)} au ${gfd(st==="stop"?+S.x:+S.end)}${st==="live"||st==="pause"?` · ${dl} jour${dl>1?"s":""} restant${dl>1?"s":""}`:""}</small></div>
+      <div class="acts">${st==="live"||st==="pause"?`<button class="btn g sm" data-a="pz">${ic(st==="pause"?"power":"clock",16)}${st==="pause"?"Reprendre":"Mettre en pause"}</button><button class="btn red sm" data-a="stop">${ic("stop",16)}Arrêter</button>`:`<button class="btn red sm" data-a="del">${ic("trash",16)}Retirer</button>`}</div></div>`};
+  const load=async()=>{await guard(async()=>{S=await GET("config/season")});draw()};
+  await load();autoRefresh(load,15000);
+  $("#sa-c").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b||!S)return;const a=b.dataset.a;
+    if(a==="pz"){const rec=+S.p?{p:0,end:+S.end+(gnow()-(+S.p))}:{p:gnow()};
+      if(await guard(()=>api("PATCH","config/season",rec))===undefined)return;Object.assign(S,rec);draw();toast(+S.p?"Saison mise en pause":"Saison relancée")}
+    else if(a==="stop"){const v=await ask({title:"Arrêter la saison",text:`« ${S.name} » sera terminée immédiatement. Le classement final reste visible mais plus aucun crédit n’y compte.`,ok:"Arrêter",danger:true});if(!v)return;
+      const rec={x:gnow(),p:0};if(await guard(()=>api("PATCH","config/season",rec))===undefined)return;Object.assign(S,rec);draw();toast("Saison arrêtée")}
+    else if(a==="del"){const v=await ask({title:"Retirer la saison",text:"Elle ne s’affichera plus du tout dans l’appli. Le classement enregistré n’est pas supprimé.",ok:"Retirer",danger:true});if(!v)return;
+      if(await guard(()=>api("DELETE","config/season"))===undefined)return;S=null;draw();toast("Saison retirée")}};
+  $("#sa-s").onclick=async()=>{const n=$("#sa-n").value.trim().replace(/\s+/g," "),d=Math.floor(+$("#sa-d").value),er=$("#sa-e");er.textContent="";
+    if(!n){er.textContent="Donne un nom à la saison.";return}
+    if(!(d>=SMIN)){er.textContent=`Une saison dure au minimum ${SMIN} jours.`;return}
+    if(d>365){er.textContent="Durée maximale : 365 jours.";return}
+    const st=seasState(S);
+    if(st==="live"||st==="pause"){const v=await ask({title:"Remplacer la saison en cours ?",text:`« ${S.name} » sera arrêtée et remplacée par « ${n} ».`,ok:"Remplacer",danger:true});if(!v)return;
+      if(await guard(()=>api("PATCH","config/season",{x:gnow(),p:0}))===undefined)return}
+    const t=gnow(),rec={id:"s"+Date.now().toString(36),name:n.slice(0,40),start:t,end:t+d*DAY,p:0,x:0,by:"admin"};
+    if(await guard(()=>api("PUT","config/season",rec))===undefined)return;
+    S=rec;$("#sa-n").value="";draw();toast("Saison lancée")};
+}
+
+/* =========================================================
+   CODES — codes/{CODE} = {r (crédits), max (0 = illimité), n (utilisés), exp (ms, 0 = aucune), on}
+   ========================================================= */
+async function vCod(){
+  A.innerHTML=`<div class="hero v"><h2>Codes</h2><p class="hint">Les utilisateurs saisissent un code dans l’onglet Crédits. Chaque compte ne peut l’utiliser qu’une fois.</p></div>
+  <section class="card stack v">
+    <div class="frow"><label class="fld"><input id="co-c" type="text" maxlength="32" placeholder="Code (vide = généré)" autocomplete="off" aria-label="Code" style="text-transform:uppercase"></label>
+    <label class="fld"><input id="co-r" type="number" min="1" max="100000" step="1" placeholder="Crédits" inputmode="numeric" aria-label="Crédits offerts"></label></div>
+    <div class="frow"><label class="fld"><input id="co-m" type="number" min="0" max="100000" step="1" value="0" inputmode="numeric" aria-label="Utilisations max"><span>utilisations max (0 = illimité)</span></label>
+    <label class="fld"><select id="co-e" aria-label="Expiration"><option value="0">Sans expiration</option><option value="1">Expire dans 1 heure</option><option value="24">Expire dans 24 heures</option><option value="168">Expire dans 7 jours</option><option value="720">Expire dans 30 jours</option></select></label></div>
+    <p class="msg-err" id="co-er" role="alert"></p>
+    <button class="btn lg" id="co-s">${ic("plus",20)}Créer le code</button>
+  </section>
+  <div class="sec">Codes créés</div><div class="bd" id="co-l"><p class="empty">Chargement…</p></div>`;
+  let C={};
+  const st=v=>v.on===false?"off":(+v.exp&&Date.now()>+v.exp)?"exp":(+v.max&&(+v.n||0)>=+v.max)?"full":"live";
+  const draw=()=>{if(tab!=="cod")return;const es=Object.entries(C).filter(([,v])=>v&&v.r).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+    $("#co-l").innerHTML=es.length?es.map(([k,v],j)=>{const s=st(v),lb={live:["Actif","ok"],off:["Désactivé",""],exp:["Expiré","ko"],full:["Épuisé","ko"]}[s];
+      return`<div class="urow" style="--i:${Math.min(j,12)}" data-k="${esc(k)}"><span class="led">${esc(k)}</span>
+      <div class="ub"><b>+${+v.r} crédits <span class="badge ${lb[1]}">${lb[0]}</span></b><small>${+v.n||0}${+v.max?" / "+(+v.max):""} utilisation${(+v.n||0)>1?"s":""}${+v.exp?" · expire le "+fdt(+v.exp):""}</small></div>
+      <div class="acts"><button class="btn g sm" data-a="tog">${ic(v.on===false?"eye":"eyeoff",16)}${v.on===false?"Activer":"Désactiver"}</button><button class="btn red sm" data-a="del">${ic("trash",16)}Supprimer</button></div></div>`}).join(""):`<p class="empty">Aucun code créé.</p>`};
+  const load=async()=>{await guard(async()=>{C=await GET("codes")||{}});draw()};
+  await load();autoRefresh(load,15000);
+  const gen=()=>{const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let r="";for(let i=0;i<8;i++)r+=a[Math.floor(Math.random()*a.length)];return r};
+  $("#co-s").onclick=async()=>{const er=$("#co-er");er.textContent="";
+    let c=$("#co-c").value.toUpperCase().replace(/[^A-Z0-9_-]/g,"");const r=Math.floor(+$("#co-r").value),m=Math.max(0,Math.floor(+$("#co-m").value||0)),h=+$("#co-e").value;
+    if(!(r>=1)){er.textContent="Indique le nombre de crédits à offrir.";return}
+    if(!c){do c=gen();while(C[c])}
+    if(C[c]){er.textContent="Ce code existe déjà.";return}
+    const rec={r,max:m,n:0,exp:h?Date.now()+h*36e5:0,on:true,t:Date.now(),by:"admin"};
+    if(await guard(()=>api("PUT","codes/"+c,rec))===undefined)return;
+    C[c]=rec;$("#co-c").value="";$("#co-r").value="";draw();toast("Code créé : "+c)};
+  $("#co-l").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const k=b.closest("[data-k]").dataset.k,v=C[k];if(!v)return;
+    if(b.dataset.a==="del"){const o=await ask({title:"Supprimer le code",text:`Le code ${k} ne pourra plus être utilisé.`,ok:"Supprimer",danger:true});if(!o)return;
+      if(await guard(()=>api("DELETE","codes/"+k))===undefined)return;delete C[k];draw();toast("Code supprimé")}
+    else{const on=v.on===false;if(await guard(()=>api("PATCH","codes/"+k,{on}))===undefined)return;v.on=on;draw();toast(on?"Code activé":"Code désactivé")}};
 }
 
 gate();
