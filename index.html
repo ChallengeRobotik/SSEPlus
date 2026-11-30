@@ -925,7 +925,55 @@ button:hover,button:active,.btn:hover,.btn:active,.row:hover,.lcard:hover,.bcard
 .nv3-msgs .nv3-empty{margin:auto;text-align:center;opacity:.65;font-size:14px;line-height:1.4;padding:14px}
 /* onglet Exploitation masqué (code conservé : retire cette ligne pour le réafficher) */
 #hdr nav button[data-t="x"]{display:none!important}
-</style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><div id="bnr" aria-live="polite"></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><button type="button" id="acc" class="acc" hidden></button><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button><button data-t="x">Exploitation</button><button data-t="s">Serveurs</button></nav></div></header><main id="app"></main>
+
+/* ===== CRÉDITS · TÂCHES · CLASSEMENT ===== */
+#hdr nav button{padding:9px 14px}
+.cr-ic{display:inline-block;height:1em;width:auto;vertical-align:-.15em;pointer-events:none;-webkit-user-drag:none}
+.cr-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;margin-bottom:14px}
+@media(max-width:820px){.cr-grid{grid-template-columns:1fr}}
+.cr-bal{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#2358c9,var(--blue-d));color:#fff;box-shadow:none}
+.cr-bal img{height:84px;width:auto;flex:none}
+.cr-bal small{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.75}
+.cr-bal b{display:block;font-size:clamp(40px,9vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.cr-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:12px 0 14px}
+.cr-d{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:10px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);font-size:12px;font-weight:700;color:var(--muted)}
+.cr-d b{font-size:16px;color:var(--ink)}.cr-d .cr-ic{height:20px}
+.cr-d.on{background:var(--blue);color:#fff;box-shadow:none}.cr-d.on b{color:#fff}
+.cr-d.ok{background:#d8f0e2;color:var(--ok)}.cr-d.ok b{color:var(--ok)}
+.cr-tk{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.cr-t{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.cr-t.ok{background:#d8f0e2}
+.cr-t .tx{flex:1;min-width:0;font-weight:700;line-height:1.25}
+.cr-t .pb{height:7px;border-radius:7px;background:rgba(18,40,90,.14);margin-top:7px;overflow:hidden}.cr-t .pb i{display:block;height:100%;background:var(--blue);border-radius:7px}
+.cr-t.ok .pb i{background:var(--ok)}
+.cr-t .rw{flex:none;display:flex;align-items:center;gap:5px;font-weight:800;font-size:18px}
+.cr-note{font-size:13.5px;color:var(--muted);margin-top:12px;line-height:1.4}
+.lb-cd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px;padding:14px 18px;border-radius:14px;background:linear-gradient(90deg,#b81e14,#ff8a00);color:#fff}
+.lb-cd>span{font-weight:700;font-size:clamp(14px,2.6vw,17px)}
+.lb-cd .bx{display:flex;gap:8px}
+.lb-cd .bx div{min-width:64px;padding:8px 6px;border-radius:10px;background:rgba(0,0,0,.35);text-align:center}
+.lb-cd .bx b{display:block;font-size:clamp(22px,5vw,32px);line-height:1;color:var(--led);font-variant-numeric:tabular-nums}
+.lb-cd .bx small{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.lb-pod{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;align-items:end;margin:6px 0 16px}
+.lb-p{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px 14px;border-radius:16px;background:var(--surface);color:var(--ink);text-align:center;border-top:6px solid var(--mc);min-width:0}
+.lb-p.r1{padding-top:26px;padding-bottom:20px;box-shadow:0 0 0 3px var(--mc),0 14px 34px -10px var(--mc)}
+.lb-p .av{width:clamp(52px,12vw,76px);height:clamp(52px,12vw,76px);font-size:28px;box-shadow:0 0 0 4px var(--mc)}
+.lb-p.r1 .av{width:clamp(66px,16vw,100px);height:clamp(66px,16vw,100px);font-size:38px}
+.lb-p .nm{max-width:100%;font-weight:800;font-size:clamp(14px,3vw,19px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-p .sc{display:flex;align-items:center;gap:5px;font-weight:800;font-size:clamp(15px,3.2vw,20px);font-variant-numeric:tabular-nums}
+.lb-p .rk{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--mc);color:#1d1400;font-weight:900}
+.lb-p.r1 .rk{width:40px;height:40px;font-size:20px}
+.lb-p.r1{--mc:#f5c542}.lb-p.r2{--mc:#c3cbdb}.lb-p.r3{--mc:#d9894a}
+.lb-l{display:flex;flex-direction:column;gap:8px}
+.lb-r{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 10px;border-radius:12px;background:var(--surface);color:var(--ink)}
+.lb-r.me,.lb-p.me{outline:3px solid var(--led);outline-offset:-3px}
+.lb-r .n{flex:none;width:36px;text-align:center;font-weight:800;font-size:17px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lb-r .av{width:40px;height:40px;font-size:17px}
+.lb-r .nm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-r .sc{display:flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums}
+.lb-av{position:relative;flex:none;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:var(--blue);color:#fff;font-weight:800}
+.lb-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lb-av i{font-style:normal}
+</style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><div id="bnr" aria-live="polite"></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><button type="button" id="acc" class="acc" hidden></button><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button><button data-t="k">Crédits</button><button data-t="c">Classement</button><button data-t="x">Exploitation</button><button data-t="s">Serveurs</button></nav></div></header><main id="app"></main>
 <script>
 
 const GAME_OFFSET=36e5;
@@ -1466,7 +1514,7 @@ function go(k,aIdx,eIdx,customDep=null){
   dir=k;startIdx=aIdx;end=eIdx;i=aIdx;
   const p=customDep?nearestCourse(line,k,aIdx,eIdx,customDep):pickCourse(line,k,aIdx,eIdx,Date.now());
   cur={c:p.c,base:p.base,off:0};
-  view();push();
+  try{crStart()}catch(_){}view();push();
 }
 
 function flip(){
@@ -1475,10 +1523,10 @@ function flip(){
   const p=nextCourse(line,k,a0,last,calc)||pickCourse(line,k,a0,last,calc);
   cur={c:p.c,base:p.base,off:0};
   dir=k;startIdx=a0;end=last;i=a0;
-  view();push();
+  try{crStart()}catch(_){}view();push();
 }
 
-function next(){if(line==null||dir===null)return;if(i<end){nvAnc={i:i,t:Date.now(),dl:dl};i++;upd();push()}else if(isFullRun(line,dir,startIdx,end))flip();else quit()}
+function next(){if(line==null||dir===null)return;if(i<end){nvAnc={i:i,t:Date.now(),dl:dl};i++;try{crStep(i)}catch(_){}upd();push()}else{try{crEnd()}catch(_){}if(isFullRun(line,dir,startIdx,end))flip();else quit()}}
 function prev(){if(line==null||dir===null)return;if(i>startIdx){i--;nvAnc=i>startIdx?{i:i-1,t:Date.now(),dl:dl}:null;upd();push()}}
 function ecart(v){dl+=v;upd();push()}
 addEventListener("keydown",e=>{if(line==null||dir===null||!$("#nv-ns")||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;const m={PageDown:next,PageUp:prev,ArrowUp:()=>ecart(1),ArrowDown:()=>ecart(-1)}[e.key];if(m){e.preventDefault();m()}});
@@ -2173,7 +2221,7 @@ function renderSheetView(){
 
 let tab="d";
 function mark(){document.querySelectorAll("#hdr nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));clock()}
-document.querySelectorAll("#hdr nav button").forEach(b=>b.onclick=()=>{if(line!=null&&dir!==null)leave();line=null;dir=null;b.dataset.t==="f"?fichesMenu():b.dataset.t==="x"?expView():b.dataset.t==="s"?openSrv():home()});
+document.querySelectorAll("#hdr nav button").forEach(b=>b.onclick=()=>{if(line!=null&&dir!==null)leave();line=null;dir=null;b.dataset.t==="f"?fichesMenu():b.dataset.t==="x"?expView():b.dataset.t==="s"?openSrv():b.dataset.t==="k"?crView():b.dataset.t==="c"?lbView():home()});
 /* ---------- serveurs privés : chargement à la demande de serveur.js ---------- */
 const SRV_V=22;let _srvP=null;
 function loadSrv(){
@@ -2593,4 +2641,80 @@ Object.keys(PAGE_RANK).forEach(n=>{const f=window[n];if(typeof f!=="function")re
     return r;
   };
 })();
+
+/* =========================================================
+   CRÉDITS · TÂCHES QUOTIDIENNES · CLASSEMENT DE SAISON
+   Firebase : credits/{uid} · rank/{saison}/{uid} · config/season {id,name,start,end} (ms, heure réelle)
+   ========================================================= */
+const CR_COIN="https://image.noelshack.com/fichiers/2026/49/1/1796056600-group-54.png",CR_STACK="https://image.noelshack.com/fichiers/2026/49/1/1796056460-group-53.png";
+const coin=()=>`<img class="cr-ic" src="${CR_COIN}" alt="" draggable="false">`;
+const crDK=(o=0)=>new Date(Date.now()+o*864e5).toDateString();
+const crRew=n=>10+5*Math.min(Math.max(n,1)-1,14);            /* 10, 15, 20 … 80 crédits (plafond au 15e jour de suite) */
+const CRMIN=30*864e5;
+let CR=null,SEAS=null,crRun=null;
+const crNew=()=>({bal:0,streak:0,last:"",day:"",tk:{r:0,n:0,s:0},cl:{},s:{id:"",c:0}});
+const seasOn=()=>!!SEAS&&rn()>=SEAS.start&&rn()<SEAS.end;
+async function seasonLoad(){try{const v=await jget("config/season");
+  SEAS=v&&v.id&&+v.start&&+v.end?{id:String(v.id).replace(/[.$#\[\]\/]/g,"_"),name:String(v.name||"Saison"),start:+v.start,end:Math.max(+v.end,+v.start+CRMIN)}:null}catch(_){}}
+function crDay(){if(!CR)return;const d=crDK();if(CR.day!==d){CR.day=d;CR.tk={r:0,n:0,s:0};CR.cl={}}}
+async function crLoad(){if(!acct)return;try{const v=await jget(`credits/${acct.uid}`);CR=Object.assign(crNew(),v||{});CR.tk=Object.assign({r:0,n:0,s:0},CR.tk||{});CR.cl=CR.cl||{};CR.s=CR.s||{id:"",c:0}}catch(_){CR=CR||crNew()}crDay()}
+function crSave(){if(!acct||!CR)return;jsend("PUT",`credits/${acct.uid}`,CR).catch(()=>{});
+  if(seasOn()&&CR.s.id===SEAS.id)jsend("PUT",`rank/${SEAS.id}/${acct.uid}`,{n:acct.pseudo,av:okAv(acct.av),c:CR.s.c}).catch(()=>{})}
+function crAdd(n){CR.bal+=n;if(seasOn()){if(CR.s.id!==SEAS.id)CR.s={id:SEAS.id,c:0};CR.s.c+=n}return n}
+/* tâches du jour : la ligne imposée change chaque jour (même pour tout le monde) */
+function crTLine(){const L=Object.keys(DATA).filter(l=>!DATA[l].custom&&lineOn(l)).sort();if(!L.length)return null;let h=0;for(const c of crDK())h=(h*31+c.charCodeAt(0))>>>0;return L[h%L.length]}
+const CRT=[{id:"r",max:1,rw:50,t:()=>`Fais la ligne ${crTLine()} de bout en bout`},{id:"n",max:2,rw:30,t:()=>"Termine 2 services"},{id:"s",max:20,rw:20,t:()=>"Valide 20 arrêts à l’heure"}];
+function crTasks(){let g=0;for(const t of CRT)if(CR.tk[t.id]>=t.max&&!CR.cl[t.id]){CR.cl[t.id]=1;g+=crAdd(t.rw)}return g}
+/* récompense quotidienne : la série augmente chaque jour consécutif */
+function crClaim(){crDay();const d=crDK();if(!acct||!CR||CR.last===d)return;
+  CR.streak=CR.last===crDK(-1)?CR.streak+1:1;CR.last=d;const g=crAdd(crRew(CR.streak));crSave();toast(`+${g} crédits · jour ${CR.streak} de suite`);crDraw()}
+/* ---- suivi d’un service : on compare l’heure réelle à l’horaire théorique, avec une marge adaptée à la ligne ---- */
+function crStart(){if(line==null||dir===null||!cur)return;const g=[];for(let q=startIdx+1;q<=end;q++)g.push(tOf(cur.c,q)-tOf(cur.c,q-1));g.sort((a,b)=>a-b);
+  const med=g.length?g[g.length>>1]:2;crRun={line,dir,a:startIdx,e:end,mg:Math.max(1,Math.min(4,med*.6))*MIN,v:new Set(),b:new Set(),paid:0}}
+function crStep(j){const r=crRun;if(!r||r.line!==line||r.dir!==dir||j<=r.a)return;
+  if(j-1===r.a&&Date.now()<sTs(r.a)-r.mg)r.b.add(j-1);          /* parti trop tôt du premier arrêt */
+  if(Date.now()<sTs(j)-r.mg)r.b.add(j);else{r.b.delete(j);r.v.add(j)}}   /* arrêt « sauté » : arrivée bien avant l’heure prévue */
+function crEnd(){const r=crRun;if(!r||r.paid||!CR||!acct)return;r.paid=1;const n=r.e-r.a;
+  if(n<2)return;if(r.b.size||r.v.size<n){toast("Service non validé : des arrêts ont été pris trop tôt par rapport à l’horaire.");return}
+  crDay();const full=isFullRun(r.line,r.dir,r.a,r.e);
+  CR.tk.n=Math.min(2,CR.tk.n+1);CR.tk.s=Math.min(20,CR.tk.s+n);if(full&&r.line===crTLine())CR.tk.r=1;
+  const g=crAdd(10+2*Math.min(n,40)+(full?10:0)),t=crTasks();crSave();
+  toast(`+${g} crédits · service validé`+(t?` · +${t} de tâches`:""))}
+/* ---- onglet Crédits ---- */
+async function crView(){tab="k";mark();nvHide();line=null;dir=null;setLineTheme(null);A.classList.remove("pop");
+  A.innerHTML=`<div class="hero v"><h2>Crédits</h2><p class="hint">Réclame ta récompense chaque jour, roule sans sauter d’arrêt et grimpe au classement.</p></div><div id="cr-b" class="v"></div>`;
+  await Promise.all([seasonLoad(),crLoad()]);if(tab==="k")crDraw()}
+function crDraw(){const b=$("#cr-b");if(!b||tab!=="k")return;
+  if(!acct||!CR){b.innerHTML=`<section class="card"><p>Connecte-toi avec Discord pour gagner des crédits.</p></section>`;return}
+  crDay();const d=crDK(),got=CR.last===d,nx=got?CR.streak:(CR.last===crDK(-1)?CR.streak+1:1);
+  const cells=Array.from({length:7},(_,k)=>{const n=nx+k;return`<div class="cr-d${k===0?(got?" ok":" on"):""}"><span>${k===0?(got?"Fait":"Aujourd’hui"):k===1?"Demain":"J+"+k}</span>${coin()}<b>${crRew(n)}</b></div>`}).join("");
+  const tk=CRT.map(t=>{const v=Math.min(CR.tk[t.id]||0,t.max);return`<div class="cr-t${CR.cl[t.id]?" ok":""}"><div class="tx">${esc(t.t())}<div class="pb"><i style="width:${v/t.max*100}%"></i></div></div><span class="rw">${CR.cl[t.id]?"✓ ":""}+${t.rw} ${coin()}</span></div>`}).join("");
+  b.innerHTML=`<div class="cr-grid"><section class="card cr-bal"><img src="${CR_STACK}" alt="" draggable="false"><div><small>Mes crédits</small><b>${CR.bal}</b><small style="margin-top:6px">Série : ${CR.streak} jour${CR.streak>1?"s":""}</small></div></section>
+  <section class="card"><span class="lab">Récompense quotidienne</span><div class="cr-days">${cells}</div>
+  <button type="button" class="btn" id="cr-claim" ${got?"disabled":""}>${got?"Déjà réclamée aujourd’hui":`Réclamer +${crRew(nx)} crédits`}</button>
+  <p class="cr-note">Reviens chaque jour : la récompense augmente (jusqu’à ${crRew(15)} crédits). Un jour manqué remet la série à zéro.</p></section></div>
+  <section class="card"><span class="lab">Tâches du jour</span><div class="cr-tk">${tk}</div>
+  <p class="cr-note">Chaque service terminé rapporte des crédits (10 + 2 par arrêt, +10 pour une ligne entière). Les arrêts pris bien avant l’heure prévue invalident le service.</p></section>`;
+  const c=$("#cr-claim");if(c)c.onclick=crClaim}
+/* ---- onglet Classement ---- */
+const lbAv=(v,n,c)=>dcAvHtml(v,n,"lb-av "+c);
+const lbLeft=()=>SEAS?SEAS.end-rn():0;
+function lbCd(){const l=lbLeft();if(!SEAS||l<=0||l>7*864e5)return"";
+  const j=Math.floor(l/864e5),h=Math.floor(l%864e5/36e5),m=Math.floor(l%36e5/6e4),s=Math.floor(l%6e4/1e3),z=x=>String(x).padStart(2,"0");
+  return`<div class="lb-cd"><span>Dernière ligne droite : la saison se termine dans</span><div class="bx"><div><b>${j}</b><small>jours</small></div><div><b>${z(h)}</b><small>heures</small></div><div><b>${z(m)}</b><small>min</small></div><div><b>${z(s)}</b><small>sec</small></div></div></div>`}
+async function lbView(){tab="c";mark();nvHide();line=null;dir=null;setLineTheme(null);A.classList.remove("pop");
+  A.innerHTML=`<div class="hero v"><h2>Classement</h2><p class="hint" id="lb-s"></p></div><div id="lb-cd"></div><div id="lb-b" class="v"><p class="hint">Chargement…</p></div>`;
+  await seasonLoad();let rk={};if(SEAS)try{rk=await jget(`rank/${SEAS.id}`)||{}}catch(_){}
+  if(tab!=="c")return;lbDraw(rk);lbTick()}
+function lbDraw(rk){const fd=t=>new Date(t+GAME_OFFSET).toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+  $("#lb-s").innerHTML=SEAS?`<b>${esc(SEAS.name)}</b> · du ${fd(SEAS.start)} au ${fd(SEAS.end)}${rn()>=SEAS.end?" · terminée":""}`:"Aucune saison en cours pour le moment.";
+  const L=Object.entries(rk).map(([id,v])=>({id,n:String(v.n||""),av:v.av||"",c:+v.c||0})).filter(x=>x.n&&x.c>0).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n)).slice(0,100),me=acct&&acct.uid;
+  if(!L.length){$("#lb-b").innerHTML=`<section class="card"><p>${SEAS?"Personne n’est encore classé : gagne des crédits pour ouvrir le bal !":"Le classement apparaîtra dès le début de la prochaine saison."}</p></section>`;return}
+  const pod=[1,0,2].filter(k=>L[k]).map(k=>{const x=L[k];return`<div class="lb-p r${k+1}${x.id===me?" me":""}"><span class="rk">${k+1}</span>${lbAv(x.av,x.n,"av")}<span class="nm">${esc(x.n)}</span><span class="sc">${coin()}${x.c}</span></div>`}).join("");
+  const rest=L.slice(3).map((x,k)=>`<div class="lb-r${x.id===me?" me":""}"><span class="n">${k+4}</span>${lbAv(x.av,x.n,"av")}<span class="nm">${esc(x.n)}</span><span class="sc">${coin()}${x.c}</span></div>`).join("");
+  const mi=L.findIndex(x=>x.id===me);
+  $("#lb-b").innerHTML=(mi>=0?`<p class="hint" style="margin:0 0 10px">Tu es <b>#${mi+1}</b> avec ${L[mi].c} crédits.</p>`:"")+`<div class="lb-pod">${pod}</div><div class="lb-l">${rest}</div>`}
+function lbTick(){if(tab!=="c")return;const e=$("#lb-cd");if(e){const h=lbCd();if(e.innerHTML!==h)e.innerHTML=h}}
+setInterval(lbTick,1000);
+(()=>{let n=0;const t=setInterval(()=>{if(acct||++n>180){clearInterval(t);if(acct){seasonLoad();crLoad()}}},1000);setInterval(()=>{if(acct&&tab!=="c")seasonLoad()},60000)})();
 </script></body></html>
