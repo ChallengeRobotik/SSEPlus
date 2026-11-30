@@ -2768,7 +2768,7 @@ function crDraw(){const b=$("#cr-b");if(!b||tab!=="k")return;
   <section class="card"><span class="lab">Tâches du jour</span><div class="cr-tks">${tk}</div></section>
   <section class="card cr-code"><span class="ti"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18M12 8c-1.5-4-6-4-6-1.5C6 8 8 8 12 8zM12 8c1.5-4 6-4 6-1.5C18 8 16 8 12 8z"/></svg></span><div class="tt"><b>Code</b><small>Entre un code pour recevoir des crédits.</small></div>
   <div class="in"><label><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/></svg><input id="cr-code" type="text" maxlength="32" placeholder="ABCD1234" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code"></label><button type="button" class="btn" id="cr-rd">Valider</button></div>
-  <p class="cr-st" id="cr-st" role="status" aria-live="polite"></p>${Object.keys(CR.rd||{}).length?`<div class="cr-used"><span>Déjà utilisés</span>${Object.keys(CR.rd).map(k=>`<i>${esc(k)}</i>`).join("")}</div>`:""}</section></div>`;
+  <p class="cr-st" id="cr-st" role="status" aria-live="polite"></p></section></div>`;
   const c=$("#cr-claim");if(c)c.onclick=crClaim;
   const rb=$("#cr-rd"),ri=$("#cr-code");if(rb){const go=async()=>{rb.disabled=true;await crRedeem(ri.value);rb.disabled=false;const i=$("#cr-code");if(i)i.value=""};rb.onclick=go;ri.onkeydown=e=>{if(e.key==="Enter")go()}}}
 /* ---- onglet Classement ---- */
