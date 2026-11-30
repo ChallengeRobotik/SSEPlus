@@ -2653,11 +2653,11 @@ const crRew=n=>10+5*Math.min(Math.max(n,1)-1,14);            /* 10, 15, 20 … 8
 const CRMIN=30*864e5;
 let CR=null,SEAS=null,crRun=null;
 const crNew=()=>({bal:0,streak:0,last:"",day:"",tk:{r:0,n:0,s:0},cl:{},s:{id:"",c:0}});
-const seasOn=()=>!!SEAS&&rn()>=SEAS.start&&rn()<SEAS.end;
+const seasOn=()=>!!SEAS&&!SEAS.p&&rn()>=SEAS.start&&rn()<SEAS.end;
 async function seasonLoad(){try{const v=await jget("config/season");
-  SEAS=v&&v.id&&+v.start&&+v.end?{id:String(v.id).replace(/[.$#\[\]\/]/g,"_"),name:String(v.name||"Saison"),start:+v.start,end:Math.max(+v.end,+v.start+CRMIN)}:null}catch(_){}}
+  SEAS=v&&v.id&&+v.start&&+v.end?{id:String(v.id).replace(/[.$#\[\]\/]/g,"_"),name:String(v.name||"Saison"),start:+v.start,end:+v.x?Math.max(+v.x,+v.start):Math.max(+v.end,+v.start+CRMIN),p:+v.p||0,x:+v.x||0}:null}catch(_){}seasPop()}
 function crDay(){if(!CR)return;const d=crDK();if(CR.day!==d){CR.day=d;CR.tk={r:0,n:0,s:0};CR.cl={}}}
-async function crLoad(){if(!acct)return;try{const v=await jget(`credits/${acct.uid}`);CR=Object.assign(crNew(),v||{});CR.tk=Object.assign({r:0,n:0,s:0},CR.tk||{});CR.cl=CR.cl||{};CR.s=CR.s||{id:"",c:0}}catch(_){CR=CR||crNew()}crDay()}
+async function crLoad(){if(!acct)return;try{const v=await jget(`credits/${acct.uid}`);CR=Object.assign(crNew(),v||{});CR.tk=Object.assign({r:0,n:0,s:0},CR.tk||{});CR.cl=CR.cl||{};CR.rd=CR.rd||{};CR.s=CR.s||{id:"",c:0}}catch(_){CR=CR||crNew()}crDay()}
 function crSave(){if(!acct||!CR)return;jsend("PUT",`credits/${acct.uid}`,CR).catch(()=>{});
   if(seasOn()&&CR.s.id===SEAS.id)jsend("PUT",`rank/${SEAS.id}/${acct.uid}`,{n:acct.pseudo,av:okAv(acct.av),c:CR.s.c}).catch(()=>{})}
 function crAdd(n){CR.bal+=n;if(seasOn()){if(CR.s.id!==SEAS.id)CR.s={id:SEAS.id,c:0};CR.s.c+=n}return n}
@@ -2680,9 +2680,28 @@ function crEnd(){const r=crRun;if(!r||r.paid||!CR||!acct)return;r.paid=1;const n
   CR.tk.n=Math.min(2,CR.tk.n+1);CR.tk.s=Math.min(20,CR.tk.s+n);if(full&&r.line===crTLine())CR.tk.r=1;
   const g=crAdd(10+2*Math.min(n,40)+(full?10:0)),t=crTasks();crSave();
   toast(`+${g} crédits · service validé`+(t?` · +${t} de tâches`:""))}
+
+/* ---- annonce de saison : menu plein écran, une fois par saison et par appareil ---- */
+function seasPop(){if(!SEAS||SEAS.x||SEAS.p||rn()>=SEAS.end||document.getElementById("seas-ov"))return;
+  let a="";try{a=localStorage.getItem("reg_seas_ok")||""}catch(_){}if(a===SEAS.id)return;
+  const fd=t=>new Date(t+GAME_OFFSET).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}),d=Math.round((SEAS.end-SEAS.start)/864e5),o=document.createElement("div");
+  o.id="seas-ov";o.className="ovl";o.style.zIndex=900;
+  o.innerHTML=`<div class="card dlg" role="dialog" aria-modal="true" aria-labelledby="seas-t" style="text-align:center;align-items:center"><span class="badge">Nouvelle saison</span><h2 id="seas-t">${esc(SEAS.name)}</h2><p>Du ${fd(SEAS.start)} au ${fd(SEAS.end)}<br><b>${d} jour${d>1?"s":""}</b></p><button type="button" class="btn" id="seas-ok" style="width:100%">J’ai compris</button></div>`;
+  document.body.appendChild(o);const id=SEAS.id;
+  o.querySelector("#seas-ok").onclick=()=>{try{localStorage.setItem("reg_seas_ok",id)}catch(_){}o.remove()}}
+/* ---- codes à échanger : codes/{CODE} = {r:crédits, max:utilisations (0 = illimité), n:utilisées, exp:ms (0 = aucune), on:bool} ---- */
+async function crRedeem(raw){const code=String(raw||"").toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,32);
+  if(!acct||!CR)return;if(!code){toast("Saisis un code.");return}
+  CR.rd=CR.rd||{};if(CR.rd[code]){toast("Tu as déjà utilisé ce code.");return}
+  let v;try{v=await jget(`codes/${code}`)}catch(_){toast("Vérification impossible : réessaie.");return}
+  if(!v||v.on===false||!(+v.r>0)){toast("Code invalide.");return}
+  if(+v.exp&&Date.now()>+v.exp){toast("Ce code a expiré.");return}
+  if(+v.max&&(+v.n||0)>=+v.max){toast("Ce code a atteint sa limite d’utilisations.");return}
+  try{await jsend("PATCH",`codes/${code}`,{n:(+v.n||0)+1})}catch(_){}
+  CR.rd[code]=1;const g=crAdd(Math.round(+v.r));crSave();toast(`+${g} crédits · code validé`);crDraw()}
 /* ---- onglet Crédits ---- */
 async function crView(){tab="k";mark();nvHide();line=null;dir=null;setLineTheme(null);A.classList.remove("pop");
-  A.innerHTML=`<div class="hero v"><h2>Crédits</h2><p class="hint">Réclame ta récompense chaque jour, roule sans sauter d’arrêt et grimpe au classement.</p></div><div id="cr-b" class="v"></div>`;
+  A.innerHTML=`<div class="hero v"><h2>Crédits</h2><p class="hint">Chaque jour, de nouvelles récompenses apparaissent ici.</p></div><div id="cr-b" class="v"></div>`;
   await Promise.all([seasonLoad(),crLoad()]);if(tab==="k")crDraw()}
 function crDraw(){const b=$("#cr-b");if(!b||tab!=="k")return;
   if(!acct||!CR){b.innerHTML=`<section class="card"><p>Connecte-toi avec Discord pour gagner des crédits.</p></section>`;return}
@@ -2691,14 +2710,14 @@ function crDraw(){const b=$("#cr-b");if(!b||tab!=="k")return;
   const tk=CRT.map(t=>{const v=Math.min(CR.tk[t.id]||0,t.max);return`<div class="cr-t${CR.cl[t.id]?" ok":""}"><div class="tx">${esc(t.t())}<div class="pb"><i style="width:${v/t.max*100}%"></i></div></div><span class="rw">${CR.cl[t.id]?"✓ ":""}+${t.rw} ${coin()}</span></div>`}).join("");
   b.innerHTML=`<div class="cr-grid"><section class="card cr-bal"><img src="${CR_STACK}" alt="" draggable="false"><div><small>Mes crédits</small><b>${CR.bal}</b><small style="margin-top:6px">Série : ${CR.streak} jour${CR.streak>1?"s":""}</small></div></section>
   <section class="card"><span class="lab">Récompense quotidienne</span><div class="cr-days">${cells}</div>
-  <button type="button" class="btn" id="cr-claim" ${got?"disabled":""}>${got?"Déjà réclamée aujourd’hui":`Réclamer +${crRew(nx)} crédits`}</button>
-  <p class="cr-note">Reviens chaque jour : la récompense augmente (jusqu’à ${crRew(15)} crédits). Un jour manqué remet la série à zéro.</p></section></div>
-  <section class="card"><span class="lab">Tâches du jour</span><div class="cr-tk">${tk}</div>
-  <p class="cr-note">Chaque service terminé rapporte des crédits (10 + 2 par arrêt, +10 pour une ligne entière). Les arrêts pris bien avant l’heure prévue invalident le service.</p></section>`;
-  const c=$("#cr-claim");if(c)c.onclick=crClaim}
+  <button type="button" class="btn" id="cr-claim" ${got?"disabled":""}>${got?"Déjà réclamée aujourd’hui":`Réclamer +${crRew(nx)} crédits`}</button></section></div>
+  <section class="card"><span class="lab">Tâches du jour</span><div class="cr-tk">${tk}</div></section>
+  <section class="card"><span class="lab">Code</span><div style="display:flex;gap:10px;flex-wrap:wrap"><label class="fld" style="flex:1;min-width:160px;display:flex;padding:0 14px"><input id="cr-code" type="text" maxlength="32" placeholder="Entrer un code" autocomplete="off" autocapitalize="characters" aria-label="Code" style="flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit;padding:13px 0;text-transform:uppercase"></label><button type="button" class="btn" id="cr-rd">Valider</button></div></section>`;
+  const c=$("#cr-claim");if(c)c.onclick=crClaim;
+  const rb=$("#cr-rd"),ri=$("#cr-code");if(rb){const go=async()=>{rb.disabled=true;await crRedeem(ri.value);rb.disabled=false;const i=$("#cr-code");if(i)i.value=""};rb.onclick=go;ri.onkeydown=e=>{if(e.key==="Enter")go()}}}
 /* ---- onglet Classement ---- */
 const lbAv=(v,n,c)=>dcAvHtml(v,n,"lb-av "+c);
-const lbLeft=()=>SEAS?SEAS.end-rn():0;
+const lbLeft=()=>SEAS&&!SEAS.p?SEAS.end-rn():0;
 function lbCd(){const l=lbLeft();if(!SEAS||l<=0||l>7*864e5)return"";
   const j=Math.floor(l/864e5),h=Math.floor(l%864e5/36e5),m=Math.floor(l%36e5/6e4),s=Math.floor(l%6e4/1e3),z=x=>String(x).padStart(2,"0");
   return`<div class="lb-cd"><span>Dernière ligne droite : la saison se termine dans</span><div class="bx"><div><b>${j}</b><small>jours</small></div><div><b>${z(h)}</b><small>heures</small></div><div><b>${z(m)}</b><small>min</small></div><div><b>${z(s)}</b><small>sec</small></div></div></div>`}
@@ -2707,7 +2726,7 @@ async function lbView(){tab="c";mark();nvHide();line=null;dir=null;setLineTheme(
   await seasonLoad();let rk={};if(SEAS)try{rk=await jget(`rank/${SEAS.id}`)||{}}catch(_){}
   if(tab!=="c")return;lbDraw(rk);lbTick()}
 function lbDraw(rk){const fd=t=>new Date(t+GAME_OFFSET).toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
-  $("#lb-s").innerHTML=SEAS?`<b>${esc(SEAS.name)}</b> · du ${fd(SEAS.start)} au ${fd(SEAS.end)}${rn()>=SEAS.end?" · terminée":""}`:"Aucune saison en cours pour le moment.";
+  $("#lb-s").innerHTML=SEAS?`<b>${esc(SEAS.name)}</b> · du ${fd(SEAS.start)} au ${fd(SEAS.end)}${SEAS.x||rn()>=SEAS.end?" · terminée":SEAS.p?" · en pause":""}`:"Aucune saison en cours pour le moment.";
   const L=Object.entries(rk).map(([id,v])=>({id,n:String(v.n||""),av:v.av||"",c:+v.c||0})).filter(x=>x.n&&x.c>0).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n)).slice(0,100),me=acct&&acct.uid;
   if(!L.length){$("#lb-b").innerHTML=`<section class="card"><p>${SEAS?"Personne n’est encore classé : gagne des crédits pour ouvrir le bal !":"Le classement apparaîtra dès le début de la prochaine saison."}</p></section>`;return}
   const pod=[1,0,2].filter(k=>L[k]).map(k=>{const x=L[k];return`<div class="lb-p r${k+1}${x.id===me?" me":""}"><span class="rk">${k+1}</span>${lbAv(x.av,x.n,"av")}<span class="nm">${esc(x.n)}</span><span class="sc">${coin()}${x.c}</span></div>`}).join("");
@@ -2717,4 +2736,5 @@ function lbDraw(rk){const fd=t=>new Date(t+GAME_OFFSET).toLocaleDateString("fr-F
 function lbTick(){if(tab!=="c")return;const e=$("#lb-cd");if(e){const h=lbCd();if(e.innerHTML!==h)e.innerHTML=h}}
 setInterval(lbTick,1000);
 (()=>{let n=0;const t=setInterval(()=>{if(acct||++n>180){clearInterval(t);if(acct){seasonLoad();crLoad()}}},1000);setInterval(()=>{if(acct&&tab!=="c")seasonLoad()},60000)})();
+setTimeout(()=>{if(!acct)seasonLoad()},2500);setInterval(()=>{if(!acct)seasonLoad()},60000);
 </script></body></html>
