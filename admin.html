@@ -161,7 +161,7 @@ button:hover,button:active,.btn:hover,.btn:active,.row:hover,.lcard:hover,.bcard
 </style></head>
 <body>
 <header id="hdr" hidden><div class="hi"><div class="gt"><b id="hg">Administration</b><small id="hd">Régulation Bus</small></div><span class="cn" id="cn">Connexion…</span><time id="hc">--:--:--</time>
-<nav id="nav"><button data-t="acc">Comptes</button><button data-t="lig">Lignes</button><button data-t="sal">Salons</button><button data-t="msg">Messages</button><button data-t="ban">Bandeaux</button><button data-t="dis">Discussions</button><button data-t="srv">Serveurs</button><button data-t="sai">Saisons</button><button data-t="cod">Codes</button></nav>
+<nav id="nav"><button data-t="acc">Comptes</button><button data-t="lig">Lignes</button><button data-t="sal">Salons</button><button data-t="msg">Messages</button><button data-t="ban">Bandeaux</button><button data-t="dis">Discussions</button><button data-t="srv">Serveurs</button><button data-t="sai">Saisons</button><button data-t="cod">Codes</button><button data-t="cre">Crédits</button><button data-t="cer">Certifiés</button></nav>
 <button type="button" class="btn g sm" id="out">Quitter</button></div></header>
 <main id="app" hidden></main>
 <div class="ovl" id="gate"><form class="card dlg" id="gf" autocomplete="off" novalidate><h2 id="gt">Administration</h2><p id="gp">Chargement…</p>
@@ -286,8 +286,8 @@ $("#out").onclick=()=>{try{sessionStorage.removeItem("adm_ok")}catch(_){}locatio
 /* ---------- navigation ---------- */
 let tab="acc",RT=null;
 const A=$("#app");
-const VIEWS={acc:vAcc,lig:vLig,sal:vSal,msg:vMsg,ban:vBan,dis:vDis,srv:vSrv,sai:vSai,cod:vCod};
-const NAVIC={acc:"user",lig:"bus",sal:"room",msg:"mega",ban:"flag",dis:"chat",srv:"room",sai:"event",cod:"unlock"};
+const VIEWS={acc:vAcc,lig:vLig,sal:vSal,msg:vMsg,ban:vBan,dis:vDis,srv:vSrv,sai:vSai,cod:vCod,cre:vCre,cer:vCer};
+const NAVIC={acc:"user",lig:"bus",sal:"room",msg:"mega",ban:"flag",dis:"chat",srv:"room",sai:"event",cod:"unlock",cre:"sliders",cer:"shield"};
 async function ping(){const c=$("#cn");try{const r=await fetch(`${DB}/config.json?shallow=true`);if(!r.ok)throw 0;c.className="cn ok";c.textContent="Connecté à l’appli"}catch(_){c.className="cn ko";c.textContent="Hors connexion"}}
 function start(){
   $("#hdr").hidden=false;A.hidden=false;
@@ -839,6 +839,68 @@ async function vCod(){
     if(b.dataset.a==="del"){const o=await ask({title:"Supprimer le code",text:`Le code ${k} ne pourra plus être utilisé.`,ok:"Supprimer",danger:true});if(!o)return;
       if(await guard(()=>api("DELETE","codes/"+k))===undefined)return;delete C[k];draw();toast("Code supprimé")}
     else{const on=v.on===false;if(await guard(()=>api("PATCH","codes/"+k,{on}))===undefined)return;v.on=on;draw();toast(on?"Code activé":"Code désactivé")}};
+}
+
+/* =========================================================
+   CRÉDITS — ajout / retrait par l'administration (double validation)
+   cradj/{uid}/{id} = {d:±crédits} : appliqué par l'appli du joueur à sa prochaine ouverture
+   ========================================================= */
+async function vCre(){
+  A.innerHTML=`<div class="hero v"><h2>Crédits</h2><p class="hint">Ajoute ou retire des crédits à un joueur. L’opération demande deux validations et s’applique dès sa prochaine ouverture de l’appli.</p></div>
+  <section class="card stack v"><div class="srch"><input id="cr-q" type="search" placeholder="Rechercher un pseudo ou un ID Discord" aria-label="Rechercher un joueur" autocomplete="off"></div></section>
+  <div class="bd" id="cr-l"><p class="empty">Chargement…</p></div>`;
+  await guard(accLoad);if(tab!=="cre")return;
+  let q="";const BAL={};
+  const rows=()=>Object.entries(ACC).filter(([id,a])=>a&&a.pseudo&&(!q||normS(a.pseudo).includes(normS(q))||id.includes(q.trim()))).sort((a,b)=>a[1].pseudo.localeCompare(b[1].pseudo)).slice(0,25);
+  const getBal=async id=>{if(BAL[id]!==undefined)return BAL[id];try{const c=await GET("credits/"+id);BAL[id]=c&&+c.bal||0}catch(_){BAL[id]=null}return BAL[id]};
+  const draw=async()=>{if(tab!=="cre")return;const R=rows();
+    if(!R.length){$("#cr-l").innerHTML=`<p class="empty">Aucun joueur trouvé.</p>`;return}
+    await Promise.all(R.map(([id])=>getBal(id)));if(tab!=="cre")return;
+    $("#cr-l").innerHTML=R.map(([id,a],j)=>`<div class="urow" style="--i:${Math.min(j,12)}" data-id="${esc(id)}"><span class="led">${esc(id.slice(-4))}</span>
+      <div class="ub"><b>${esc(a.pseudo)}</b><small>ID ${esc(id)} · ${BAL[id]===null?"solde indisponible":BAL[id]+" crédit"+(BAL[id]>1?"s":"")}</small></div>
+      <div class="acts"><button class="btn sm" data-a="mod">${ic("sliders",16)}Modifier</button></div></div>`).join("")};
+  await draw();
+  let tm;$("#cr-q").oninput=e=>{q=e.target.value;clearTimeout(tm);tm=setTimeout(draw,200)};
+  $("#cr-l").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.closest("[data-id]").dataset.id,a=ACC[id];if(!a)return;
+    const cur=await getBal(id);if(cur===null){toast("Solde indisponible : réessaie.");return}
+    ask.validate=v=>{const n=Number(v.n);return Number.isInteger(n)&&n>=1&&n<=100000?"":"Indique un nombre entier de crédits (1 à 100 000)."};
+    const v=await ask({title:`Crédits de ${a.pseudo}`,text:`Solde actuel : ${cur} crédit${cur>1?"s":""}.`,fields:[{id:"k",type:"select",label:"Action",value:"add",options:[["add","Ajouter des crédits"],["sub","Retirer des crédits"]]},{id:"n",label:"Nombre de crédits",max:6}],ok:"Continuer"});
+    ask.validate=null;if(!v)return;
+    const n=Number(v.n),d=v.k==="sub"?-n:n,nb=Math.max(0,cur+d),verb=d>0?"Ajouter":"Retirer";
+    const v1=await ask({title:"Première validation",text:`${verb} ${n} crédit${n>1?"s":""} ${d>0?"à":"à"} ${a.pseudo} ? Son solde passera de ${cur} à ${nb}.`,ok:verb,danger:d<0});
+    if(!v1)return;
+    ask.validate=x=>x.c==="CONFIRMER"?"":"Tape CONFIRMER pour valider.";
+    const v2=await ask({title:"Seconde validation",text:`Dernière étape : tape CONFIRMER pour ${d>0?"offrir":"retirer"} ${n} crédit${n>1?"s":""} à ${a.pseudo}.`,fields:[{id:"c",label:"CONFIRMER",max:12}],ok:"Valider",danger:d<0});
+    ask.validate=null;if(!v2)return;
+    if(await guard(()=>api("POST","cradj/"+id,{d,t:Date.now(),by:"admin"}))===undefined)return;
+    BAL[id]=nb;draw();toast(`${d>0?"+":""}${d} crédit${Math.abs(d)>1?"s":""} pour ${a.pseudo}`)};
+}
+
+/* =========================================================
+   CERTIFIÉS — config/certified/{ID Discord} = {t,n}
+   ========================================================= */
+const CERT_IMG="https://image.noelshack.com/fichiers/2026/49/1/1796061474-certif.png";
+async function vCer(){
+  A.innerHTML=`<div class="hero v"><h2>Certifiés</h2><p class="hint">Un compte certifié affiche un badge à côté de son pseudo (classement, discussions, compte). Il se donne avec l’ID Discord.</p></div>
+  <section class="card stack v"><label class="fld"><input id="ce-i" type="text" inputmode="numeric" maxlength="25" placeholder="ID Discord (ex. 123456789012345678)" aria-label="ID Discord" autocomplete="off"></label>
+  <p class="msg-err" id="ce-e" role="alert"></p><button class="btn lg" id="ce-s">${ic("plus",20)}Certifier ce compte</button></section>
+  <div class="sec">Comptes certifiés</div><div class="bd" id="ce-l"><p class="empty">Chargement…</p></div>`;
+  let C={};
+  const draw=()=>{if(tab!=="cer")return;const es=Object.entries(C).filter(([,v])=>v).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+    $("#ce-l").innerHTML=es.length?es.map(([id,v],j)=>{const nm=(ACC[id]&&ACC[id].pseudo)||v.n||"Pseudo inconnu";
+      return`<div class="urow" style="--i:${Math.min(j,12)}" data-id="${esc(id)}"><div class="ub"><b>${esc(nm)} <img src="${CERT_IMG}" alt="Certifié" style="height:1.05em;width:auto;vertical-align:-.2em" draggable="false"></b><small>ID ${esc(id)}</small></div>
+      <div class="acts"><button class="btn red sm" data-a="del">${ic("trash",16)}Retirer</button></div></div>`}).join(""):`<p class="empty">Aucun compte certifié.</p>`};
+  const load=async()=>{await guard(async()=>{[C,ACC]=[await GET("config/certified")||{},await GET("accounts")||{}]});draw()};
+  await load();autoRefresh(load,20000);
+  $("#ce-s").onclick=async()=>{const er=$("#ce-e"),id=$("#ce-i").value.trim();er.textContent="";
+    if(!/^\d{15,25}$/.test(id)){er.textContent="Un ID Discord ne contient que des chiffres (17 à 20 en général).";return}
+    if(C[id]){er.textContent="Ce compte est déjà certifié.";return}
+    const rec={t:Date.now(),n:(ACC[id]&&ACC[id].pseudo)||"",by:"admin"};
+    if(await guard(()=>api("PUT","config/certified/"+id,rec))===undefined)return;
+    C[id]=rec;$("#ce-i").value="";draw();toast("Compte certifié")};
+  $("#ce-l").onclick=async e=>{const b=e.target.closest("[data-a]");if(!b)return;const id=b.closest("[data-id]").dataset.id,nm=(ACC[id]&&ACC[id].pseudo)||id;
+    const v=await ask({title:"Retirer la certification",text:`Le badge de ${nm} ne s’affichera plus.`,ok:"Retirer",danger:true});if(!v)return;
+    if(await guard(()=>api("DELETE","config/certified/"+id))===undefined)return;delete C[id];draw();toast("Certification retirée")};
 }
 
 gate();
