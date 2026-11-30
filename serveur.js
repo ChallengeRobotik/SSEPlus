@@ -43,7 +43,7 @@ const I={
   check:'<path d="m5 12.5 4.5 4.500L19 7.5"/>'
 };
 Object.assign(I,{book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 8h6"/>',route:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4M8 14h.01M16 14h.01"/>'});
-const ico=(n,s=18)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||""}</svg>`;
+const ico=(n,s=18)=>n==="discord"&&typeof dcLogoImg==="function"?dcLogoImg(s):`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||""}</svg>`;
 const av=(u,n)=>`<span class="sv-av">${u?`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<i>${esc((n||"?")[0].toUpperCase())}</i></span>`;
 async function ihash(){
   if(myIh)return myIh;const ip=typeof myIp!=="undefined"&&myIp;if(!ip)return null;
@@ -318,26 +318,42 @@ const TUTO=[
  {i:"power",t:"Gère ton serveur",x:"<ul><li><b>Couper</b> tout de suite ou pour une durée, puis <b>Rouvrir</b>. Les membres voient « serveur fermé », toi tu restes.</li><li><b>Exclure</b>, <b>Bannir</b> le compte ou <b>Bannir l’IP</b> d’un membre.</li><li>Passer le serveur en <b>public</b> ou le garder privé.</li><li>Afficher ou masquer les bandeaux de l’administration.</li><li><b>Supprimer définitivement</b> efface le serveur et ses données.</li></ul>",tip:"Relis ce tutoriel quand tu veux : le bouton est dans l’onglet Serveurs."}
 ];
 function tuto(k=0){
-  const old=$q("#sv-tuto");if(old)old.remove();
-  const o=document.createElement("div");o.className="ovl";o.id="sv-tuto";o.style.zIndex=660;document.body.appendChild(o);
-  const close=()=>{o.remove()};
-  const draw=()=>{
-    const s=TUTO[k],last=k===TUTO.length-1;
-    o.innerHTML=`<div class="card sv-dlg sv-tu" role="dialog" aria-modal="true" aria-label="Tutoriel du serveur privé">
-      <div class="sv-tu-h"><span class="sv-tu-ic">${ico(s.i,26)}</span><div><small>Étape ${k+1} sur ${TUTO.length}</small><h2>${esc(s.t)}</h2></div></div>
-      <div class="sv-tu-bar"><i style="width:${(k+1)/TUTO.length*100}%"></i></div>
-      <div class="sv-tu-b">${s.x}</div>${s.tip?`<p class="sv-tu-tip"><b>Astuce.</b> ${esc(s.tip)}</p>`:""}
-      <div class="sv-tu-dots">${TUTO.map((_,j)=>`<button type="button" data-j="${j}" class="${j===k?"on":""}" aria-label="Étape ${j+1}"></button>`).join("")}</div>
-      <div class="sv-row"><button type="button" class="sv-b g" data-x>${last?"Fermer":"Passer"}</button>${k?`<button type="button" class="sv-b g" data-p>Précédent</button>`:""}<button type="button" class="sv-b ok" data-n>${last?ico("check",16)+"Terminer":"Suivant"}</button></div></div>`;
-    o.querySelector("[data-x]").onclick=close;
-    const p=o.querySelector("[data-p]");if(p)p.onclick=()=>{k--;draw()};
-    o.querySelector("[data-n]").onclick=()=>{if(last)close();else{k++;draw()}};
-    o.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{k=+b.dataset.j;draw()});
-    const c=o.querySelector(".sv-tu");if(c)c.scrollTop=0;
-  };
-  o.addEventListener("mousedown",e=>{if(e.target===o)close()});
-  o.addEventListener("keydown",e=>{if(e.key==="Escape")close();else if(e.key==="ArrowRight"&&k<TUTO.length-1){k++;draw()}else if(e.key==="ArrowLeft"&&k>0){k--;draw()}});
-  draw();const f=o.querySelector("[data-n]");if(f)f.focus();
+  const old=$q("#tr");if(old)old.remove();
+  if(!document.getElementById("sv-tr-css")){const c=document.createElement("style");c.id="sv-tr-css";c.textContent=`#tr .tr-card{width:min(400px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto}#tr .tr-t{font-size:21px}#tr .tr-p{font-size:15px}#tr .sv-tu-tip{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:rgba(36,88,196,.1);font-size:14px;color:var(--ink)}#tr .sv-tu-tip[hidden]{display:none}`;document.head.appendChild(c)}
+  /* cibles : première correspondance visible ; sans cible, la carte s'affiche seule au centre */
+  const T=[
+    ["#sv-lobby [data-sv=login]","#acc"],["[data-sv=create]"],["#sv-code","[data-sv=copy]"],["[data-sv=reg]"],["[data-sv=lnew]"],
+    [],[".rg-tabs"],[".nv3-r"],["[data-sv=cut]","[data-sv=pub]"]];
+  const find=a=>{for(const q of a||[]){const e=document.querySelector(q);if(e){const r=e.getBoundingClientRect();if(r.width>2&&r.height>2)return e}}return null};
+  const root=document.createElement("div");root.id="tr";root.style.zIndex=900;
+  root.innerHTML='<div class="tr-hole"></div><div class="tr-card" role="dialog" aria-modal="true" aria-live="polite" aria-label="Tutoriel du serveur privé"><small class="tr-n"></small><h3 class="tr-t"></h3><div class="tr-p sv-tu-b"></div><p class="sv-tu-tip"></p><div class="tr-b"><button type="button" class="tr-skip">Passer</button><button type="button" class="tr-prev">Précédent</button><button type="button" class="tr-next">Suivant</button></div></div>';
+  document.body.appendChild(root);
+  const g=c=>root.querySelector(c),hole=g(".tr-hole"),card=g(".tr-card"),n=g(".tr-n"),t=g(".tr-t"),p=g(".tr-p"),tp=g(".sv-tu-tip"),prev=g(".tr-prev"),next=g(".tr-next");
+  let raf=0,first=true;
+  const show=()=>{const s=TUTO[k];n.textContent=`Étape ${k+1} sur ${TUTO.length}`;t.textContent=s.t;p.innerHTML=s.x;tp.hidden=!s.tip;tp.innerHTML=s.tip?`<b>Astuce.</b> ${esc(s.tip)}`:"";
+    prev.hidden=k===0;next.textContent=k===TUTO.length-1?"Terminer":"Suivant";
+    const e=find(T[k]);if(e&&e.scrollIntoView)e.scrollIntoView({block:"center"})};
+  const place=()=>{const e=find(T[k]),vw=innerWidth,vh=innerHeight,pad=8;let r=e?e.getBoundingClientRect():null;
+    if(r&&(r.bottom<0||r.top>vh))r=null;
+    root.classList.toggle("nohole",!r);
+    const cw=card.offsetWidth,ch=card.offsetHeight;let cx,cy;
+    if(r){const x=Math.max(0,r.left-pad),y=Math.max(0,r.top-pad),w=Math.min(vw,r.right+pad)-x,h=Math.min(vh,r.bottom+pad)-y;
+      hole.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+      if(vh-(y+h)>=ch+20)cy=y+h+12;else if(y>=ch+20)cy=y-ch-12;
+      else{cy=Math.max(12,Math.min(vh-ch-12,y+h/2-ch/2));if(x+w+12+cw<=vw-8)cx=x+w+12;else if(x-cw-12>=8)cx=x-cw-12;else cy=vh-ch-12}
+      if(cx==null)cx=Math.max(12,Math.min(vw-cw-12,x+w/2-cw/2))}
+    else{hole.style.cssText=`left:${vw/2}px;top:${vh/2}px;width:0;height:0`;cx=(vw-cw)/2;cy=(vh-ch)/2}
+    card.style.left=Math.round(cx)+"px";card.style.top=Math.round(cy)+"px"};
+  const loop=()=>{place();if(first){first=false;requestAnimationFrame(()=>root.classList.add("go"))}raf=requestAnimationFrame(loop)};
+  const end=()=>{cancelAnimationFrame(raf);removeEventListener("keydown",key,true);root.remove()};
+  const go=d=>{const j=k+d;if(j<0)return;if(j>=TUTO.length)return end();k=j;show()};
+  const key=e=>{e.stopPropagation();
+    if(e.key==="Escape"){e.preventDefault();end()}
+    else if(e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();go(1)}
+    else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}};
+  g(".tr-skip").onclick=end;prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+  addEventListener("keydown",key,true);
+  show();place();loop();next.focus();
 }
 
 /* ---------- actions ---------- */
@@ -534,10 +550,10 @@ function analyse(L){
   const nowG=Date.now(),age=rn()-(L.t||0),est=age>EST_MS,a=Math.max(0,L.a|0),e=Math.min(s.length-1,L.e|0),dlv=+L.dl||0;
   const bs=(L.bs||0)+GAME_OFFSET+(L.of||0),T=c?q=>bs+tOf(c,q)*MS_MIN:null;
   let pos=Math.max(a,Math.min(e,L.i|0)),nxt=pos,over=0,done=false;
-  if(T&&!est&&pos>a){
-    const t1=T(pos-1)+dlv*MS_MIN,t2=T(pos)+dlv*MS_MIN,f=t2>t1?(nowG-t1)/(t2-t1):0;
-    pos=pos-1+Math.max(0,Math.min(.9,f));
-    const o=Math.floor((nowG-t2)/MS_MIN);over=o>=1?o:0;
+  if(!est){
+    /* position fiable : on se fie à l'arrêt indiqué par le conducteur (dernier arrêt validé), pas à l'horaire */
+    pos=pos>a?pos-1:a;
+    if(T&&nxt>a){const o=Math.floor((nowG-(T(nxt)+dlv*MS_MIN))/MS_MIN);over=o>=1?o:0}
   }else if(T&&est){
     if(nowG<=T(a)){pos=a;nxt=a}
     else if(nowG>=T(e)){pos=e;nxt=e;done=true}
@@ -624,7 +640,7 @@ function driverCard(x,d){
   const partial=(L.a|0)>0||(L.e|0)<s.length-1;
   return`<div class="rg-dc" id="rgd-${esc(id)}"><div class="rg-dh">${av(m.av,nm)}<div class="nm"><b>${esc(nm)}</b><div class="tg">${pill(L.l)}<span class="sv-bd">Sens ${L.k+1}</span><span class="sv-bd ${an.est?"wr":"ok"}">${an.est?"Position estimée":"Position fiable"}</span></div></div><div class="rg-dlb ${dlCls(an.dl)}">${esc(dlTxt(an.dl))}<small>min</small></div></div>
 <dl class="rg-kv"><dt>Direction</dt><dd>${esc(stopTxt(L.d)||"—")}</dd>
-<dt>${an.est?"Arrêt théorique":"Prochain arrêt"}</dt><dd>${esc(stopTxt(s[an.nxt]))}${an.arr!=null?` · ${esc(fmt(an.arr))}`:""}${an.done?" (terminus atteint)":""}</dd>
+${an.est?"":`<dt>Arrêt actuel</dt><dd>${esc(stopTxt(s[Math.round(an.pos)]))}</dd>`}<dt>${an.est?"Arrêt théorique":"Prochain arrêt"}</dt><dd>${esc(stopTxt(s[an.nxt]))}${an.arr!=null?` · ${esc(fmt(an.arr))}`:""}${an.done?" (terminus atteint)":""}</dd>
 <dt>Avance/retard</dt><dd>${an.dl>0?"Retard":an.dl<0?"Avance":"À l’heure"}${an.dl?" de "+Math.abs(an.dl)+" min":""}${an.over>=2&&!an.est?` <span class="sv-bd ko">heure dépassée de ${an.over} min</span>`:""}</dd>
 <dt>Véhicule</dt><dd>${esc(L.v||"—")}</dd>
 <dt>Course</dt><dd>${an.dep!=null?"départ "+esc(fmt(an.dep)):"—"}${partial?" · "+esc(stopTxt(s[L.a|0]))+" → "+esc(stopTxt(s[L.e|0])):""}</dd>
