@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Créateur d’indices de ligne</title>
+<style>
+@font-face{font-family:Parisine;src:url(Parisine-Bold.otf) format("opentype");font-weight:700}
+:root{--page:#0e1628;--panel:#18244a;--line:rgba(255,255,255,.1);--blue:#2f66d8;--mut:#9fb0d6}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--page);color:#fff;font-family:Parisine,"Trebuchet MS",system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
+h1{grid-column:1/-1;margin:0;font-size:28px}
+.prev{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;place-items:center;min-height:360px;
+  background-image:linear-gradient(45deg,#1d2b55 25%,transparent 25%,transparent 75%,#1d2b55 75%),linear-gradient(45deg,#1d2b55 25%,transparent 25%,transparent 75%,#1d2b55 75%);background-size:24px 24px;background-position:0 0,12px 12px}
+.prev svg{width:min(100%,520px);height:auto;display:block}
+.ctl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+label.row{flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:15px;color:#fff}
+input[type=text],select,input[type=number]{font:inherit;font-size:16px;color:#fff;background:#0e1628;border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+input[type=color]{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:#0e1628;padding:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=range]{width:100%}
+output{color:#fff;font-weight:700;letter-spacing:0;text-transform:none}
+.h{display:flex;justify-content:space-between}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:12px 14px;background:var(--blue);color:#fff;cursor:pointer}
+button.g{background:#2c4278}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+small{color:var(--mut);line-height:1.35;font-size:12.5px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+</style></head><body>
+<main>
+<h1>Créateur d’indices de ligne</h1>
+<section class="prev"><div id="host"></div></section>
+<section class="ctl">
+  <label>Modèle (ligne du réseau)<select id="pre"><option value="">— personnalisé —</option></select></label>
+  <label>Numéro<input id="num" type="text" value="257" maxlength="5" autocomplete="off"></label>
+  <div class="two">
+    <label>Couleur du fond<input id="bg" type="color" value="#74dc65"></label>
+    <label>Couleur du texte<input id="fg" type="color" value="#000000"></label>
+  </div>
+  <label><span class="h">Espacement des caractères <output id="gapo"></output></span><input id="gap" type="range" min="-0.5" max="2" step="0.05" value="0"></label>
+  <label><span class="h">Arrondi des angles <output id="rado"></output></span><input id="rad" type="range" min="0" max="1.5" step="0.05" value="0.15"></label>
+  <label class="row"><input id="par" type="checkbox"> Partiel (triangle clair en bas à droite)</label>
+  <label class="row"><input id="zone" type="checkbox"> Montrer la zone de texte (aperçu seulement)</label>
+  <label>Largeur du PNG (px)<input id="w" type="number" min="56" max="4000" step="14" value="560"></label>
+  <div class="btns"><button id="png" type="button">Exporter PNG</button><button id="html" type="button">Exporter HTML</button></div>
+  <label>Police Parisine Bold (facultatif)<input id="font" type="file" accept=".otf,.ttf,.woff,.woff2"></label>
+  <small>Cadre 14 × 9 unités. 1–2 caractères : texte de 10 × 7 (2 u à gauche/droite, 1 u en haut/bas). 3 caractères et plus : texte de 11 × 5 (1,5 u de côté, 2 u en haut/bas). L’espacement s’applique entre chaque lettre et chiffre sans les déformer ; au-delà de la zone, le texte dépasse simplement. Si tu charges la police, elle est intégrée à l’export HTML.</small>
+</section>
+</main>
+<script>
+const FW=14,FH=9;
+const LINES={"134":["#9a0e54","#FFFFFF"],"135":["#ffbe00","#000000"],"142":["#c4a2cb","#17072C"],"149":["#6e6e00","#FFFFFF"],"233":["#008080","#FFFFFF"],"242":["#003da4","#FFFFFF"],"257":["#74dc65","#000000"],"315":["#dbac29","#000000"],"316":["#c21727","#FFFFFF"],"433":["#00643c","#FFFFFF"],"N76":["#f51c28","#FFFFFF"]};
+const $=id=>document.getElementById(id);
+let FAMILY='Parisine,"Trebuchet MS",sans-serif',fontB64=null,fontFmt="opentype";
+
+Object.keys(LINES).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent="Ligne "+k;$("pre").appendChild(o)});
+$("pre").onchange=e=>{const v=LINES[e.target.value];if(!v)return;$("num").value=e.target.value;$("bg").value=v[0].toLowerCase();$("fg").value=v[1].toLowerCase();draw()};
+
+const st=()=>({n:$("num").value.trim()||"0",bg:$("bg").value,fg:$("fg").value,gap:+$("gap").value,rad:+$("rad").value,par:$("par").checked});
+
+/* mise en page commune au SVG et au PNG (unités de la charte)
+   - hauteur des caractères imposée par la zone (7 u à 1–2 caractères, 5 u à 3 et plus)
+   - largeur : proportions naturelles de la police, comprimées seulement si, à espacement 0, ça dépasse la zone
+   - « espacement » = distance ajoutée (ou retirée) entre chaque caractère, sans déformer les caractères
+   - l'ensemble est centré dans le cadre 14 × 9 */
+function layout(s){
+  const n=s.n,ch=[...n],len=ch.length,three=len>=3,W=three?11:10,H=three?5:7,mx=(FW-W)/2,my=(FH-H)/2;
+  const c=document.createElement("canvas").getContext("2d");c.font="700 100px "+FAMILY;
+  const whole=c.measureText(n),inkH=whole.actualBoundingBoxAscent+whole.actualBoundingBoxDescent||1,u=H/inkH;
+  const g=ch.map((x,i)=>{const m=c.measureText(x),adv=c.measureText(ch.slice(0,i).join("")).width;return{ch:x,pos:adv,abl:m.actualBoundingBoxLeft,abr:m.actualBoundingBoxRight}});
+  const nat=(g[len-1].pos+g[len-1].abr-(g[0].pos-g[0].abl))*u;
+  const sx=len===1?1:Math.min(1,W/nat);
+  const org=g.map((q,i)=>q.pos*u*sx+i*s.gap);
+  const left=org[0]-g[0].abl*u*sx,right=org[len-1]+g[len-1].abr*u*sx,shift=(FW-(right-left))/2-left;
+  const items=g.map((q,i)=>({ch:q.ch,x:org[i]+shift}));
+  return{items,sx,size:100*u,y:my+whole.actualBoundingBoxAscent*u,W,H,mx,my};
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function svg(s,o={}){
+  const L=layout(s),r=s.rad;
+  const tx=L.items.map(i=>`<text transform="translate(${i.x.toFixed(3)} ${L.y.toFixed(3)}) scale(${L.sx.toFixed(4)} 1)">${esc(i.ch)}</text>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${FW} ${FH}"${o.size?` width="${o.size[0]}" height="${o.size[1]}"`:""} role="img" aria-label="Ligne ${esc(s.n)}${s.par?" (partiel)":""}">`+
+   `<defs><clipPath id="c"><rect width="${FW}" height="${FH}" rx="${r}"/></clipPath></defs>`+
+   `<g clip-path="url(#c)"><rect width="${FW}" height="${FH}" fill="${s.bg}"/>`+
+   (s.par?`<polygon points="${FW},0 ${FW},${FH} 0,${FH}" fill="#fff" fill-opacity=".5"/>`:"")+`</g>`+
+   `<g fill="${s.fg}" font-family='${FAMILY.replace(/'/g,"")}' font-weight="700" font-size="${L.size.toFixed(3)}">${tx}</g>`+
+   (o.zone?`<rect x="${L.mx}" y="${L.my}" width="${L.W}" height="${L.H}" fill="none" stroke="#e6007e" stroke-width=".06" stroke-dasharray=".25 .15"/>`:"")+
+  `</svg>`;
+}
+function draw(){
+  const s=st();$("gapo").textContent=(s.gap>0?"+":"")+s.gap.toFixed(2)+" u";$("rado").textContent=s.rad.toFixed(2)+" u";
+  $("host").innerHTML=svg(s,{zone:$("zone").checked});
+}
+["num","bg","fg","gap","rad","par","zone"].forEach(id=>{$(id).addEventListener("input",()=>{if(id!=="pre")$("pre").value="";draw()})});
+
+const ready=()=>document.fonts?document.fonts.load("700 100px "+FAMILY).catch(()=>{}).then(()=>document.fonts.ready):Promise.resolve();
+const dl=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+const fname=s=>"indice-"+s.n.replace(/[^\w-]/g,"")+(s.par?"-partiel":"");
+
+$("png").onclick=async()=>{
+  await ready();const s=st(),L=layout(s),w=Math.max(56,+$("w").value||560),h=Math.round(w*FH/FW),k=w/FW;
+  const cv=document.createElement("canvas");cv.width=w;cv.height=h;const c=cv.getContext("2d");c.scale(k,k);
+  const r=s.rad;c.beginPath();c.moveTo(r,0);c.arcTo(FW,0,FW,FH,r);c.arcTo(FW,FH,0,FH,r);c.arcTo(0,FH,0,0,r);c.arcTo(0,0,FW,0,r);c.closePath();
+  c.save();c.clip();c.fillStyle=s.bg;c.fillRect(0,0,FW,FH);
+  if(s.par){c.fillStyle="rgba(255,255,255,.5)";c.beginPath();c.moveTo(FW,0);c.lineTo(FW,FH);c.lineTo(0,FH);c.closePath();c.fill()}
+  c.restore();
+  c.fillStyle=s.fg;c.font="700 "+L.size+"px "+FAMILY;c.textBaseline="alphabetic";
+  L.items.forEach(i=>{c.save();c.translate(i.x,L.y);c.scale(L.sx,1);c.fillText(i.ch,0,0);c.restore()});
+  cv.toBlob(b=>dl(b,fname(s)+".png"),"image/png");
+};
+$("html").onclick=async()=>{
+  await ready();const s=st();
+  const ff=fontB64?`@font-face{font-family:ParisineUser;src:url(data:font/${fontFmt};base64,${fontB64});font-weight:700}\n`:"";
+  const doc=`<!doctype html>\n<html lang="fr"><head><meta charset="utf-8"><title>Indice ${esc(s.n)}</title>\n<style>${ff}html,body{margin:0;height:100%;display:grid;place-items:center;background:transparent}svg{width:280px;height:auto}</style></head>\n<body>\n${svg(s)}\n</body></html>`;
+  dl(new Blob([doc],{type:"text/html"}),fname(s)+".html");
+};
+$("font").onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const buf=await f.arrayBuffer();
+  try{const ff=new FontFace("ParisineUser",buf,{weight:"700"});await ff.load();document.fonts.add(ff);
+    FAMILY='ParisineUser,Parisine,"Trebuchet MS",sans-serif';
+    let b="",a=new Uint8Array(buf);for(let i=0;i<a.length;i+=8192)b+=String.fromCharCode.apply(null,a.subarray(i,i+8192));
+    fontB64=btoa(b);fontFmt=/\.woff2$/i.test(f.name)?"woff2":/\.woff$/i.test(f.name)?"woff":/\.ttf$/i.test(f.name)?"ttf":"otf";
+    draw();
+  }catch(_){alert("Police illisible : essaie un fichier .otf, .ttf ou .woff.")}
+};
+draw();ready().then(draw);
+</script>
+</body></html>
