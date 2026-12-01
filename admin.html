@@ -161,7 +161,7 @@ button:hover,button:active,.btn:hover,.btn:active,.row:hover,.lcard:hover,.bcard
 </style></head>
 <body>
 <header id="hdr" hidden><div class="hi"><div class="gt"><b id="hg">Administration</b><small id="hd">Régulation Bus</small></div><span class="cn" id="cn">Connexion…</span><time id="hc">--:--:--</time>
-<nav id="nav"><button data-t="acc">Comptes</button><button data-t="lig">Lignes</button><button data-t="sal">Salons</button><button data-t="msg">Messages</button><button data-t="ban">Bandeaux</button><button data-t="dis">Discussions</button><button data-t="srv">Serveurs</button><button data-t="sai">Saisons</button><button data-t="cod">Codes</button><button data-t="cre">Crédits</button><button data-t="cer">Certifiés</button></nav>
+<nav id="nav"><button data-t="acc">Comptes</button><button data-t="lig">Lignes</button><button data-t="sal">Salons</button><button data-t="msg">Messages</button><button data-t="ban">Bandeaux</button><button data-t="dis">Discussions</button><button data-t="srv">Serveurs</button><button data-t="sai">Saisons</button><button data-t="cod">Codes</button><button data-t="cre">Crédits</button><button data-t="cer">Certifiés</button><button data-t="sig">Signalements</button></nav>
 <button type="button" class="btn g sm" id="out">Quitter</button></div></header>
 <main id="app" hidden></main>
 <div class="ovl" id="gate"><form class="card dlg" id="gf" autocomplete="off" novalidate><h2 id="gt">Administration</h2><p id="gp">Chargement…</p>
@@ -286,8 +286,8 @@ $("#out").onclick=()=>{try{sessionStorage.removeItem("adm_ok")}catch(_){}locatio
 /* ---------- navigation ---------- */
 let tab="acc",RT=null;
 const A=$("#app");
-const VIEWS={acc:vAcc,lig:vLig,sal:vSal,msg:vMsg,ban:vBan,dis:vDis,srv:vSrv,sai:vSai,cod:vCod,cre:vCre,cer:vCer};
-const NAVIC={acc:"user",lig:"bus",sal:"room",msg:"mega",ban:"flag",dis:"chat",srv:"room",sai:"event",cod:"unlock",cre:"sliders",cer:"shield"};
+const VIEWS={acc:vAcc,lig:vLig,sal:vSal,msg:vMsg,ban:vBan,dis:vDis,srv:vSrv,sai:vSai,cod:vCod,cre:vCre,cer:vCer,sig:vSig};
+const NAVIC={acc:"user",lig:"bus",sal:"room",msg:"mega",ban:"flag",dis:"chat",srv:"room",sai:"event",cod:"unlock",cre:"sliders",cer:"shield",sig:"flag"};
 async function ping(){const c=$("#cn");try{const r=await fetch(`${DB}/config.json?shallow=true`);if(!r.ok)throw 0;c.className="cn ok";c.textContent="Connecté à l’appli"}catch(_){c.className="cn ko";c.textContent="Hors connexion"}}
 function start(){
   $("#hdr").hidden=false;A.hidden=false;
@@ -904,4 +904,59 @@ async function vCer(){
 }
 
 gate();
+
+/* =========================================================
+   SIGNALEMENTS — reports/{id} = {k,ti,m,w,l,a,u,t,st,n} · reportfiles/{id} = [{n,ty,s,d}] (envoyés depuis retours.html)
+   ========================================================= */
+const SG_K={sig:["Signalement","#d6281c"],sug:["Suggestion","#ff8a00"],ret:["Retour","#2458c4"]};
+const SG_S={new:["Nouveau","warn"],seen:["Vu",""],done:["Traité","ok"],no:["Classé","ko"]};
+let SG={},sgK="all",sgS="all",sgQ="";
+const sgSize=n=>n>1e6?(n/1e6).toFixed(1)+" Mo":Math.max(1,Math.round(n/1e3))+" Ko";
+function sgRender(){
+  const all=Object.entries(SG).map(([id,r])=>({id,...r})),q=normS(sgQ);
+  const rows=all.filter(r=>(sgK==="all"||r.k===sgK)&&(sgS==="all"||r.st===sgS)&&(!q||normS([r.ti,r.m,r.a,r.l,r.w,r.id].join(" ")).includes(q))).sort((x,y)=>(y.t||0)-(x.t||0));
+  $("#sgst").innerHTML=`<div class="stat"><b>${all.filter(r=>r.st==="new").length}</b><small>nouveaux</small></div><div class="stat"><b>${all.filter(r=>r.k==="sig"&&r.st!=="done"&&r.st!=="no").length}</b><small>signalements ouverts</small></div><div class="stat"><b>${all.length}</b><small>au total</small></div>`;
+  $("#sgl").innerHTML=rows.length?rows.map((r,j)=>{const k=SG_K[r.k]||SG_K.ret,s=SG_S[r.st]||SG_S.new,c=k[1];
+    return`<div class="urow" style="--i:${Math.min(j,12)}" data-id="${esc(r.id)}"><span class="av" style="--lc:${c};--li:#fff">${ic(r.k==="sig"?"flag":r.k==="sug"?"info":"chat",22)}</span>
+    <div class="ub"><b>${esc(r.ti||"Sans titre")}</b><small>${k[0]} · ${esc(r.a||"Anonyme")}${r.w?" · "+esc(r.w):""}${r.l?" · ligne "+esc(r.l):""} · ${fdt(r.t||0)}${r.n?` · ${r.n} fichier${r.n>1?"s":""}`:""}</small></div>
+    <span class="badge ${s[1]}">${s[0]}</span><div class="acts"><button class="btn g sm" data-a="open">${ic("eye",16)}Ouvrir</button></div></div>`}).join(""):`<p class="empty">Aucun message ne correspond.</p>`;
+}
+async function sgOpen(id){
+  const r=SG[id];if(!r)return;const k=SG_K[r.k]||SG_K.ret,s=SG_S[r.st]||SG_S.new;
+  const o=document.createElement("div");o.className="ovl";
+  o.innerHTML=`<div class="card dlg wide"><div><span class="badge" style="background:${k[1]};color:#fff">${k[0]}</span> <span class="badge ${s[1]}" id="sg-b">${s[0]}</span></div><h2>${esc(r.ti)}</h2>
+  <p class="lab">${esc(r.a||"Anonyme")}${r.u?" · Discord "+esc(r.u):""}${r.w?" · "+esc(r.w):""}${r.l?" · ligne "+esc(r.l):""} · ${fdt(r.t||0)} · réf. ${esc(id)}</p>
+  <div class="hitem" style="display:block"><div class="tx" style="white-space:pre-wrap">${esc(r.m)}</div></div>
+  <div id="sg-f">${r.n?'<p class="lab">Chargement des fichiers…</p>':""}</div>
+  <div class="frow"><button class="btn red sm" data-s="del">${ic("trash",16)}Supprimer</button><button class="btn g sm" data-s="no">Classer</button><button class="btn g sm" data-s="seen">Marquer vu</button><button class="btn ok sm" data-s="done">${ic("ok2",16)}Traité</button><button class="btn g sm" data-x>Fermer</button></div></div>`;
+  document.body.appendChild(o);const urls=[];
+  const close=()=>{urls.forEach(u=>URL.revokeObjectURL(u));o.remove()};
+  o.addEventListener("mousedown",e=>{if(e.target===o)close()});o.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+  o.querySelector("[data-x]").onclick=close;
+  o.onclick=async e=>{const b=e.target.closest("[data-s]");if(!b)return;const v=b.dataset.s;
+    if(v==="del"){const x=await ask({title:"Supprimer ce message",text:"Il sera supprimé définitivement, avec ses fichiers.",ok:"Supprimer",danger:true});if(!x)return;
+      await guard(async()=>{await api("DELETE","reports/"+id);await api("DELETE","reportfiles/"+id)});delete SG[id];close();sgRender();toast("Message supprimé");return}
+    if(await guard(()=>api("PATCH","reports/"+id,{st:v}))===undefined)return;r.st=v;sgRender();const t=SG_S[v];const bb=o.querySelector("#sg-b");bb.className="badge "+t[1];bb.textContent=t[0];toast("Statut : "+t[0])};
+  if(r.n)guard(async()=>{
+    const F=await GET("reportfiles/"+id)||[],box=o.querySelector("#sg-f");
+    const items=await Promise.all(F.map(async f=>{const u=URL.createObjectURL(await (await fetch(f.d)).blob());urls.push(u);return{f,u}}));
+    box.innerHTML=`<div class="sec" style="color:var(--muted);margin:6px 0 10px">Fichiers joints</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">`+items.map(({f,u})=>{const img=/^image\//.test(f.ty);
+      return`<div class="hitem" style="display:block;box-shadow:inset 0 0 0 1px var(--line)">${img?`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="" style="width:100%;height:120px;object-fit:cover;border-radius:8px;display:block"></a>`:""}<div class="tx" style="margin-top:6px"><b style="font-size:14px">${esc(f.n)}</b><small>${sgSize(f.s||0)}</small></div><a class="btn g sm" style="margin-top:8px;text-decoration:none" href="${u}" download="${esc(f.n)}">Télécharger</a></div>`}).join("")+`</div>`;
+  },"Fichiers illisibles.");
+  if(r.st==="new"){api("PATCH","reports/"+id,{st:"seen"}).then(()=>{r.st="seen";sgRender();const bb=o.querySelector("#sg-b");if(bb){bb.className="badge";bb.textContent="Vu"}}).catch(()=>{})}
+}
+async function vSig(){
+  A.innerHTML=`<div class="hero v"><h2>Signalements</h2><p class="hint">Les signalements, suggestions et retours envoyés depuis la page « Retours ». Chaque envoi est aussi publié sur Discord.</p><div class="stats" id="sgst"></div></div>
+  <div class="tools v"><label class="srch"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="sgq" type="search" placeholder="Rechercher un message, un auteur, une ligne…" autocomplete="off"></label>
+  <div class="seg" id="sgk"><button data-f="all">Tous</button><button data-f="sig">Signalements</button><button data-f="sug">Suggestions</button><button data-f="ret">Retours</button></div>
+  <div class="seg" id="sgs"><button data-f="all">Tous statuts</button><button data-f="new">Nouveaux</button><button data-f="seen">Vus</button><button data-f="done">Traités</button></div></div>
+  <div class="bd" id="sgl"><p class="empty">Chargement…</p></div>`;
+  const sync=()=>{document.querySelectorAll("#sgk button").forEach(b=>b.classList.toggle("on",b.dataset.f===sgK));document.querySelectorAll("#sgs button").forEach(b=>b.classList.toggle("on",b.dataset.f===sgS))};sync();
+  $("#sgq").oninput=e=>{sgQ=e.target.value;sgRender()};
+  $("#sgk").onclick=e=>{const b=e.target.closest("button");if(b){sgK=b.dataset.f;sync();sgRender()}};
+  $("#sgs").onclick=e=>{const b=e.target.closest("button");if(b){sgS=b.dataset.f;sync();sgRender()}};
+  $("#sgl").onclick=e=>{const r=e.target.closest("[data-id]");if(r&&e.target.closest("[data-a=open]"))sgOpen(r.dataset.id)};
+  const load=async()=>{await guard(async()=>{SG=await GET("reports")||{}});if(tab==="sig")sgRender()};
+  await load();autoRefresh(load,12000);
+}
 </script></body></html>
