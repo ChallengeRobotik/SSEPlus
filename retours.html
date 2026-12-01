@@ -1,0 +1,148 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#162343"><title>Retours · SSE+</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300266b'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='700' font-size='40' text-anchor='middle' fill='%23fff'%3E%2B%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Parisine;src:url(Parisine-Regular.otf) format("opentype");font-weight:400;font-display:swap}@font-face{font-family:Parisine;src:url(Parisine-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+:root{--page:#0e1628;--bar:#162343;--ink:#050d9e;--blue:#2458c4;--blue-d:#173c8c;--surface:#e6ebf5;--surface-2:#f4f6fb;--muted:#425ba2;--line:rgba(18,40,90,.14);--on-dark-2:rgba(255,255,255,.72);--glass:rgba(255,255,255,.12);--led:#ff8a00;--ok:#0a8a4a;--late:#d6281c}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--page);min-height:100%}
+body{min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#24376b 0,rgba(36,55,107,0) 60%),var(--page);color:#fff;font-family:Parisine,"Trebuchet MS",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:hidden}
+button,input,select,textarea{font-family:inherit}
+:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{max-width:1100px;margin:auto;padding:clamp(16px,4vw,40px);padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+h2{font-size:clamp(28px,5.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:.1em 0 .25em}
+.hint{color:var(--on-dark-2);margin:6px 0 0;font-size:16px;line-height:1.4;max-width:620px}
+.sec{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--on-dark-2);margin:30px 0 12px}
+.hero{margin:6px 0 20px}
+.v{animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#hdr{position:sticky;top:0;z-index:30;background:var(--bar);border-bottom:1px solid rgba(255,255,255,.08)}
+#hdr .hi{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px 18px;padding:10px clamp(16px,4vw,40px)}
+.gt{margin-right:auto;min-width:0}.gt b{display:block;font-size:clamp(22px,5vw,30px);line-height:1.05}.gt small{display:block;font-size:13px;color:var(--on-dark-2);margin-top:2px}
+.card{background:var(--surface);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,26px);box-shadow:0 14px 34px -14px rgba(5,13,60,.55)}
+.badge{display:inline-block;background:rgba(18,40,90,.1);color:var(--ink);padding:3px 11px;border-radius:99px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.badge.ok{background:rgba(10,138,74,.14);color:var(--ok)}.badge.ko{background:rgba(214,40,28,.14);color:var(--late)}.badge.warn{background:#f3ead3;color:#5f4a1c}
+.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 20px;cursor:pointer;color:#fff;text-decoration:none;background:linear-gradient(180deg,#3a76e8,#2458c4);box-shadow:0 3px 0 #173c8c,0 8px 16px rgba(23,60,140,.35);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sm{padding:9px 14px;font-size:14px;border-radius:11px}.btn.lg{padding:15px 26px;font-size:17px}
+.btn.g{background:var(--glass);box-shadow:0 2px 0 rgba(0,0,0,.25)}.card .btn.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 2px 0 rgba(18,40,90,.18)}
+.btn.ok{background:linear-gradient(180deg,#14ad63,#0a8a4a);box-shadow:0 3px 0 #06602f}.btn.red{background:linear-gradient(180deg,#ec4a3d,#d6281c);box-shadow:0 3px 0 #94180f}
+.btn[disabled]{opacity:.45;pointer-events:none;box-shadow:none}
+.fld{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1px #c5cde0;color:var(--muted)}
+.fld:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}
+.fld input,.fld select,.fld textarea{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:var(--ink);padding:13px 0}
+.fld textarea{resize:vertical;min-height:130px;line-height:1.4}
+.stack{display:flex;flex-direction:column;gap:14px}.frow{display:flex;gap:10px;flex-wrap:wrap}.frow>*{flex:1;min-width:160px}
+.msg-err{min-height:1.2em;color:var(--late);font-weight:700;font-size:14px}
+.bd{display:flex;flex-direction:column;gap:10px}
+.empty{color:var(--on-dark-2);padding:8px 4px;font-style:italic}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,14px);opacity:0;pointer-events:none;z-index:700;max-width:min(92vw,440px);background:#000;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700}.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kd{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border:0;border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;text-align:left;box-shadow:inset 0 0 0 1px var(--line)}
+.kd .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:#fff}
+.kd b{font-size:17px}.kd small{font-size:13px;color:var(--muted);line-height:1.3}
+.kd.on{box-shadow:0 0 0 3px var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}
+@media(max-width:620px){.kinds{grid-template-columns:1fr}.kd{flex-direction:row;align-items:center}}
+.dz{border:2px dashed #9fb0d6;border-radius:16px;padding:22px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface-2);line-height:1.4}
+.dz.on{border-color:var(--blue);background:#e3ecff}.dz u{color:var(--blue);font-weight:700}
+.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.fi{position:relative;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;color:var(--ink);font-size:12.5px}
+.fi .th{height:90px;display:grid;place-items:center;background:#dfe6f5;font-weight:800;font-size:20px;color:var(--muted)}.fi .th img{width:100%;height:100%;object-fit:cover}
+.fi span{display:block;padding:6px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fi button{position:absolute;top:5px;right:5px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-weight:700;cursor:pointer}
+.me{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:var(--surface);color:var(--ink)}.me b{flex:1;min-width:160px}.me small{color:var(--muted)}
+.done{text-align:center;padding:30px 10px}.done h2{color:var(--ink)}.done p{color:var(--muted);margin:8px 0 16px}
+</style></head><body>
+<header id="hdr"><div class="hi"><div class="gt"><b>Retours</b><small>Signalements, suggestions et avis</small></div><a class="btn g sm" href="https://challengerobotik.github.io/SSEPlus/portail.html">Accueil</a></div></header>
+<main>
+<div class="hero v"><h2>Une idée, un souci, un avis ?</h2><p class="hint">Dis-nous ce qui ne va pas ou ce que tu aimerais voir arriver. Tu peux joindre des captures d’écran ou des documents.</p></div>
+<section class="card stack v" id="box">
+<div class="kinds" id="kk"></div>
+<div class="frow" id="sg"><label class="fld"><select id="w" aria-label="Zone concernée"><option value="">Zone concernée (facultatif)</option><option>Départs</option><option>Fiches de service</option><option>Régulation en cours</option><option>Serveurs</option><option>Crédits</option><option>Classement</option><option>Compte / connexion</option><option>Autre</option></select></label><label class="fld"><input id="l" maxlength="10" placeholder="Ligne concernée (facultatif)" autocomplete="off"></label></div>
+<label class="fld"><input id="ti" maxlength="80" placeholder="Titre" autocomplete="off"></label>
+<label class="fld"><textarea id="m" maxlength="1500" placeholder="Décris la situation le plus précisément possible…"></textarea></label>
+<div class="dz" id="dz" tabindex="0" role="button">Glisse tes fichiers ici, colle une capture d’écran ou <u>parcours</u><br><small>5 fichiers max · images, PDF, texte ou archives · 1,5 Mo par fichier</small><input type="file" id="fi" multiple hidden></div>
+<div class="fl" id="fl"></div>
+<label class="fld" id="al" hidden><input id="au" maxlength="30" placeholder="Ton pseudo (facultatif)" autocomplete="off"></label>
+<p class="msg-err" id="er" role="alert"></p>
+<button class="btn lg" id="go" type="button">Envoyer</button>
+</section>
+<div class="sec">Mes envois</div><div class="bd" id="mine"></div>
+</main>
+<script>
+const WH="https://discord.com/api/webhooks/1577282147838853121/LD04XlF8xi1pKDvRkN0mCtOqI8npLjT5jexiR36ibaLqb75XkVlPq03hp4NGvhnbGLRT",DB="https://confluens-default-rtdb.europe-west1.firebasedatabase.app",$=q=>document.querySelector(q);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const K={sig:["Signalement","#d6281c","Un bug, une erreur, un horaire faux","M5 21V4M5 5h13l-2 4 2 4H5"],sug:["Suggestion","#ff8a00","Une idée ou une amélioration","M12 3a6 6 0 0 0-4 10.5V17h8v-3.5A6 6 0 0 0 12 3zM9 21h6"],ret:["Retour","#2458c4","Un avis, un compliment, un ressenti","M4 5h16v11H9l-5 4z"]};
+const ST={new:["Reçu","warn"],seen:["Vu",""],done:["Traité","ok"],no:["Classé","ko"]};
+const svg=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+let kind="sig",FILES=[],busy=false,ACC=null;
+try{ACC=JSON.parse(localStorage.getItem("reg_account_v1"))}catch(_){}
+if(!ACC||!ACC.uid)$("#al").hidden=false;
+$("#kk").innerHTML=Object.entries(K).map(([k,v])=>`<button type="button" class="kd" data-k="${k}" style="--c:${v[1]}"><span class="ic">${svg(v[3])}</span><span><b>${v[0]}</b><small>${v[2]}</small></span></button>`).join("");
+const setK=k=>{kind=k;document.querySelectorAll(".kd").forEach(b=>b.classList.toggle("on",b.dataset.k===k));$("#sg").hidden=k!=="sig"};
+$("#kk").onclick=e=>{const b=e.target.closest(".kd");if(b)setK(b.dataset.k)};setK("sig");
+const err=t=>{$("#er").textContent=t||""};
+const BAD=/\.(exe|bat|cmd|com|scr|msi|js|jse|vbs|ps1|jar|html?|svg|apk|dll|lnk)$/i;
+const rd=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(f)});
+async function shrink(f){
+  if(!/^image\/(png|jpe?g|webp|bmp)$/.test(f.type)||f.size<250e3)return f;
+  try{const bm=await createImageBitmap(f),s=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);
+    c.getContext("2d").drawImage(bm,0,0,c.width,c.height);
+    for(let q=.85;q>=.4;q-=.15){const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(b&&b.size<=7e5||q<.5)return new File([b],f.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"})}}catch(_){}
+  return f}
+async function add(list){err();
+  for(const f0 of list){
+    if(FILES.length>=5){err("5 fichiers maximum.");break}
+    if(BAD.test(f0.name)){err(`« ${f0.name} » : type de fichier non accepté.`);continue}
+    const f=await shrink(f0);
+    if(f.size>1.5e6){err(`« ${f0.name} » dépasse 1,5 Mo.`);continue}
+    FILES.push(f)}
+  draw()}
+function draw(){
+  $("#fl").innerHTML=FILES.map((f,i)=>`<div class="fi"><div class="th">${/^image\//.test(f.type)?`<img src="${URL.createObjectURL(f)}" alt="">`:esc((f.name.split(".").pop()||"fichier").toUpperCase().slice(0,5))}</div><span>${esc(f.name)}</span><button type="button" data-i="${i}" aria-label="Retirer">×</button></div>`).join("")}
+$("#fl").onclick=e=>{const b=e.target.closest("[data-i]");if(b){FILES.splice(+b.dataset.i,1);draw()}};
+const dz=$("#dz");dz.onclick=()=>$("#fi").click();dz.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("#fi").click()}};
+$("#fi").onchange=e=>{add([...e.target.files]);e.target.value=""};
+["dragenter","dragover"].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add("on")}));
+["dragleave","drop"].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove("on")}));
+dz.addEventListener("drop",e=>add([...e.dataTransfer.files]));
+addEventListener("paste",e=>{const fs=[...(e.clipboardData&&e.clipboardData.files||[])];if(fs.length)add(fs)});
+const clean=t=>String(t).replace(/[\u0000-\u001f]/g," ").replace(/\s+\n/g,"\n").trim();
+async function send(){
+  if(busy)return;err();
+  const ti=clean($("#ti").value),m=clean($("#m").value),w=kind==="sig"?$("#w").value:"",l=kind==="sig"?clean($("#l").value).slice(0,10):"";
+  if(ti.length<3){err("Donne un titre (3 caractères minimum).");return}
+  if(m.length<10){err("Décris ta demande en quelques mots (10 caractères minimum).");return}
+  const last=+localStorage.getItem("sse_rep_t")||0;if(Date.now()-last<45000){err("Patiente quelques secondes avant un nouvel envoi.");return}
+  if(FILES.reduce((s,f)=>s+f.size,0)>4e6){err("Les fichiers dépassent 4 Mo au total.");return}
+  busy=true;$("#go").disabled=true;$("#go").textContent="Envoi…";
+  const a=ACC&&ACC.pseudo?String(ACC.pseudo):(clean($("#au").value)||"Anonyme"),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const names=FILES.map((f,i)=>(i+1)+"-"+f.name.replace(/[^\w.\-]+/g,"_").slice(-60));
+  const rec={k:kind,ti,m,w,l,a,u:ACC&&ACC.uid?String(ACC.uid):"",t:Date.now(),st:"new",n:FILES.length};
+  let okDb=false,okWh=false;
+  try{
+    if(FILES.length){const fl=[];for(let i=0;i<FILES.length;i++)fl.push({n:FILES[i].name.slice(0,80),ty:FILES[i].type||"application/octet-stream",s:FILES[i].size,d:await rd(FILES[i])});
+      const r=await fetch(`${DB}/reportfiles/${id}.json`,{method:"PUT",body:JSON.stringify(fl)});if(!r.ok)throw 0}
+    const r=await fetch(`${DB}/reports/${id}.json`,{method:"PUT",body:JSON.stringify(rec)});okDb=r.ok}catch(_){}
+  try{
+    const col=parseInt(K[kind][1].slice(1),16),fields=[{name:"Auteur",value:a.slice(0,100),inline:true},{name:"Réf.",value:"`"+id+"`",inline:true}];
+    if(w)fields.push({name:"Zone",value:(w+(l?" · ligne "+l:"")).slice(0,200),inline:true});
+    if(FILES.length)fields.push({name:"Fichiers",value:names.join("\n").slice(0,900)});
+    const emb={title:(K[kind][0]+" · "+ti).slice(0,250),description:m.slice(0,3800),color:col,fields,timestamp:new Date().toISOString(),footer:{text:"SSE+ · Retours"}};
+    const im=FILES.findIndex(f=>/^image\//.test(f.type));if(im>=0)emb.image={url:"attachment://"+names[im]};
+    const fd=new FormData();fd.append("payload_json",JSON.stringify({username:"SSE+ Retours",embeds:[emb],allowed_mentions:{parse:[]}}));
+    FILES.forEach((f,i)=>fd.append(`files[${i}]`,f,names[i]));
+    okWh=(await fetch(WH,{method:"POST",body:fd})).ok}catch(_){}
+  busy=false;$("#go").disabled=false;$("#go").textContent="Envoyer";
+  if(!okDb&&!okWh){err("Envoi impossible pour le moment : vérifie ta connexion et réessaie.");return}
+  localStorage.setItem("sse_rep_t",Date.now());
+  try{const L=JSON.parse(localStorage.getItem("sse_reports")||"[]");L.unshift({id,ti,k:kind,t:rec.t});localStorage.setItem("sse_reports",JSON.stringify(L.slice(0,10)))}catch(_){}
+  $("#box").innerHTML=`<div class="done"><h2>Merci !</h2><p>Ton message a bien été transmis à l’équipe.<br>Référence : <b>${id}</b></p><button class="btn" type="button" onclick="location.reload()">Envoyer autre chose</button></div>`;
+  mine()}
+async function mine(){
+  let L=[];try{L=JSON.parse(localStorage.getItem("sse_reports")||"[]")}catch(_){}
+  if(!L.length){$("#mine").innerHTML='<p class="empty">Tes envois apparaîtront ici avec leur statut.</p>';return}
+  const sts=await Promise.all(L.map(x=>fetch(`${DB}/reports/${x.id}/st.json`).then(r=>r.json()).catch(()=>null)));
+  $("#mine").innerHTML=L.map((x,i)=>{const s=ST[sts[i]]||["Envoyé",""],k=K[x.k]||K.ret;return`<div class="me"><b>${esc(x.ti)}<br><small>${k[0]} · ${new Date(x.t).toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}</small></b><span class="badge ${s[1]}">${s[0]}</span></div>`}).join("")}
+$("#go").onclick=send;mine();
+</script><script>function toast(t){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),3600)}</script></body></html>
