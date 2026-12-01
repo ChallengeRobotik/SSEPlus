@@ -1016,7 +1016,7 @@ button:hover,button:active,.btn:hover,.btn:active,.row:hover,.lcard:hover,.bcard
 #lgf{max-width:1100px;margin:0 auto;padding:6px clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom));text-align:center;color:var(--on-dark-2);font-size:13px;line-height:1.5}
 #lgf .lg-l{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;margin-bottom:6px}
 #lgf button{all:unset;cursor:pointer;color:var(--on-dark);text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:700}
-#lgf button:hover{color:var(--led)}#lgf button:focus-visible{outline:3px solid var(--led);outline-offset:2px;border-radius:4px}
+#lgf a{color:var(--on-dark);text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:700}#lgf a:hover{color:var(--led)}#lgf button:hover{color:var(--led)}#lgf button:focus-visible{outline:3px solid var(--led);outline-offset:2px;border-radius:4px}
 .lg-cons{font-size:13px!important;line-height:1.45;text-align:left}
 .lg-cons a,.lg-lnk{color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer}
 .ovl .lg-card{width:min(760px,100%);max-height:min(88vh,100%);gap:12px}
@@ -2828,42 +2828,41 @@ setTimeout(()=>{if(!acct)seasonLoad()},2500);setInterval(()=>{if(!acct)seasonLoa
 const LEGAL={
   site:"SSE+",
   editeur:"milandris",       /* ex. « Jean Dupont » (une personne physique peut rester anonyme si elle donne les coordonnées de l’hébergeur) */
-  contact:"milandris sur Discord",       /* e-mail ou serveur Discord pour toute demande (droits RGPD, signalement) */
+  contact:"milandris (page Retours)",
+  contactUrl:"https://challengerobotik.github.io/SSEPlus/retours.html",       /* e-mail ou serveur Discord pour toute demande (droits RGPD, signalement) */
   hebergeur:"GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis)",     /* ex. « Netlify, Inc. — 512 2nd Street, San Francisco, CA 94107, USA » */
   maj:"1 décembre 2026"
 };
 (function(){
   const V=x=>x?esc(x):"<mark>[à compléter]</mark>";
-  const CT=()=>LEGAL.contact?esc(LEGAL.contact):"<mark>[contact à compléter]</mark>";
+  const CT=()=>LEGAL.contactUrl?`<a class="lg-lnk" href="${esc(LEGAL.contactUrl)}" target="_blank" rel="noopener noreferrer">${esc(LEGAL.contact||"Nous contacter")}</a>`:LEGAL.contact?esc(LEGAL.contact):"<mark>[contact à compléter]</mark>";
   const P={
   privacy:()=>`<p class="lg-up">Dernière mise à jour : ${esc(LEGAL.maj)}</p>
   <h3>1. Qui est responsable de tes données ?</h3>
-  <p>L’éditeur de ${esc(LEGAL.site)} (${V(LEGAL.editeur)}), joignable à : ${CT()}.</p>
-  <h3>2. Quelles données sont enregistrées ?</h3>
-  <table><tr><th>Donnée</th><th>Pourquoi</th><th>Visible publiquement ?</th></tr>
-  <tr><td>Pseudo (repris de Discord)</td><td>T’identifier dans les discussions, le classement et les serveurs</td><td>Oui</td></tr>
-  <tr><td>Identifiant Discord (ID)</td><td>Lier ton compte à ton compte Discord (un Discord = un compte)</td><td>Oui</td></tr>
-  <tr><td>Date d’inscription</td><td>Gestion du compte</td><td>Oui</td></tr>
-  <tr><td>Date de dernière connexion</td><td>Gestion du compte, présence</td><td>Oui</td></tr>
-  <tr><td>Adresse IP</td><td>Sécurité, lutte contre les abus, application des bannissements</td><td><b>Non</b> : jamais affichée</td></tr>
-  <tr><td>Avatar Discord (lien de l’image)</td><td>Affichage dans les discussions et le classement</td><td>Oui</td></tr>
-  <tr><td>Crédits, série, tâches, saison, codes utilisés</td><td>Fonctionnement du jeu et classement</td><td>Crédits et rang : oui. Le reste : non</td></tr>
-  <tr><td>Messages envoyés dans les discussions</td><td>Échanges entre conducteurs</td><td>Oui, pour les membres de la ligne ou du serveur concerné</td></tr>
-  <tr><td>Sanctions (exclusion, bannissement)</td><td>Modération</td><td>Non</td></tr></table>
-  <p>Nous ne recevons <b>ni ton mot de passe, ni ton adresse e-mail</b> : la connexion Discord ne demande que l’autorisation « identify » (pseudo, ID, avatar).</p>
-  <h3>3. Base légale</h3>
-  <p>L’exécution du service que tu demandes (compte, discussions, classement), ton consentement lors de la connexion avec Discord, et l’intérêt légitime de l’éditeur pour la sécurité et la modération (adresse IP).</p>
-  <h3>4. Durée de conservation</h3>
-  <p>Les données du compte sont conservées tant que ton compte existe. Elles sont supprimées lorsque tu supprimes ton compte (menu « Mon compte »). Les sanctions restent enregistrées le temps de leur durée. Les messages déjà publiés dans une discussion peuvent subsister : demande-nous leur suppression via le contact ci-dessus.</p>
-  <h3>5. Qui reçoit tes données ?</h3>
-  <ul><li><b>Discord</b> (connexion et avatars) : voir sa politique de confidentialité.</li>
-  <li><b>Google Firebase</b> (base de données hébergée en Europe, région europe-west1) : stockage du compte, des messages et des crédits. Google peut impliquer des transferts hors de l’Union européenne, encadrés par des garanties contractuelles.</li>
-  <li><b>ipify.org</b> : service qui lit ton adresse IP publique depuis ton navigateur, afin que nous puissions l’enregistrer.</li>
-  <li><b>Hébergeurs d’images</b> (Noelshack, image-heberg, Vecteezy…) : ils voient ton adresse IP quand ton navigateur charge les logos et les flèches.</li></ul>
+  <p>L’éditeur de ${esc(LEGAL.site)} (${V(LEGAL.editeur)}). Contact : ${CT()}.</p>
+  <h3>2. Quelles données, d’où viennent-elles, pourquoi, combien de temps ?</h3>
+  <table><tr><th>Donnée</th><th>Source</th><th>Finalité et base légale</th><th>Durée de conservation</th><th>Destinataires</th><th>Public ?</th></tr>
+  <tr><td>Pseudo</td><td>Discord : ton nom d’affichage, repris lors de la première connexion</td><td>T’identifier dans les discussions, le classement et les serveurs. Exécution du service (art. 6.1.b RGPD)</td><td>Tant que ton compte existe ; supprimé avec lui</td><td>Utilisateurs de ${esc(LEGAL.site)} ; administration ; Google Firebase (hébergement)</td><td>Oui</td></tr>
+  <tr><td>Identifiant Discord (ID)</td><td>Discord, lors de la connexion</td><td>Lier le compte à ton compte Discord (un Discord = un compte). Exécution du service</td><td>Tant que ton compte existe ; supprimé avec lui</td><td>Utilisateurs ; administration ; Google Firebase</td><td>Oui</td></tr>
+  <tr><td>Avatar (lien de l’image)</td><td>Discord, lors de chaque connexion</td><td>Affichage à côté de ton pseudo. Exécution du service</td><td>Tant que ton compte existe ; supprimé avec lui</td><td>Utilisateurs ; Google Firebase ; Discord (l’image est chargée depuis son serveur)</td><td>Oui</td></tr>
+  <tr><td>Date d’inscription</td><td>Générée par ${esc(LEGAL.site)} à la création du compte</td><td>Gestion du compte. Exécution du service</td><td>Tant que ton compte existe ; supprimée avec lui</td><td>Utilisateurs ; administration ; Google Firebase</td><td>Oui</td></tr>
+  <tr><td>Date de connexion</td><td>Générée par ${esc(LEGAL.site)} à chaque ouverture du site (seule la plus récente est gardée)</td><td>Gestion du compte et présence. Exécution du service</td><td>Remplacée à chaque connexion ; supprimée avec le compte</td><td>Utilisateurs ; administration ; Google Firebase</td><td>Oui</td></tr>
+  <tr><td>Adresse IP</td><td>Ton navigateur la demande au service ipify.org, puis l’envoie à ${esc(LEGAL.site)} (seule la plus récente est gardée)</td><td>Sécurité, lutte contre les abus, application des bannissements. Intérêt légitime (art. 6.1.f)</td><td>Remplacée à chaque connexion ; supprimée avec le compte. Si elle est bannie, elle reste enregistrée le temps de la sanction</td><td>Administration ; Google Firebase ; ipify.org (voit ton IP lors de la requête)</td><td><b>Non</b>, jamais affichée</td></tr>
+  <tr><td>Crédits, série, tâches, saison, codes utilisés</td><td>Générés par ${esc(LEGAL.site)} selon ton activité, les codes que tu saisis et les ajustements de l’administration</td><td>Fonctionnement du jeu et du classement. Exécution du service</td><td>Tant que ton compte existe ; supprimés avec lui</td><td>Administration ; Google Firebase. Crédits et rang : visibles par les utilisateurs</td><td>Crédits et rang : oui. Le reste : non</td></tr>
+  <tr><td>Messages</td><td>Écrits par toi dans les discussions de ligne ou de serveur</td><td>Échanges entre conducteurs. Exécution du service</td><td>Jusqu’à leur suppression par l’administration ou à ta demande (ils ne sont pas effacés automatiquement avec le compte)</td><td>Membres de la ligne ou du serveur concerné ; administration ; Google Firebase</td><td>Oui, pour ces membres</td></tr>
+  <tr><td>Sanctions (exclusion, bannissement)</td><td>Décidées par l’administration</td><td>Modération. Intérêt légitime (art. 6.1.f)</td><td>Durée de la sanction. Un bannissement définitif est conservé tant qu’il est nécessaire pour empêcher son contournement</td><td>Administration ; Google Firebase</td><td>Non</td></tr></table>
+  <p>Nous ne recevons <b>ni ton mot de passe, ni ton adresse e-mail</b> : la connexion Discord ne demande que l’autorisation « identify » (pseudo, ID, avatar). Lors de la création d’un compte, une notification (pseudo et ID) peut être envoyée à l’administration via un webhook Discord, si cette option est activée.</p>
+  <h3>3. Destinataires, en résumé</h3>
+  <ul><li><b>Les autres utilisateurs</b> : uniquement les données marquées « Oui » dans le tableau.</li>
+  <li><b>L’administration</b> (${V(LEGAL.editeur)}) : toutes les données du compte, dont l’adresse IP.</li>
+  <li><b>Google Firebase</b> (sous-traitant d’hébergement de la base de données, région europe-west1) : stocke toutes les données du compte. Google peut impliquer des transferts hors de l’Union européenne, encadrés par des garanties contractuelles.</li>
+  <li><b>Discord</b> : fournit les données de connexion et héberge les avatars.</li>
+  <li><b>ipify.org</b> : lit ton adresse IP publique à la demande de ton navigateur.</li>
+  <li><b>Hébergeurs d’images</b> (Noelshack, image-heberg, Vecteezy…) : voient ton adresse IP quand ton navigateur charge les logos et les flèches.</li></ul>
   <p>Aucune donnée n’est vendue ni utilisée pour de la publicité. Il n’y a aucun traceur publicitaire ni outil de mesure d’audience.</p>
-  <h3>6. Tes droits</h3>
-  <p>Conformément au RGPD, tu disposes des droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité. Dans <b>Mon compte</b>, tu peux télécharger tes données et supprimer ton compte. Pour tout autre cas : ${CT()}. Tu peux aussi introduire une réclamation auprès de la CNIL (<a class="lg-lnk" href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).</p>
-  <h3>7. Âge minimum</h3>
+  <h3>4. Tes droits</h3>
+  <p>Conformément au RGPD, tu disposes des droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité. Dans <b>Mon compte</b>, tu peux télécharger tes données et supprimer ton compte. Pour tout autre cas, ou pour faire supprimer un message : ${CT()}. Tu peux aussi introduire une réclamation auprès de la CNIL (<a class="lg-lnk" href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).</p>
+  <h3>5. Âge minimum</h3>
   <p>${esc(LEGAL.site)} est réservé aux personnes de 13 ans et plus (âge minimum pour avoir un compte Discord). En France, avant 15 ans, l’accord d’un parent est nécessaire pour le traitement de données.</p>`,
   cgu:()=>`<p class="lg-up">Dernière mise à jour : ${esc(LEGAL.maj)}</p>
   <h3>1. Objet</h3>
@@ -2899,12 +2898,12 @@ const LEGAL={
   storage:()=>`<p class="lg-up">Dernière mise à jour : ${esc(LEGAL.maj)}</p>
   <h3>Pas de cookies, pas de traceurs</h3>
   <p>${esc(LEGAL.site)} ne dépose <b>aucun cookie</b> et n’utilise ni publicité ni mesure d’audience. Il utilise uniquement le stockage local de ton navigateur (localStorage / sessionStorage), strictement nécessaire au fonctionnement : ces éléments ne demandent donc pas de consentement.</p>
-  <table><tr><th>Clé</th><th>Rôle</th></tr>
-  <tr><td>reg_account_v1</td><td>Ton compte (ID, pseudo, avatar)</td></tr>
-  <tr><td>reg_discord_v1</td><td>Session Discord (ID, nom, avatar, expiration)</td></tr>
-  <tr><td>reg_rooms_v1, reg_sv_cur</td><td>Tes serveurs privés et le serveur courant</td></tr>
-  <tr><td>reg_seas_ok, reg_bn_x, reg_tour_*</td><td>Annonces et tutoriels déjà vus</td></tr>
-  <tr><td>reg_dc_st, reg_dc_from (session)</td><td>Sécurisation de la connexion Discord</td></tr></table>
+  <table><tr><th>Clé</th><th>Rôle</th><th>Durée</th></tr>
+  <tr><td>reg_account_v1</td><td>Ton compte (ID, pseudo, avatar)</td><td>Jusqu’à ta déconnexion ou l’effacement des données du navigateur</td></tr>
+  <tr><td>reg_discord_v1</td><td>Session Discord (ID, nom, avatar, expiration)</td><td>Jusqu’à l’expiration de la session Discord ou ta déconnexion</td></tr>
+  <tr><td>reg_rooms_v1, reg_sv_cur</td><td>Tes serveurs privés et le serveur courant</td><td>Jusqu’à l’effacement des données du navigateur</td></tr>
+  <tr><td>reg_seas_ok, reg_bn_x, reg_tour_*</td><td>Annonces et tutoriels déjà vus</td><td>Jusqu’à l’effacement des données du navigateur</td></tr>
+  <tr><td>reg_dc_st, reg_dc_from (session)</td><td>Sécurisation de la connexion Discord</td><td>Fermeture de l’onglet</td></tr></table>
   <p>Tu peux les effacer à tout moment depuis les réglages de ton navigateur, ou en te déconnectant.</p>`
   };
   const T=[["privacy","Confidentialité"],["cgu","CGU"],["mentions","Mentions légales"],["storage","Stockage local"]];
@@ -2963,7 +2962,7 @@ const LEGAL={
   }
   /* ---- pied de page ---- */
   const f=document.createElement("footer");f.id="lgf";
-  f.innerHTML=`<div class="lg-l"><button type="button" data-lg="mentions">Mentions légales</button><button type="button" data-lg="privacy">Confidentialité</button><button type="button" data-lg="cgu">CGU</button><button type="button" data-lg="storage">Cookies et stockage</button></div><div>${esc(LEGAL.site)} · projet communautaire non officiel, sans lien avec un exploitant de transport réel ni avec Discord.</div>`;
+  f.innerHTML=`<div class="lg-l"><button type="button" data-lg="mentions">Mentions légales</button><button type="button" data-lg="privacy">Confidentialité</button><button type="button" data-lg="cgu">CGU</button><button type="button" data-lg="storage">Cookies et stockage</button><a href="${esc(LEGAL.contactUrl||"#")}" target="_blank" rel="noopener noreferrer">Contact</a></div><div>${esc(LEGAL.site)} · projet communautaire non officiel, sans lien avec un exploitant de transport réel ni avec Discord.</div>`;
   const m=document.querySelector("main");if(m&&m.parentNode)m.parentNode.insertBefore(f,m.nextSibling);else document.body.appendChild(f);
 })();
 </script></body></html>
