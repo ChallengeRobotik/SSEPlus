@@ -1012,6 +1012,32 @@ button:hover,button:active,.btn:hover,.btn:active,.row:hover,.lcard:hover,.bcard
 .lb-r .sc{display:flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums}
 .lb-av{position:relative;flex:none;display:grid;place-items:center;border-radius:50%;overflow:hidden;background:var(--blue);color:#fff;font-weight:800}
 .lb-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.lb-av i{font-style:normal}
+/* ---------- Légal : pied de page + fenêtre ---------- */
+#lgf{max-width:1100px;margin:0 auto;padding:6px clamp(16px,4vw,40px) calc(40px + env(safe-area-inset-bottom));text-align:center;color:var(--on-dark-2);font-size:13px;line-height:1.5}
+#lgf .lg-l{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;margin-bottom:6px}
+#lgf button{all:unset;cursor:pointer;color:var(--on-dark);text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:700}
+#lgf button:hover{color:var(--led)}#lgf button:focus-visible{outline:3px solid var(--led);outline-offset:2px;border-radius:4px}
+.lg-cons{font-size:13px!important;line-height:1.45;text-align:left}
+.lg-cons a,.lg-lnk{color:var(--blue);font-weight:700;text-decoration:underline;cursor:pointer}
+.ovl .lg-card{width:min(760px,100%);max-height:min(88vh,100%);gap:12px}
+.lg-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lg-h h2{font-size:clamp(22px,5vw,30px)}
+.lg-x{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);font-size:22px;font-weight:700;box-shadow:inset 0 0 0 1px var(--line);flex:none}
+.lg-x:focus-visible{outline:3px solid var(--led)}
+.lg-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.lg-tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.lg-tabs button.on{background:var(--blue);color:#fff;box-shadow:none}
+.lg-tabs button:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+.lg-b{overflow:auto;padding-right:6px;color:var(--ink);font-size:15px;line-height:1.55;-webkit-user-select:text;user-select:text}
+.lg-b h3{font-size:17px;margin:18px 0 6px;color:var(--ink)}.lg-b h3:first-child{margin-top:0}
+.lg-b p,.ovl .lg-b p{margin:0 0 10px;color:var(--ink)}
+.lg-b ul{margin:0 0 10px;padding-left:20px}.lg-b li{margin:3px 0}
+.lg-b table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:14px;display:block;overflow-x:auto}
+.lg-b th,.lg-b td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.lg-b th{background:var(--surface-2)}
+.lg-b mark{background:#ffe9a8;color:#4a3a00;padding:0 4px;border-radius:4px}
+.lg-b .lg-up{font-size:13px;opacity:.8}
+.lg-danger{background:var(--late)!important;color:#fff!important}
 </style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><div id="bnr" aria-live="polite"></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><button type="button" id="acc" class="acc" hidden></button><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button><button data-t="k">Crédits</button><button data-t="c">Classement</button><button data-t="x">Exploitation</button><button data-t="s">Serveurs</button></nav></div></header><main id="app"></main>
 <script>
 
@@ -2402,7 +2428,7 @@ function accMenu(){
   const o=document.createElement("div");o.className="ovl";o.id="acc-m";
   o.innerHTML=`<div class="card dc-gate" role="dialog" aria-label="Mon compte"><div class="dc-me">${dcAvHtml(acct.av,acct.pseudo,"dc-av")}<div><b>${esc(acct.pseudo)}${certB(acct.uid)}</b><small>Connecté avec Discord</small></div></div>
   <p>Ce pseudo et cet avatar apparaissent dans les discussions de ligne et sur tes serveurs.</p>
-  <button type="button" class="btn" data-o="out">Se déconnecter</button><button type="button" class="btn g" data-o="x">Fermer</button></div>`;
+  <button type="button" class="btn g" data-lg="privacy">Confidentialité et mes droits</button><button type="button" class="btn g" data-o="exp">Télécharger mes données</button><button type="button" class="btn g" data-o="del">Supprimer mon compte</button><button type="button" class="btn" data-o="out">Se déconnecter</button><button type="button" class="btn g" data-o="x">Fermer</button></div>`;
   document.body.appendChild(o);
   o.addEventListener("mousedown",e=>{if(e.target===o)o.remove()});
   o.querySelector('[data-o="x"]').onclick=()=>o.remove();
@@ -2418,7 +2444,7 @@ function signup(){
       <h2>Bienvenue</h2>
       <p>Connecte-toi avec Discord pour entrer. Un compte Discord = un joueur : plus de pseudo à choisir.</p>
       <ul class="dc-pts"><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Ton pseudo et ton avatar Discord sont repris dans les discussions.</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Tu retrouves tes serveurs privés sur tous tes appareils.</li><li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Nous ne recevons ni ton mot de passe ni ton e-mail.</li></ul>
-      <button type="button" class="btn dc-btn" id="dc-go">${dcLogoImg(24)}Se connecter avec Discord</button>
+      <p class="lg-cons">En te connectant, tu acceptes les <a href="#" data-lg="cgu">CGU</a> et la <a href="#" data-lg="privacy">politique de confidentialité</a>. Sont enregistrés : pseudo, ID Discord, avatar, dates d’inscription et de connexion, et adresse IP. Pseudo, ID et dates peuvent être affichés publiquement ; l’adresse IP ne l’est jamais. Réservé aux 13 ans et plus.</p><button type="button" class="btn dc-btn" id="dc-go">${dcLogoImg(24)}Se connecter avec Discord</button>
       <p class="rm-err" id="su-e" role="alert"></p></div>`;
     document.body.appendChild(o);
     o.querySelector("#dc-go").onclick=()=>{o.querySelector("#su-e").textContent="Redirection vers Discord…";dcLogin("")};
@@ -2794,4 +2820,150 @@ setInterval(lbTick,1000);
 (()=>{let n=0;const t=setInterval(()=>{if(acct||++n>180){clearInterval(t);if(acct){seasonLoad();crLoad().then(crAdj)}}},1000);setInterval(()=>{if(acct&&tab!=="c")seasonLoad()},60000)})();
 setInterval(()=>{if(acct)crAdj()},30000);certLoad();setInterval(certLoad,60000);
 setTimeout(()=>{if(!acct)seasonLoad()},2500);setInterval(()=>{if(!acct)seasonLoad()},60000);
+
+/* =========================================================
+   LÉGAL : mentions, confidentialité, CGU, stockage local
+   ← COMPLÈTE ICI les informations de l’éditeur (laisse vide = « à compléter » affiché)
+   ========================================================= */
+const LEGAL={
+  site:"SSE+",
+  editeur:"",       /* ex. « Jean Dupont » (une personne physique peut rester anonyme si elle donne les coordonnées de l’hébergeur) */
+  contact:"",       /* e-mail ou serveur Discord pour toute demande (droits RGPD, signalement) */
+  hebergeur:"",     /* ex. « Netlify, Inc. — 512 2nd Street, San Francisco, CA 94107, USA » */
+  maj:"1 décembre 2026"
+};
+(function(){
+  const V=x=>x?esc(x):"<mark>[à compléter]</mark>";
+  const CT=()=>LEGAL.contact?esc(LEGAL.contact):"<mark>[contact à compléter]</mark>";
+  const P={
+  privacy:()=>`<p class="lg-up">Dernière mise à jour : ${esc(LEGAL.maj)}</p>
+  <h3>1. Qui est responsable de tes données ?</h3>
+  <p>L’éditeur de ${esc(LEGAL.site)} (${V(LEGAL.editeur)}), joignable à : ${CT()}.</p>
+  <h3>2. Quelles données sont enregistrées ?</h3>
+  <table><tr><th>Donnée</th><th>Pourquoi</th><th>Visible publiquement ?</th></tr>
+  <tr><td>Pseudo (repris de Discord)</td><td>T’identifier dans les discussions, le classement et les serveurs</td><td>Oui</td></tr>
+  <tr><td>Identifiant Discord (ID)</td><td>Lier ton compte à ton compte Discord (un Discord = un compte)</td><td>Oui</td></tr>
+  <tr><td>Date d’inscription</td><td>Gestion du compte</td><td>Oui</td></tr>
+  <tr><td>Date de dernière connexion</td><td>Gestion du compte, présence</td><td>Oui</td></tr>
+  <tr><td>Adresse IP</td><td>Sécurité, lutte contre les abus, application des bannissements</td><td><b>Non</b> : jamais affichée</td></tr>
+  <tr><td>Avatar Discord (lien de l’image)</td><td>Affichage dans les discussions et le classement</td><td>Oui</td></tr>
+  <tr><td>Crédits, série, tâches, saison, codes utilisés</td><td>Fonctionnement du jeu et classement</td><td>Crédits et rang : oui. Le reste : non</td></tr>
+  <tr><td>Messages envoyés dans les discussions</td><td>Échanges entre conducteurs</td><td>Oui, pour les membres de la ligne ou du serveur concerné</td></tr>
+  <tr><td>Sanctions (exclusion, bannissement)</td><td>Modération</td><td>Non</td></tr></table>
+  <p>Nous ne recevons <b>ni ton mot de passe, ni ton adresse e-mail</b> : la connexion Discord ne demande que l’autorisation « identify » (pseudo, ID, avatar).</p>
+  <h3>3. Base légale</h3>
+  <p>L’exécution du service que tu demandes (compte, discussions, classement), ton consentement lors de la connexion avec Discord, et l’intérêt légitime de l’éditeur pour la sécurité et la modération (adresse IP).</p>
+  <h3>4. Durée de conservation</h3>
+  <p>Les données du compte sont conservées tant que ton compte existe. Elles sont supprimées lorsque tu supprimes ton compte (menu « Mon compte »). Les sanctions restent enregistrées le temps de leur durée. Les messages déjà publiés dans une discussion peuvent subsister : demande-nous leur suppression via le contact ci-dessus.</p>
+  <h3>5. Qui reçoit tes données ?</h3>
+  <ul><li><b>Discord</b> (connexion et avatars) : voir sa politique de confidentialité.</li>
+  <li><b>Google Firebase</b> (base de données hébergée en Europe, région europe-west1) : stockage du compte, des messages et des crédits. Google peut impliquer des transferts hors de l’Union européenne, encadrés par des garanties contractuelles.</li>
+  <li><b>ipify.org</b> : service qui lit ton adresse IP publique depuis ton navigateur, afin que nous puissions l’enregistrer.</li>
+  <li><b>Hébergeurs d’images</b> (Noelshack, image-heberg, Vecteezy…) : ils voient ton adresse IP quand ton navigateur charge les logos et les flèches.</li></ul>
+  <p>Aucune donnée n’est vendue ni utilisée pour de la publicité. Il n’y a aucun traceur publicitaire ni outil de mesure d’audience.</p>
+  <h3>6. Tes droits</h3>
+  <p>Conformément au RGPD, tu disposes des droits d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité. Dans <b>Mon compte</b>, tu peux télécharger tes données et supprimer ton compte. Pour tout autre cas : ${CT()}. Tu peux aussi introduire une réclamation auprès de la CNIL (<a class="lg-lnk" href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">cnil.fr</a>).</p>
+  <h3>7. Âge minimum</h3>
+  <p>${esc(LEGAL.site)} est réservé aux personnes de 13 ans et plus (âge minimum pour avoir un compte Discord). En France, avant 15 ans, l’accord d’un parent est nécessaire pour le traitement de données.</p>`,
+  cgu:()=>`<p class="lg-up">Dernière mise à jour : ${esc(LEGAL.maj)}</p>
+  <h3>1. Objet</h3>
+  <p>${esc(LEGAL.site)} est un projet communautaire de simulation de régulation de bus, gratuit et sans but lucratif. En te connectant ou en utilisant le service, tu acceptes ces conditions.</p>
+  <h3>2. Service non officiel, à but de jeu</h3>
+  <p>${esc(LEGAL.site)} n’est affilié à aucun exploitant ou autorité de transport réel (Île-de-France Mobilités, RATP, Transdev, Keolis, etc.) ni à Discord. Les lignes, horaires et consignes sont fictifs ou simplifiés, <b>non contractuels</b>, et ne doivent <b>pas</b> servir à préparer un vrai déplacement.</p>
+  <h3>3. Compte</h3>
+  <ul><li>La connexion se fait avec Discord ; un compte Discord correspond à un seul compte.</li>
+  <li>Tu es responsable de l’usage fait de ton compte.</li>
+  <li>Ton pseudo, ton avatar, ton ID Discord et tes dates d’inscription et de connexion peuvent être visibles des autres utilisateurs.</li></ul>
+  <h3>4. Comportements interdits</h3>
+  <ul><li>Insultes, harcèlement, discours haineux, contenus illégaux, pornographiques ou violents ;</li>
+  <li>spam, publicité, partage d’informations personnelles d’autrui ;</li>
+  <li>triche, exploitation de failles, automatisation, multi-comptes pour gagner des crédits ;</li>
+  <li>usurpation d’identité, pseudo offensant ;</li>
+  <li>contournement d’une sanction (nouveau compte, changement d’adresse IP…).</li></ul>
+  <h3>5. Modération</h3>
+  <p>L’administration peut avertir, exclure temporairement ou bannir un compte ou une adresse IP, supprimer des messages, ajuster ou remettre à zéro des crédits, sans préavis en cas d’abus.</p>
+  <h3>6. Crédits virtuels</h3>
+  <p>Les crédits n’ont aucune valeur monétaire, ne sont ni échangeables ni remboursables, et repartent de zéro à chaque nouvelle saison.</p>
+  <h3>7. Contenus</h3>
+  <p>Tu restes responsable des messages que tu publies. Tu autorises leur affichage dans le service. Les noms, logos et marques cités appartiennent à leurs propriétaires respectifs et sont utilisés à titre de simple référence de fiction.</p>
+  <h3>8. Disponibilité et responsabilité</h3>
+  <p>Le service est fourni « en l’état », sans garantie de disponibilité ou d’absence d’erreurs. Il peut être modifié, interrompu ou supprimé à tout moment, et les données de jeu peuvent être réinitialisées. L’éditeur ne peut être tenu responsable des dommages liés à son utilisation, dans la limite permise par la loi.</p>
+  <h3>9. Modification des conditions et droit applicable</h3>
+  <p>Ces conditions peuvent évoluer ; la date de mise à jour figure en haut de la page. Elles sont soumises au droit français.</p>`,
+  mentions:()=>`<p class="lg-up">Dernière mise à jour : ${esc(LEGAL.maj)}</p>
+  <h3>Éditeur du site</h3><p>${V(LEGAL.editeur)}<br>Contact : ${CT()}</p>
+  <h3>Directeur de la publication</h3><p>${V(LEGAL.editeur)}</p>
+  <h3>Hébergement</h3><p>${V(LEGAL.hebergeur)}<br>Base de données : Google Firebase Realtime Database (région europe-west1).</p>
+  <h3>Propriété intellectuelle</h3><p>Le code et l’habillage de ${esc(LEGAL.site)} sont la propriété de l’éditeur. Les marques, logos, pictogrammes et identités visuelles de transport appartiennent à leurs détenteurs et ne sont utilisés qu’à titre de référence dans un cadre de jeu non commercial. Pour tout retrait, écris-nous : ${CT()}.</p>
+  <h3>Signalement</h3><p>Pour signaler un contenu ou un comportement : ${CT()}.</p>`,
+  storage:()=>`<p class="lg-up">Dernière mise à jour : ${esc(LEGAL.maj)}</p>
+  <h3>Pas de cookies, pas de traceurs</h3>
+  <p>${esc(LEGAL.site)} ne dépose <b>aucun cookie</b> et n’utilise ni publicité ni mesure d’audience. Il utilise uniquement le stockage local de ton navigateur (localStorage / sessionStorage), strictement nécessaire au fonctionnement : ces éléments ne demandent donc pas de consentement.</p>
+  <table><tr><th>Clé</th><th>Rôle</th></tr>
+  <tr><td>reg_account_v1</td><td>Ton compte (ID, pseudo, avatar)</td></tr>
+  <tr><td>reg_discord_v1</td><td>Session Discord (ID, nom, avatar, expiration)</td></tr>
+  <tr><td>reg_rooms_v1, reg_sv_cur</td><td>Tes serveurs privés et le serveur courant</td></tr>
+  <tr><td>reg_seas_ok, reg_bn_x, reg_tour_*</td><td>Annonces et tutoriels déjà vus</td></tr>
+  <tr><td>reg_dc_st, reg_dc_from (session)</td><td>Sécurisation de la connexion Discord</td></tr></table>
+  <p>Tu peux les effacer à tout moment depuis les réglages de ton navigateur, ou en te déconnectant.</p>`
+  };
+  const T=[["privacy","Confidentialité"],["cgu","CGU"],["mentions","Mentions légales"],["storage","Stockage local"]];
+  const TT={privacy:"Politique de confidentialité",cgu:"Conditions d’utilisation",mentions:"Mentions légales",storage:"Cookies et stockage local"};
+  let last=null;
+  function closeLg(){const o=document.getElementById("lg-ov");if(o)o.remove();document.removeEventListener("keydown",esc_);if(last&&last.focus)try{last.focus()}catch(_){}}
+  function esc_(e){if(e.key==="Escape")closeLg()}
+  function openLegal(t){
+    t=P[t]?t:"privacy";let o=document.getElementById("lg-ov");last=document.activeElement;
+    if(!o){o=document.createElement("div");o.className="ovl";o.id="lg-ov";o.style.zIndex=650;
+      o.addEventListener("mousedown",e=>{if(e.target===o)closeLg()});document.body.appendChild(o);document.addEventListener("keydown",esc_)}
+    o.innerHTML=`<div class="card lg-card" role="dialog" aria-modal="true" aria-labelledby="lg-t"><div class="lg-h"><h2 id="lg-t">${TT[t]}</h2><button type="button" class="lg-x" id="lg-x" aria-label="Fermer">×</button></div>
+    <div class="lg-tabs" role="tablist">${T.map(([k,n])=>`<button type="button" role="tab" aria-selected="${k===t}" class="${k===t?"on":""}" data-lgt="${k}">${n}</button>`).join("")}</div>
+    <div class="lg-b">${P[t]()}</div></div>`;
+    o.querySelector("#lg-x").onclick=closeLg;o.querySelector("#lg-x").focus();
+    o.querySelectorAll("[data-lgt]").forEach(b=>b.onclick=()=>openLegal(b.dataset.lgt));
+  }
+  window.openLegal=openLegal;
+  document.addEventListener("click",e=>{
+    const a=e.target.closest&&e.target.closest("[data-lg]");if(a){e.preventDefault();openLegal(a.dataset.lg);return}
+    const d=e.target.closest&&e.target.closest("[data-o]");if(!d)return;
+    if(d.dataset.o==="exp"){e.preventDefault();exportData()}
+    if(d.dataset.o==="del"){e.preventDefault();delConfirm()}
+  });
+  /* ---- droit d’accès / portabilité : téléchargement des données du compte ---- */
+  async function exportData(){
+    if(!acct)return;
+    try{
+      const [a,c]=await Promise.all([jget("accounts/"+acct.uid),jget("credits/"+acct.uid).catch(()=>null)]);
+      const out={export:LEGAL.site,date:new Date().toISOString(),compte:{id:acct.uid,pseudo:a&&a.pseudo,avatar:a&&a.av,inscription:a&&a.created?new Date(a.created).toISOString():null,derniere_connexion:a&&a.seen?new Date(a.seen).toISOString():null,adresse_ip:a&&a.ip||null},credits:c||null};
+      const u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"})),l=document.createElement("a");
+      l.href=u;l.download="mes-donnees-sse.json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+      toast("Données téléchargées");
+    }catch(_){toast("Téléchargement impossible, réessaie.")}
+  }
+  /* ---- droit à l’effacement : suppression du compte ---- */
+  function delConfirm(){
+    if(!acct||document.getElementById("lg-del"))return;
+    const o=document.createElement("div");o.className="ovl";o.id="lg-del";o.style.zIndex=660;
+    o.innerHTML=`<div class="card dc-gate" role="alertdialog" aria-modal="true" aria-labelledby="lg-dt"><h2 id="lg-dt">Supprimer mon compte ?</h2>
+    <p>Ton compte, ton adresse IP enregistrée, tes crédits et ton rang seront effacés. <b>Cette action est définitive.</b> Les messages déjà envoyés peuvent subsister : contacte-nous pour les faire retirer.</p>
+    <p class="rm-err" id="lg-de" role="alert"></p>
+    <button type="button" class="btn lg-danger" id="lg-dy">Oui, supprimer définitivement</button><button type="button" class="btn g" id="lg-dn">Annuler</button></div>`;
+    document.body.appendChild(o);
+    o.querySelector("#lg-dn").onclick=()=>o.remove();o.addEventListener("mousedown",e=>{if(e.target===o)o.remove()});
+    o.querySelector("#lg-dy").onclick=async function(){
+      this.disabled=true;const id=acct.uid,er=o.querySelector("#lg-de");er.textContent="Suppression…";
+      try{
+        let seasons=[];try{const r=await fetch(`${DB}/rank.json?shallow=true`);const j=await r.json();seasons=j?Object.keys(j):[]}catch(_){}
+        const del=p=>fetch(`${DB}/${p}.json`,{method:"DELETE"});
+        const rs=await Promise.all([del("accounts/"+id),del("credits/"+id),del("cradj/"+id),...seasons.map(s=>del(`rank/${s}/${id}`))]);
+        if(!rs[0].ok)throw 0;
+        toast("Compte supprimé");setTimeout(dcLogout,600);
+      }catch(_){this.disabled=false;er.textContent="Suppression impossible pour le moment. Écris-nous pour que nous le fassions."}
+    };
+  }
+  /* ---- pied de page ---- */
+  const f=document.createElement("footer");f.id="lgf";
+  f.innerHTML=`<div class="lg-l"><button type="button" data-lg="mentions">Mentions légales</button><button type="button" data-lg="privacy">Confidentialité</button><button type="button" data-lg="cgu">CGU</button><button type="button" data-lg="storage">Cookies et stockage</button></div><div>${esc(LEGAL.site)} · projet communautaire non officiel, sans lien avec un exploitant de transport réel ni avec Discord.</div>`;
+  const m=document.querySelector("main");if(m&&m.parentNode)m.parentNode.insertBefore(f,m.nextSibling);else document.body.appendChild(f);
+})();
 </script></body></html>
