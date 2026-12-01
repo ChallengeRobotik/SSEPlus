@@ -1,5 +1,5 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#162343"><title>Retours · SSE+</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300266b'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='700' font-size='40' text-anchor='middle' fill='%23fff'%3E%2B%3C/text%3E%3C/svg%3E">
-<style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#162343"><title>Retours · SSE+</title><link rel="icon" type="image/png" href="https://image.noelshack.com/fichiers/2026/48/2/1795560462-gemini-generated-image-1geyxu1geyxu1gey-removebg-preview.png"><link rel="apple-touch-icon" href="https://image.noelshack.com/fichiers/2026/48/2/1795560462-gemini-generated-image-1geyxu1geyxu1gey-removebg-preview.png">
+<style>.lg{height:42px;width:auto;flex:none;display:block}
 @font-face{font-family:Parisine;src:url(Parisine-Regular.otf) format("opentype");font-weight:400;font-display:swap}@font-face{font-family:Parisine;src:url(Parisine-Bold.otf) format("opentype");font-weight:700;font-display:swap}
 :root{--page:#0e1628;--bar:#162343;--ink:#050d9e;--blue:#2458c4;--blue-d:#173c8c;--surface:#e6ebf5;--surface-2:#f4f6fb;--muted:#425ba2;--line:rgba(18,40,90,.14);--on-dark-2:rgba(255,255,255,.72);--glass:rgba(255,255,255,.12);--led:#ff8a00;--ok:#0a8a4a;--late:#d6281c}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
@@ -40,7 +40,7 @@ h2{font-size:clamp(28px,5.6vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 .kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .kd{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border:0;border-radius:16px;background:#fff;color:var(--ink);cursor:pointer;text-align:left;box-shadow:inset 0 0 0 1px var(--line)}
 .kd .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:#fff}
-.kd b{font-size:17px}.kd small{font-size:13px;color:var(--muted);line-height:1.3}
+.kd .t2{display:flex;flex-direction:column;gap:3px;min-width:0}.kd b{display:block;font-size:17px}.kd small{display:block}.kd small{font-size:13px;color:var(--muted);line-height:1.3}
 .kd.on{box-shadow:0 0 0 3px var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}
 @media(max-width:620px){.kinds{grid-template-columns:1fr}.kd{flex-direction:row;align-items:center}}
 .dz{border:2px dashed #9fb0d6;border-radius:16px;padding:22px 16px;text-align:center;color:var(--muted);cursor:pointer;background:var(--surface-2);line-height:1.4}
@@ -53,17 +53,18 @@ h2{font-size:clamp(28px,5.6vw,48px);line-height:1.05;letter-spacing:-.02em;margi
 .me{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:var(--surface);color:var(--ink)}.me b{flex:1;min-width:160px}.me small{color:var(--muted)}
 .done{text-align:center;padding:30px 10px}.done h2{color:var(--ink)}.done p{color:var(--muted);margin:8px 0 16px}
 </style></head><body>
-<header id="hdr"><div class="hi"><div class="gt"><b>Retours</b><small>Signalements, suggestions et avis</small></div><a class="btn g sm" href="https://challengerobotik.github.io/SSEPlus/portail.html">Accueil</a></div></header>
+<header id="hdr"><div class="hi"><img class="lg" src="https://image.noelshack.com/fichiers/2026/48/2/1795560462-gemini-generated-image-1geyxu1geyxu1gey-removebg-preview.png" alt="SSE+"><div class="gt"><b>Retours</b><small>Signalements, suggestions et avis</small></div><a class="btn g sm" href="https://challengerobotik.github.io/SSEPlus/portail.html">Accueil</a></div></header>
 <main>
 <div class="hero v"><h2>Une idée, un souci, un avis ?</h2><p class="hint">Dis-nous ce qui ne va pas ou ce que tu aimerais voir arriver. Tu peux joindre des captures d’écran ou des documents.</p></div>
+<section class="card stack v" id="gate" hidden><div class="done"><h2>Connexion requise</h2><p>Pour envoyer un message à l’équipe, connecte-toi d’abord avec ton compte Discord depuis l’application, puis reviens sur cette page.</p><a class="btn lg" style="background:#5865f2;box-shadow:0 3px 0 #3c45a5" href="https://challengerobotik.github.io/SSEPlus/index.html">Se connecter avec Discord</a></div></section>
 <section class="card stack v" id="box">
+<p class="lab" id="who" style="font-style:italic"></p>
 <div class="kinds" id="kk"></div>
 <div class="frow" id="sg"><label class="fld"><select id="w" aria-label="Zone concernée"><option value="">Zone concernée (facultatif)</option><option>Départs</option><option>Fiches de service</option><option>Régulation en cours</option><option>Serveurs</option><option>Crédits</option><option>Classement</option><option>Compte / connexion</option><option>Autre</option></select></label><label class="fld"><input id="l" maxlength="10" placeholder="Ligne concernée (facultatif)" autocomplete="off"></label></div>
 <label class="fld"><input id="ti" maxlength="80" placeholder="Titre" autocomplete="off"></label>
 <label class="fld"><textarea id="m" maxlength="1500" placeholder="Décris la situation le plus précisément possible…"></textarea></label>
 <div class="dz" id="dz" tabindex="0" role="button">Glisse tes fichiers ici, colle une capture d’écran ou <u>parcours</u><br><small>5 fichiers max · images, PDF, texte ou archives · 1,5 Mo par fichier</small><input type="file" id="fi" multiple hidden></div>
 <div class="fl" id="fl"></div>
-<label class="fld" id="al" hidden><input id="au" maxlength="30" placeholder="Ton pseudo (facultatif)" autocomplete="off"></label>
 <p class="msg-err" id="er" role="alert"></p>
 <button class="btn lg" id="go" type="button">Envoyer</button>
 </section>
@@ -77,8 +78,10 @@ const ST={new:["Reçu","warn"],seen:["Vu",""],done:["Traité","ok"],no:["Classé
 const svg=p=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
 let kind="sig",FILES=[],busy=false,ACC=null;
 try{ACC=JSON.parse(localStorage.getItem("reg_account_v1"))}catch(_){}
-if(!ACC||!ACC.uid)$("#al").hidden=false;
-$("#kk").innerHTML=Object.entries(K).map(([k,v])=>`<button type="button" class="kd" data-k="${k}" style="--c:${v[1]}"><span class="ic">${svg(v[3])}</span><span><b>${v[0]}</b><small>${v[2]}</small></span></button>`).join("");
+const okAcc=()=>!!(ACC&&/^\d{15,25}$/.test(String(ACC.uid))&&ACC.pseudo);
+const gateOn=()=>{ACC=null;$("#box").hidden=true;$("#gate").hidden=false};
+if(okAcc()){$("#who").textContent="Envoi en tant que "+ACC.pseudo+" (Discord)";fetch(`${DB}/accounts/${ACC.uid}.json`).then(r=>r.json()).then(v=>{if(v===null)gateOn()}).catch(()=>{})}else gateOn();
+$("#kk").innerHTML=Object.entries(K).map(([k,v])=>`<button type="button" class="kd" data-k="${k}" style="--c:${v[1]}"><span class="ic">${svg(v[3])}</span><span class="t2"><b>${v[0]}</b><small>${v[2]}</small></span></button>`).join("");
 const setK=k=>{kind=k;document.querySelectorAll(".kd").forEach(b=>b.classList.toggle("on",b.dataset.k===k));$("#sg").hidden=k!=="sig"};
 $("#kk").onclick=e=>{const b=e.target.closest(".kd");if(b)setK(b.dataset.k)};setK("sig");
 const err=t=>{$("#er").textContent=t||""};
@@ -109,16 +112,16 @@ dz.addEventListener("drop",e=>add([...e.dataTransfer.files]));
 addEventListener("paste",e=>{const fs=[...(e.clipboardData&&e.clipboardData.files||[])];if(fs.length)add(fs)});
 const clean=t=>String(t).replace(/[\u0000-\u001f]/g," ").replace(/\s+\n/g,"\n").trim();
 async function send(){
-  if(busy)return;err();
+  if(busy)return;err();if(!okAcc()){gateOn();return}
   const ti=clean($("#ti").value),m=clean($("#m").value),w=kind==="sig"?$("#w").value:"",l=kind==="sig"?clean($("#l").value).slice(0,10):"";
   if(ti.length<3){err("Donne un titre (3 caractères minimum).");return}
   if(m.length<10){err("Décris ta demande en quelques mots (10 caractères minimum).");return}
   const last=+localStorage.getItem("sse_rep_t")||0;if(Date.now()-last<45000){err("Patiente quelques secondes avant un nouvel envoi.");return}
   if(FILES.reduce((s,f)=>s+f.size,0)>4e6){err("Les fichiers dépassent 4 Mo au total.");return}
   busy=true;$("#go").disabled=true;$("#go").textContent="Envoi…";
-  const a=ACC&&ACC.pseudo?String(ACC.pseudo):(clean($("#au").value)||"Anonyme"),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const a=String(ACC.pseudo),id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const names=FILES.map((f,i)=>(i+1)+"-"+f.name.replace(/[^\w.\-]+/g,"_").slice(-60));
-  const rec={k:kind,ti,m,w,l,a,u:ACC&&ACC.uid?String(ACC.uid):"",t:Date.now(),st:"new",n:FILES.length};
+  const rec={k:kind,ti,m,w,l,a,u:String(ACC.uid),t:Date.now(),st:"new",n:FILES.length};
   let okDb=false,okWh=false;
   try{
     if(FILES.length){const fl=[];for(let i=0;i<FILES.length;i++)fl.push({n:FILES[i].name.slice(0,80),ty:FILES[i].type||"application/octet-stream",s:FILES[i].size,d:await rd(FILES[i])});
