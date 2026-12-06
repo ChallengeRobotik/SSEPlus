@@ -1038,7 +1038,54 @@ button:hover,button:active,.btn:hover,.btn:active,.row:hover,.lcard:hover,.bcard
 .lg-b mark{background:#ffe9a8;color:#4a3a00;padding:0 4px;border-radius:4px}
 .lg-b .lg-up{font-size:13px;opacity:.8}
 .lg-danger{background:var(--late)!important;color:#fff!important}
-</style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><div id="bnr" aria-live="polite"></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><button type="button" id="acc" class="acc" hidden></button><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button><button data-t="k">Crédits</button><button data-t="c">Classement</button><button data-t="x">Exploitation</button><button data-t="s">Serveurs</button></nav></div></header><main id="app"></main>
+
+/* ===== Correctifs & animations (déc. 2026) ===== */
+/* bannières admin : encadré gris, icône à gauche, libellé + titre */
+#bnr .bn.k-info,#bnr .bn.k-warn,#bnr .bn.k-alert,#bnr .bn.k-ok{background:#d6d6d6;color:#1a1a9c;border-bottom:1px solid rgba(0,0,0,.25);gap:12px;align-items:center}
+#bnr .bn-g{height:42px;width:auto;flex:none;object-fit:contain;pointer-events:none}
+#bnr .bn-x{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.05}
+#bnr .bn-x small{font-size:10px;letter-spacing:.04em;text-transform:uppercase;font-weight:400;font-style:italic}
+#bnr .bn-x b{font-size:clamp(18px,4.6vw,25px);font-weight:700;overflow-wrap:anywhere}
+#bnr .bn-c{color:#1a1a9c}
+/* conditions / confidentialité : fenêtre qui défile proprement */
+.ovl .lg-card{width:min(760px,100%);max-height:min(90dvh,100%);overflow:hidden;gap:10px;animation:lgin .38s cubic-bezier(.2,.8,.2,1) both}
+.lg-b{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
+.lg-tabs{display:flex;gap:6px;overflow-x:auto;flex:none;scrollbar-width:none;padding-bottom:2px}
+.lg-tabs::-webkit-scrollbar{display:none}.lg-tabs button{flex:none;white-space:nowrap}
+.lg-h{flex:none}.lg-b table{display:block;overflow-x:auto;max-width:100%}.lg-b img,.lg-b pre{max-width:100%}
+@keyframes lgin{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+/* liste des prochains arrêts : fondu en bas, entrées fluides */
+#nv-ls{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+#nv-ls li{will-change:transform,opacity;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
+#nv-ls li:first-child{font-weight:700}
+/* onglet Arrêts */
+.stp-ctl{margin-bottom:12px;padding:12px 16px}.stp-ctl input{width:100%;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:0}
+.stp-l{display:flex;flex-direction:column;gap:8px}
+.stp-ch{margin:14px 4px 2px;font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--on-dark-2)}
+.stp{background:var(--surface);color:var(--ink);border-radius:12px;overflow:hidden;animation:in .4s cubic-bezier(.2,.8,.2,1) both}
+.stp-h{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;cursor:pointer;font-weight:700}
+.stp-n{flex:1;min-width:0;overflow-wrap:anywhere}.stp-bs{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:50%}
+.stp-b{background:var(--lc);padding:2px 8px;border-radius:5px;font-size:13px;font-weight:700;white-space:nowrap}
+.stp-v{width:9px;height:9px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .35s cubic-bezier(.2,.8,.2,1);flex:none;margin:-3px 4px 0}
+.stp.open .stp-v{transform:rotate(-135deg);margin-top:4px}
+.stp-d{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.stp.open .stp-d{grid-template-rows:1fr}.stp-di{overflow:hidden;min-height:0}
+.stp-di>*{margin:0 14px}.stp-di{padding:0}.stp.open .stp-di{padding:2px 0 10px}
+.stp-r{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);animation:in .35s ease both}
+.stp-t{flex:1;min-width:0;font-size:14px}.stp-r b{white-space:nowrap;font-size:14px}
+/* téléphone : tout reste dans l'écran, à portée de pouce */
+@media(max-width:700px){
+  #hdr .hi{flex-wrap:wrap;gap:8px}
+  #hdr nav{order:5;width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #hdr nav::-webkit-scrollbar{display:none}
+  #hdr nav button{flex:none;white-space:nowrap;padding:10px 14px}
+  main{padding:14px 12px calc(70px + env(safe-area-inset-bottom))}
+  .ovl{padding:10px;align-items:start}
+  .ovl .lg-card{max-height:calc(100dvh - 20px)}
+  .nv3-c{min-width:0;max-width:100%}.nv3-m .nv3-c{min-height:0}.nv3-r{min-height:260px}
+  .stp-bs{max-width:42%}
+}
+</style></head><body><div id="pre"><div class="pre-in"><div class="pre-sp"></div><b id="pre-t">Chargement…</b><i><u id="pre-b"></u></i></div></div><div id="bnr" aria-live="polite"></div><header id="hdr"><div class="hi"><div class="gt"><div><b id="hg">Bonjour</b><small id="hd"></small></div></div><time id="hc">--:--:--</time><button type="button" id="acc" class="acc" hidden></button><nav><button data-t="d">Départs</button><button data-t="f">Fiches</button><button data-t="k">Crédits</button><button data-t="c">Classement</button><button data-t="x">Exploitation</button><button data-t="s">Serveurs</button><button data-t="a">Arrêts</button></nav></div></header><main id="app"></main>
 <script>
 
 const GAME_OFFSET=36e5;
@@ -1358,7 +1405,7 @@ const HORIZON=120*MIN;
 const CI="https://image.noelshack.com/fichiers/2026/48/7/";
 const CATIMG={bus:CI+"1795980101-design-sans-titre-12.png",rer:CI+"1795980457-design-sans-titre-14.png",tram:CI+"1795980537-design-sans-titre-15.png"};
 const CATLAB={bus:"Bus",rer:"RER",tram:"Tramway"};
-let CATSHUT={};try{CATSHUT=JSON.parse(localStorage.getItem("sse_catshut")||"{}")||{}}catch(_){}
+let CATSHUT={bus:true,rer:true,tram:true};try{const _cs=localStorage.getItem("sse_catshut");if(_cs)CATSHUT=JSON.parse(_cs)||{}}catch(_){}
 /* Lignes ajoutées : informations indisponibles, affichage seul (ni jouables, ni cliquables) */
 const NEWL=[
   ["136","Les Hauts d’Arlande","Néville - Centre","#4B2D1E"],
@@ -2496,12 +2543,54 @@ function genLines(){
 const BNP={info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',warn:'<path d="M12 3 2.5 20h19z"/><path d="M12 10v5M12 17.5h.01"/>',stop:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',bus:'<rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21v-4M16 21v-4M8 14h.01M16 14h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',detour:'<path d="M5 20V10a4 4 0 0 1 4-4h9"/><path d="m14 2 4 4-4 4"/>',works:'<path d="M3 20h18M5 20l2-9h10l2 9M9 11V7h6v4"/>',rain:'<path d="M7 16a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 9a3.5 3.5 0 0 1 .5 7H7z"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',mega:'<path d="M3 10v4h3l8 5V5L6 10z"/><path d="M18 9a4 4 0 0 1 0 6"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/>',event:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'};
 const bnSvg=(n,s)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BNP[n]||BNP.info}</svg>`;
 const bnDis=()=>{try{return JSON.parse(sessionStorage.getItem("reg_bn_x"))||[]}catch(_){return[]}};
+
+/* ---------- bannières admin : croix = grave, point d’exclamation = moyen, information = chill ---------- */
+const BNI={alert:"https://image.noelshack.com/fichiers/2026/49/7/1796517230-logo-croix.png",warn:"https://image.noelshack.com/fichiers/2026/49/7/1796517231-logo-pointd-exlamation.png",info:"https://image.noelshack.com/fichiers/2026/49/7/1796517230-logo-information.png"};
+const BNL={alert:"Problème grave",warn:"Problème moyen",info:"Information"};
+const bnK=b=>b.k==="alert"?"alert":b.k==="warn"?"warn":"info";
+/* ---------- tableau alphabétique des arrêts SSE + prochains passages ---------- */
+function stopsIndex(){
+  const m=new Map();
+  for(const n in DATA){const D=DATA[n];if(D.custom||!lineOn(n))continue;
+    D.s.forEach((st,k)=>st.forEach((nm,i)=>{if(i===st.length-1)return;const key=normS(nm);
+      let e=m.get(key);if(!e){e={nm,L:new Map()};m.set(key,e)}
+      const id=n+"|"+k;if(!e.L.has(id))e.L.set(id,{n,k,i})}))}
+  return [...m.values()].sort((a,b)=>short(a.nm).localeCompare(short(b.nm),"fr",{sensitivity:"base"}));
+}
+function stopPass(e){
+  const now=Date.now(),out=[];
+  for(const {n,k,i} of e.L.values()){const ts=[];
+    for(const base of bases())for(const c of DATA[n].C[k]){const t=c.t[i];if(t==null)continue;const x=base+t*MIN;if(x>=now-3e4)ts.push(x)}
+    ts.sort((a,b)=>a-b);const s=DATA[n].s[k];
+    out.push({n,dest:s[s.length-1],ts:ts.slice(0,4)})}
+  return out.sort((a,b)=>(a.ts[0]||1e18)-(b.ts[0]||1e18));
+}
+function stopsView(){
+  tab="a";mark();nvHide();line=null;dir=null;setLineTheme(null);A.classList.remove("pop");
+  const list=stopsIndex();
+  A.innerHTML=`<div class="hero v"><h2>Arrêts du réseau</h2><p class="hint">${list.length} arrêts, par ordre alphabétique. Touche un arrêt pour voir ses prochains passages.</p></div>
+  <section class="card v stp-ctl"><label class="srch"><input id="stp-q" type="search" placeholder="Rechercher un arrêt…" autocomplete="off"></label></section>
+  <div class="stp-l" id="stp-l"></div>`;
+  const box=$("#stp-l");let lastL="";
+  const draw=q=>{let cur="";const nq=normS(q||"");
+    box.innerHTML=list.filter(e=>!nq||normS(e.nm).includes(nq)).map((e,j)=>{
+      const ch=short(e.nm)[0].toUpperCase(),hd=ch!==cur?(cur=ch,`<div class="stp-ch">${ch}</div>`):"";
+      const chips=[...new Set([...e.L.values()].map(x=>x.n))].map(n=>`<span class="stp-b" style="--lc:${DATA[n].c};color:${ink(DATA[n].c)}">${esc(n)}</span>`).join("");
+      return `${hd}<div class="stp" data-j="${j}"><button type="button" class="stp-h" aria-expanded="false"><span class="stp-n">${esc(short(e.nm))}</span><span class="stp-bs">${chips}</span><i class="stp-v" aria-hidden="true"></i></button><div class="stp-d"><div class="stp-di"></div></div></div>`}).join("")||`<div class="card"><p>Aucun arrêt trouvé.</p></div>`;
+    box._l=list.filter(e=>!nq||normS(e.nm).includes(nq))};
+  draw("");
+  $("#stp-q").oninput=ev=>draw(ev.target.value);
+  box.onclick=ev=>{const h=ev.target.closest(".stp-h");if(!h)return;const p=h.parentNode,open=p.classList.toggle("open");h.setAttribute("aria-expanded",open);
+    if(open){const e=box._l[+p.dataset.j],rows=stopPass(e).map(r=>`<div class="stp-r"><span class="stp-b" style="--lc:${DATA[r.n].c};color:${ink(DATA[r.n].c)}">${esc(r.n)}</span><span class="stp-t">${sn(r.dest)}</span><b>${r.ts.length?r.ts.map(fmt).join(" · "):"—"}</b></div>`).join("");
+      p.querySelector(".stp-di").innerHTML=rows||"<p>Aucun passage prévu.</p>"}};
+}
+document.addEventListener("click",e=>{const b=e.target.closest('#hdr nav button[data-t="a"]');if(!b)return;e.stopImmediatePropagation();if(line!=null&&dir!==null)leave();stopsView()},true);
 function bnrDraw(){
   const box=document.getElementById("bnr");if(!box)return;
   const now=rn(),dis=bnDis();
   const html=window.SVNOBN?"":Object.entries(CFG.banners||{}).filter(([id,b])=>b&&b.x&&b.on!==false&&(!b.exp||b.exp>now)&&!dis.includes(id))
     .sort((a,b)=>(a[1].t||0)-(b[1].t||0))
-    .map(([id,b])=>`<div class="bn k-${["info","warn","alert","ok"].includes(b.k)?b.k:"info"}" role="status"><span class="bn-i">${bnSvg(b.ic,22)}</span><span class="bn-x">${esc(b.x)}</span><button type="button" class="bn-c" data-id="${esc(id)}" aria-label="Fermer ce bandeau"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join("");
+    .map(([id,b])=>`<div class="bn k-${["info","warn","alert","ok"].includes(b.k)?b.k:"info"}" role="status"><img class="bn-g" src="${BNI[bnK(b)]}" alt="" draggable="false"><span class="bn-x"><small>${BNL[bnK(b)]}</small><b>${esc(b.x)}</b></span><button type="button" class="bn-c" data-id="${esc(id)}" aria-label="Fermer ce bandeau"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`).join("");
   if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("#bnr .bn-c");if(!b)return;const d=bnDis();d.push(b.dataset.id);try{sessionStorage.setItem("reg_bn_x",JSON.stringify(d.slice(-50)))}catch(_){}bnrDraw()});
